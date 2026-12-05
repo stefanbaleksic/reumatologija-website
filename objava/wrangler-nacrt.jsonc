@@ -1,0 +1,12 @@
+// Пробна адреса за грану „nacrt“ (reumatologija-sajt-nacrt.<налог>.workers.dev), без сопственог домена.
+// Сајт је направљен са NACRT=1, па има noindex и вести са будућим датумом.
+{
+  "name": "reumatologija-sajt-nacrt",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "../dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

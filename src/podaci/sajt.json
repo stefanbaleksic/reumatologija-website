@@ -1,0 +1,79 @@
+{
+  "naziv": "Институт за реуматологију",
+  "mesto": "Београд",
+  "opis": "Институт за реуматологију, Београд: информације за пацијенте, распоред рада, контакт телефони и обавештења.",
+  "adresa": "Ресавска 69, 11000 Београд",
+  "mapa_link": "https://www.openstreetmap.org/search?query=%D0%A0%D0%B5%D1%81%D0%B0%D0%B2%D1%81%D0%BA%D0%B0%2069%2C%20%D0%91%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D0%B4",
+  "glavni_salter": "011/3600-931",
+  "pacijenti_telefon": "011/3600-891",
+  "pacijenti_vreme": "10:00–12:00",
+  "pacijenti_email": "info.pacijenti@reumatologija.org.rs",
+  "istaknuto_dugme": { "tekst": "Пријем и заказивање", "link": "prijem-i-zakazivanje.html" },
+  "meni": [
+    {
+      "naziv": "За пацијенте",
+      "stavke": [
+        { "naziv": "Пријем и заказивање", "link": "prijem-i-zakazivanje.html" },
+        { "naziv": "Преузимање биолошке терапије", "link": "bioloska-terapija.html" },
+        { "naziv": "Посете", "link": "prijem-i-zakazivanje.html#posete" },
+        { "naziv": "Заштита права пацијената", "link": "kontakt.html#prava-pacijenata" }
+      ]
+    },
+    {
+      "naziv": "Институт",
+      "stavke": [
+        { "naziv": "О Институту", "link": "o-institutu.html" },
+        { "naziv": "Одељења и службе", "link": "odeljenja-i-sluzbe.html" },
+        { "naziv": "Историјат", "link": "o-institutu.html#istorijat" },
+        { "naziv": "Вести и обавештења", "link": "vesti.html" }
+      ]
+    },
+    {
+      "naziv": "Јавност рада",
+      "stavke": [
+        { "naziv": "Финансијски извештаји", "link": "https://www.reumatologija.org.rs/финисијски-извештај/" },
+        { "naziv": "Јавне набавке", "link": "https://www.reumatologija.org.rs/javne-nabavke/" },
+        { "naziv": "Одлуке и огласи", "link": "https://www.reumatologija.org.rs/одлуке-и-огласи" },
+        { "naziv": "Интерна акта", "link": "https://www.reumatologija.org.rs/систематизација/" }
+      ]
+    },
+    {
+      "naziv": "Контакт",
+      "stavke": [
+        { "naziv": "Контакт и телефони", "link": "kontakt.html" },
+        { "naziv": "Медицинске службе", "link": "odeljenja-i-sluzbe.html" },
+        { "naziv": "Немедицинске службе", "link": "kontakt.html#nemedicinske-sluzbe" },
+        { "naziv": "Како до нас", "link": "kontakt.html#kako-do-nas" }
+      ]
+    }
+  ],
+  "podnozje": [
+    {
+      "naslov": "За пацијенте",
+      "stavke": [
+        { "naziv": "Пријем и заказивање", "link": "prijem-i-zakazivanje.html" },
+        { "naziv": "Биолошка терапија", "link": "bioloska-terapija.html" },
+        { "naziv": "Посете", "link": "prijem-i-zakazivanje.html#posete" },
+        { "naziv": "Заштита права пацијената", "link": "kontakt.html#prava-pacijenata" }
+      ]
+    },
+    {
+      "naslov": "Институт",
+      "stavke": [
+        { "naziv": "О Институту", "link": "o-institutu.html" },
+        { "naziv": "Одељења и службе", "link": "odeljenja-i-sluzbe.html" },
+        { "naziv": "Вести и обавештења", "link": "vesti.html" },
+        { "naziv": "Контакт", "link": "kontakt.html" }
+      ]
+    },
+    {
+      "naslov": "Јавност рада",
+      "stavke": [
+        { "naziv": "Финансијски извештаји", "link": "https://www.reumatologija.org.rs/финисијски-извештај/" },
+        { "naziv": "Јавне набавке", "link": "https://www.reumatologija.org.rs/javne-nabavke/" },
+        { "naziv": "Одлуке и огласи", "link": "https://www.reumatologija.org.rs/одлуке-и-огласи" },
+        { "naziv": "Унутрашње узбуњивање", "link": "https://www.reumatologija.org.rs/wp-content/uploads/2023/02/PRAVILNIK-O-UNUTRASNJEM-UZBUNJIVANJU.pdf" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+dist/
+__pycache__/
+.DS_Store
+alati/node_modules
+alati/package-lock.json
+alati/.axe-provera.cjs
