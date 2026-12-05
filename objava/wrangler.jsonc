@@ -1,0 +1,15 @@
+// Cloudflare Worker за објаву сајта Института (само статички фајлови из dist/).
+// Адреса за пробу: reumatologija.stefanbaleksic.com. Прави домен се касније додаје у Cloudflare-у:
+// Workers › reumatologija-sajt › Settings › Domains & Routes (и мења SAJT_ADRESA у .github/workflows/objava.yml).
+{
+  "name": "reumatologija-sajt",
+  "compatibility_date": "2026-11-01",
+  "routes": [
+    { "pattern": "reumatologija.stefanbaleksic.com", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "../dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

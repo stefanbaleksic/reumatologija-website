@@ -1,0 +1,40 @@
+# Дугме „Објави нацрт на сајт“ у CMS-у (actions у .pages.yml): измене са гране nacrt прелазе на main,
+# па се покреће објава сајта.
+name: Objavi nacrt
+
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: Подаци из Pages CMS-а (JSON)
+        required: false
+        type: string
+
+concurrency:
+  group: objavi-nacrt
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  objavi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Нацрт на сајт
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "Reumatologija CMS"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git fetch origin nacrt || { echo "::error::Грана nacrt не постоји."; exit 1; }
+          if [ -z "$(git log --oneline HEAD..origin/nacrt)" ]; then echo "Нацрт нема нових измена."; exit 0; fi
+          git merge --no-edit origin/nacrt -m "Објава нацрта"
+          git push origin main
+          gh workflow run objava.yml --ref main

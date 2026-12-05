@@ -1,0 +1,470 @@
+# Pages CMS (https://pagescms.org): уређивање сајта Института из прегледача, без програмирања.
+# CMS ради на reumatologija-cms.stefanbaleksic.com (репозиторијум stefanbaleksic/reumatologija-cms).
+# Све измене иду на грану „nacrt“ и виде се на пробној адреси; дугме „Објави нацрт на сајт“
+# пребацује их на прави сајт (.github/workflows/objavi-nacrt.yml). Упутство: CMS.md
+#
+# ВАЖНО: CMS брише из JSON фајла свако поље које овде није описано.
+# Кад build.py почне да чита ново поље, додајте га и овде.
+actions:
+  - name: objavi
+    label: Објави нацрт на сајт
+    icon: Rocket01
+    workflow: objavi-nacrt.yml
+    ref: main
+    scope: sidebar
+    confirm: { title: 'Објавити све измене из нацрта на сајт?', button: Објави }
+
+media:
+  - name: foto
+    label: Фотографије (Unsplash, преузете)
+    input: static/img/foto
+    output: /static/img/foto
+    rename: safe
+    categories: [image]
+  - name: dokumenti
+    label: Документи (PDF, Word)
+    input: static/dokumenti
+    output: /static/dokumenti
+    rename: safe
+    categories: [document]
+
+
+# ---------------------------------------------------------------- делови који се понављају
+components:
+  bogat-tekst:
+    type: rich-text
+    label: Текст
+    options:
+      format: html
+      media: dokumenti
+
+  kratak-html:
+    type: text
+    label: 'Текст (може <strong>, <a href="…">)'
+
+  b-naslov:
+    label: Наслов одељка
+    fields:
+      - { name: tekst, label: Наслов, type: string, required: true }
+      - name: nivo
+        label: Величина
+        type: select
+        default: '2'
+        options:
+          values:
+            - { value: '2', label: Велики наслов (H2) }
+            - { value: '3', label: Поднаслов (H3) }
+      - { name: id, label: 'Сидро за линк (латиница, нпр. radno-vreme; онда линк strana.html#radno-vreme)', type: string }
+      - { name: u_sadrzaju, label: 'Текст у оквиру „На овој страници“ (празно = не приказује се; тражи сидро)', type: string }
+
+  b-tekst:
+    label: Текст
+    fields:
+      - { name: sadrzaj, component: bogat-tekst }
+
+  b-ukratko:
+    label: Укратко (истакнут текст на врху)
+    fields:
+      - { name: tekst, component: kratak-html }
+
+  b-napomena:
+    label: Напомена (ситнији текст)
+    fields:
+      - { name: tekst, component: kratak-html }
+
+  b-upozorenje:
+    label: Обавештење у оквиру
+    fields:
+      - name: vrsta
+        label: Врста
+        type: select
+        default: info
+        options:
+          values:
+            - { value: info, label: Информација (плаво) }
+            - { value: upozorenje, label: Упозорење (црвено) }
+      - { name: naslov, label: Наслов, type: string }
+      - { name: tekst, component: kratak-html }
+
+  b-provera:
+    label: Списак са квачицама
+    fields:
+      - name: stavke
+        label: Ставке
+        type: object
+        list: true
+        fields:
+          - { name: tekst, component: kratak-html }
+
+  b-lista:
+    label: Списак
+    fields:
+      - { name: uvod, label: Реченица изнад списка, type: text }
+      - { name: sitna, label: Ситнија слова (нпр. правни основ), type: boolean }
+      - name: stavke
+        label: Ставке
+        type: object
+        list: true
+        fields:
+          - { name: tekst, component: kratak-html }
+
+  b-koraci:
+    label: Кораци или историјат
+    fields:
+      - { name: vremenska, label: 'Временска линија (наслов ставке је година, нпр. 1951)', type: boolean }
+      - name: stavke
+        label: Ставке
+        type: object
+        list: true
+        fields:
+          - { name: naslov, label: 'Наслов корака (или година)', type: string, required: true }
+          - { name: tekst, component: kratak-html }
+
+  b-kartice:
+    label: Картице (линкови)
+    fields:
+      - { name: numerisane, label: Нумерисане, type: boolean }
+      - name: stavke
+        label: Картице
+        type: object
+        list: true
+        fields:
+          - { name: naslov, label: Наслов, type: string, required: true }
+          - { name: opis, label: Опис, type: string }
+          - { name: link, label: 'Линк (нпр. kontakt.html или https://…)', type: string }
+
+  b-telefoni:
+    label: Телефони
+    fields:
+      - { name: naslov, label: Наслов изнад списка, type: string }
+      - name: stavke
+        label: Бројеви
+        type: object
+        list: true
+        fields:
+          - { name: naziv, label: Служба, type: string, required: true }
+          - { name: broj, label: 'Број (више бројева раздвојите са · )', type: string, required: true }
+
+  b-sluzbe:
+    label: Службе и одељења (картице)
+    fields:
+      - name: stavke
+        label: Службе
+        type: object
+        list: true
+        fields:
+          - { name: naziv, label: Назив, type: string, required: true }
+          - { name: rukovodilac, label: Руководи, type: string }
+          - { name: sestra, label: Одговорна сестра или техничар, type: string }
+          - { name: telefoni, label: Телефон, type: string }
+          - { name: email, label: Имејл, type: string }
+          - { name: napomena, component: kratak-html }
+
+  b-brojke:
+    label: Бројке
+    fields:
+      - name: stavke
+        label: Бројке
+        type: object
+        list: true
+        fields:
+          - { name: broj, label: 'Број (нпр. 1951)', type: string, required: true }
+          - { name: opis, label: 'Опис (нпр. година оснивања)', type: string, required: true }
+
+  b-fajlovi:
+    label: Документи за преузимање
+    fields:
+      - name: stavke
+        label: Документи
+        type: object
+        list: true
+        fields:
+          - { name: naziv, label: Назив, type: string, required: true }
+          - { name: link, label: 'Линк (/static/dokumenti/… или https://…)', type: string, required: true }
+          - { name: opis, label: 'Опис (нпр. PDF, 2 стране)', type: string }
+
+  b-slucaj:
+    label: Случај (нумерисан одељак са упозорењем)
+    fields:
+      - { name: broj, label: 'Број (нпр. 1)', type: string }
+      - { name: naslov, label: Наслов, type: string, required: true }
+      - { name: id, label: 'Сидро (латиница, нпр. slucaj-1)', type: string, required: true }
+      - { name: uvod, component: bogat-tekst }
+      - { name: upozorenje_naslov, label: Наслов упозорења, type: string }
+      - { name: upozorenje_tekst, label: 'Текст упозорења', component: kratak-html }
+      - { name: pre_stavki, label: Текст пре списка, component: bogat-tekst }
+      - name: stavke
+        label: Ставке са квачицама
+        type: object
+        list: true
+        fields:
+          - { name: tekst, component: kratak-html }
+
+  b-html:
+    label: HTML (напредно)
+    fields:
+      - { name: kod, label: HTML, type: code, options: { format: html } }
+
+
+# ---------------------------------------------------------------- садржај
+content:
+  - name: pocetna
+    label: Почетна страница
+    type: file
+    path: src/podaci/pocetna.json
+    format: json
+    fields:
+      - { name: nadnaslov, label: Наднаслов (мала слова изнад наслова), type: string }
+      - { name: naslov, label: Наслов, type: string, required: true }
+      - { name: uvod, label: Увод, type: text }
+      - { name: opis, label: Опис за Google и дељење, type: text }
+      - name: zadaci
+        label: Брзи линкови (четири плочице)
+        type: object
+        list: true
+        fields:
+          - { name: naslov, label: Наслов, type: string, required: true }
+          - { name: opis, label: Опис, type: string }
+          - { name: link, label: Линк, type: string, required: true }
+          - name: ikona
+            label: Икона
+            type: select
+            default: info
+            options:
+              values:
+                - { value: entry, label: Улаз }
+                - { value: calendar, label: Календар }
+                - { value: clock, label: Сат }
+                - { value: pill, label: Лек }
+                - { value: users, label: Људи }
+                - { value: shield, label: Штит }
+                - { value: phone, label: Телефон }
+                - { value: mail, label: Имејл }
+                - { value: doc, label: Документ }
+                - { value: location, label: Адреса }
+                - { value: info, label: Информација }
+                - { value: warning, label: Упозорење }
+      - { name: kontakt_naslov, label: Наслов контакт картице, type: string }
+      - { name: kontakt_tekst, label: Текст контакт картице, type: text }
+      - name: telefoni
+        label: Телефони на почетној
+        type: object
+        list: true
+        fields:
+          - { name: naziv, label: Служба, type: string, required: true }
+          - { name: broj, label: Број, type: string, required: true }
+      - name: javnost
+        label: Јавност рада (картице на дну)
+        type: object
+        list: true
+        fields:
+          - { name: naslov, label: Наслов, type: string, required: true }
+          - { name: opis, label: Опис, type: string }
+          - { name: link, label: Линк, type: string, required: true }
+
+  # Вести: један фајл по вести (src/podaci/vesti/<slug>.json), страница vest-<slug>.html.
+  - name: vesti
+    label: Вести и обавештења
+    type: collection
+    path: src/podaci/vesti
+    format: json
+    filename: '{fields.slug}.json'
+    subfolders: false
+    view:
+      fields: [naslov, datum, vrsta, istaknuto]
+      primary: naslov
+      sort: [datum, naslov]
+      search: [naslov, izvod]
+      default: { sort: datum, order: desc }
+    fields:
+      - { name: naslov, label: Наслов, type: string, required: true }
+      - { name: slug, label: 'Адреса (латиница, без размака, нпр. zabrana-poseta → vest-zabrana-poseta.html)', type: string, required: true }
+      - name: datum
+        label: 'Датум (празно = стално обавештење; будући датум = вест се појави тог дана)'
+        type: date
+      - name: vrsta
+        label: Врста
+        type: select
+        default: info
+        options:
+          values:
+            - { value: upozorenje, label: Важно обавештење (црвено) }
+            - { value: info, label: Обавештење (плаво) }
+            - { value: vest, label: Вест (зелено) }
+            - { value: oglas, label: Оглас (сиво) }
+      - { name: istaknuto, label: Истакни на почетној (највише три), type: boolean }
+      - { name: izvod, label: Кратак опис (картица и Google), type: text }
+      - { name: html, label: Текст вести, component: bogat-tekst }
+      - { name: link, label: 'Дугме: линк (опционо)', type: string }
+      - { name: link_tekst, label: 'Дугме: текст (нпр. Детаљно упутство)', type: string }
+      - name: dokumenti
+        label: Документи
+        type: object
+        list: true
+        fields:
+          - { name: naziv, label: Назив, type: string, required: true }
+          - { name: link, label: 'Линк (/static/dokumenti/… или https://…)', type: string, required: true }
+          - { name: opis, label: Опис, type: string }
+
+  - name: stranice
+    label: Странице
+    type: group
+    items:
+      - name: stranica-prijem
+        label: Пријем и заказивање
+        type: file
+        path: src/podaci/stranice/prijem-i-zakazivanje.json
+        format: json
+        fields: &polja-stranice
+          - { name: naslov, label: Наслов странице, type: string, required: true }
+          - { name: nadnaslov, label: Наднаслов (мала слова изнад наслова), type: string }
+          - { name: putanja, label: 'Одељак у путањи (нпр. За пацијенте)', type: string }
+          - { name: uvod, label: Увод испод наслова, type: text }
+          - { name: opis, label: Опис за Google и дељење, type: text }
+          - name: slika
+            label: 'Фотографија у заглављу (име из „Фотографије са Unsplash-а“, нпр. hodnik; празно = без слике)'
+            type: string
+          - name: oznake
+            label: Ознаке испод увода
+            type: object
+            list: true
+            fields:
+              - { name: tekst, label: Текст, type: string, required: true }
+              - { name: istaknuto, label: Истакнута (плава), type: boolean }
+          - name: blokovi
+            label: Садржај (блокови)
+            type: block
+            list: true
+            blocks:
+              - { name: naslov, component: b-naslov }
+              - { name: tekst, component: b-tekst }
+              - { name: ukratko, component: b-ukratko }
+              - { name: napomena, component: b-napomena }
+              - { name: upozorenje, component: b-upozorenje }
+              - { name: provera, component: b-provera }
+              - { name: lista, component: b-lista }
+              - { name: koraci, component: b-koraci }
+              - { name: kartice, component: b-kartice }
+              - { name: telefoni, component: b-telefoni }
+              - { name: sluzbe, component: b-sluzbe }
+              - { name: brojke, component: b-brojke }
+              - { name: fajlovi, component: b-fajlovi }
+              - { name: slucaj, component: b-slucaj }
+              - { name: html, component: b-html }
+          - name: bocno
+            label: Бочна колона
+            type: block
+            list: true
+            blocks:
+              - name: sadrzaj
+                label: 'Оквир „На овој страници“ (ставке су наслови са сидром)'
+                fields:
+                  - { name: naslov, label: Наслов оквира, type: string, default: На овој страници }
+              - name: okvir
+                label: Оквир
+                fields:
+                  - { name: naslov, label: Наслов, type: string, required: true }
+                  - { name: tekst, component: kratak-html }
+                  - name: lista
+                    label: Списак са квачицама
+                    type: object
+                    list: true
+                    fields:
+                      - { name: tekst, component: kratak-html }
+                  - { name: telefon, label: Телефон, type: string }
+                  - { name: email, label: Имејл, type: string }
+                  - { name: dugme_tekst, label: Текст дугмета, type: string }
+                  - { name: dugme_link, label: Линк дугмета, type: string }
+              - { name: html, label: HTML (напредно), fields: [{ name: kod, label: HTML, type: code, options: { format: html } }] }
+      - name: stranica-bioloska
+        label: Биолошка терапија
+        type: file
+        path: src/podaci/stranice/bioloska-terapija.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-odeljenja
+        label: Одељења и службе
+        type: file
+        path: src/podaci/stranice/odeljenja-i-sluzbe.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-o-institutu
+        label: О Институту
+        type: file
+        path: src/podaci/stranice/o-institutu.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-kontakt
+        label: Контакт
+        type: file
+        path: src/podaci/stranice/kontakt.json
+        format: json
+        fields: *polja-stranice
+
+  - name: podesavanja
+    label: Подешавања
+    type: group
+    items:
+      - name: sajt
+        label: Мени, подножје и контакт
+        type: file
+        path: src/podaci/sajt.json
+        format: json
+        fields:
+          - { name: naziv, label: Назив установе, type: string, required: true }
+          - { name: mesto, label: Место (испод назива), type: string }
+          - { name: opis, label: Опис сајта за Google, type: text }
+          - { name: adresa, label: Адреса, type: string }
+          - { name: mapa_link, label: Линк на мапу, type: string }
+          - { name: glavni_salter, label: Телефон главног шалтера, type: string }
+          - { name: pacijenti_telefon, label: Телефон за питања пацијената, type: string }
+          - { name: pacijenti_vreme, label: 'Када се јавља (нпр. 10:00–12:00)', type: string }
+          - { name: pacijenti_email, label: Имејл за пацијенте, type: string }
+          - name: istaknuto_dugme
+            label: Дугме у менију
+            type: object
+            fields:
+              - { name: tekst, label: Текст, type: string }
+              - { name: link, label: Линк, type: string }
+          - name: meni
+            label: Главни мени
+            type: object
+            list: true
+            fields:
+              - { name: naziv, label: Назив групе, type: string, required: true }
+              - name: stavke
+                label: Ставке
+                type: object
+                list: true
+                fields:
+                  - { name: naziv, label: Назив, type: string, required: true }
+                  - { name: link, label: Линк, type: string, required: true }
+          - name: podnozje
+            label: Подножје (колоне линкова)
+            type: object
+            list: true
+            fields:
+              - { name: naslov, label: Наслов колоне, type: string, required: true }
+              - name: stavke
+                label: Линкови
+                type: object
+                list: true
+                fields:
+                  - { name: naziv, label: Назив, type: string, required: true }
+                  - { name: link, label: Линк, type: string, required: true }
+
+      # Нова фотографија: на unsplash.com отворите слику, из адресе копирајте ID (крај адресе,
+      # нпр. DnBtFBnqlRc), додајте ставку и сачувајте. GitHub је сам преузме (.github/workflows/slike.yml).
+      - name: slike
+        label: Фотографије са Unsplash-а
+        type: file
+        path: src/podaci/slike.json
+        format: json
+        list: true
+        fields:
+          - { name: ime, label: 'Кратко име (латиница, нпр. hodnik; то се упише у поље „Фотографија“ странице)', type: string, required: true }
+          - { name: unsplash_id, label: 'Unsplash ID (крај адресе слике)', type: string, required: true }
+          - { name: autor, label: Аутор (наводи се испод слике), type: string, required: true }
+          - { name: alt, label: Опис слике за слепе и слабовиде, type: text, required: true }
+          - { name: sirina, label: Ширина (попуњава се само), type: number, readonly: true }
+          - { name: visina, label: Висина (попуњава се само), type: number, readonly: true }

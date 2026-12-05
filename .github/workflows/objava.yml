@@ -1,0 +1,76 @@
+# Аутоматска објава: после сваке измене (нпр. вест сачувана у Pages CMS-у) сајт се поново прави,
+# проверава (линкови и приступачност) и, кад је објава укључена, шаље на Cloudflare.
+# Грана „nacrt“ иде на пробну адресу (Worker reumatologija-sajt-nacrt, без индексирања), а на прави сајт
+# прелази дугметом „Објави нацрт на сајт“ у CMS-у (objavi-nacrt.yml).
+# Укључивање: у Settings › Secrets and variables › Actions додати тајне CLOUDFLARE_API_TOKEN и
+# CLOUDFLARE_ACCOUNT_ID и променљиву OBJAVA_UKLJUCENA = da. Упутство: CMS.md.
+name: Objava sajta
+
+on:
+  push:
+    branches: [main, nacrt]
+    paths-ignore:
+      - "**.md"
+  pull_request:
+  workflow_dispatch:
+  # Заказане вести: сваке ноћи после поноћи по београдском времену сајт се прави поново.
+  schedule:
+    - cron: "5 23 * * *"
+
+concurrency:
+  group: objava-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  objava:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NACRT: ${{ github.ref_name == 'nacrt' && '1' || '' }}
+      SAJT_ADRESA: https://reumatologija.stefanbaleksic.com
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Сајт
+        run: python3 build.py
+
+      - name: Алати за проверу
+        working-directory: alati
+        run: |
+          npm install --no-save axe-core@4.10.2 playwright@1.49.1
+          npx playwright install --with-deps chromium
+
+      - name: Провера (линкови, наслови, приступачност)
+        run: python3 alati/provera.py --axe
+
+      - name: Објава на Cloudflare
+        if: ${{ github.event_name != 'pull_request' && vars.OBJAVA_UKLJUCENA == 'da' && github.ref_name == 'main' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4 deploy --config objava/wrangler.jsonc
+
+      - name: Објава нацрта на пробну адресу
+        if: ${{ github.event_name != 'pull_request' && vars.OBJAVA_UKLJUCENA == 'da' && github.ref_name == 'nacrt' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          # пробна адреса сме да се прикаже у прегледу поред уредника у CMS-у
+          sed -i "/X-Frame-Options/d; s#frame-ancestors 'none'#frame-ancestors https://reumatologija-cms.stefanbaleksic.com#" dist/_headers
+          npx --yes wrangler@4 deploy --config objava/wrangler-nacrt.jsonc
+
+      - name: Објава није укључена
+        if: ${{ vars.OBJAVA_UKLJUCENA != 'da' }}
+        run: echo "::notice::Сајт је направљен и проверен. Објава на Cloudflare није укључена (променљива OBJAVA_UKLJUCENA)."
