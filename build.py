@@ -524,6 +524,44 @@ def foto_zgrade(p):
             f'width="{sirina}" height="{visina}" fetchpriority="high"></figure>')
 
 
+def sekcija_udruzenje(u):
+    """Секција о удружењу пацијената на почетној (ORS): опис, сарадња и хелпер на Институту."""
+    if not u or not u.get("naslov"):
+        return ""
+    skr = f' <span class="udr-skr" lang="sr-Latn">({e(u["skraceno"])})</span>' if u.get("skraceno") else ""
+    saradnja = "".join(f'<li>{bogat(x["tekst"])}</li>' for x in u.get("saradnja", []))
+    tel = u.get("helper_telefon")
+    helper = ""
+    if u.get("helper_naslov"):
+        red = [f'<h3>{e(u["helper_naslov"])}</h3><dl>']
+        if u.get("helper_mesto"):
+            red.append(f'<div class="contact-line">{ikona("location")}<dt>Где</dt><dd>{e(u["helper_mesto"])}</dd></div>')
+        if u.get("helper_vreme"):
+            red.append(f'<div class="contact-line">{ikona("clock")}<dt>Када</dt><dd>{e(u["helper_vreme"])}</dd></div>')
+        if tel:
+            red.append(f'<div class="contact-line">{ikona("phone")}<dt>Телефон</dt><dd><a class="mono" href="{tel_href(tel)}">{e(tel)}</a></dd></div>')
+        red.append("</dl>")
+        if u.get("helper_napomena"):
+            red.append(f'<p class="note">{e(u["helper_napomena"])}</p>')
+        helper = '<div class="udr-helper">' + "".join(red) + "</div>"
+    dugme = (f'<a class="btn btn-default" {link_attr(u["link"])}>{e(u.get("link_tekst") or u["link"])}'
+             f'<span class="sr-only"> (спољни сајт)</span>{ikona("chevron-right")}</a>') if u.get("link") else ""
+    return f'''<section class="block udruzenje" aria-labelledby="udruzenje-naslov"><div class="wrap">
+  <div class="udr-kartica">
+    <div class="udr-tekst">
+      <p class="eyebrow">{e(u.get("nadnaslov"))}</p>
+      <h2 id="udruzenje-naslov">{e(u["naslov"])}{skr}</h2>
+      <div class="prose">{bogat(u.get("tekst"))}</div>
+      {f'<h3>{e(u["saradnja_naslov"])}</h3>' if u.get("saradnja_naslov") else ""}
+      {f'<ul class="mini-check">{saradnja}</ul>' if saradnja else ""}
+      {dugme}
+    </div>
+    {helper}
+  </div>
+</div></section>
+'''
+
+
 def pocetna(vesti):
     p = ucitaj("pocetna.json")
     s = SAJT
@@ -584,6 +622,7 @@ def pocetna(vesti):
   </div>
 </div></section>
 
+{sekcija_udruzenje(p.get("udruzenje"))}
 <section class="block" aria-labelledby="javnost"><div class="wrap">
   <div class="section-head"><h2 id="javnost">Институт и јавност рада</h2></div>
   <ul class="grid-links">{javnost}</ul>

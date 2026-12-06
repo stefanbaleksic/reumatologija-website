@@ -274,6 +274,28 @@ content:
           - { name: naslov, label: Наслов, type: string, required: true }
           - { name: opis, label: Опис, type: string }
           - { name: link, label: Линк, type: string, required: true }
+      - name: udruzenje
+        label: Удружење пацијената (ORS)
+        type: object
+        fields:
+          - { name: nadnaslov, label: Наднаслов, type: string }
+          - { name: naslov, label: 'Назив удружења (празно = секција се не приказује)', type: string }
+          - { name: skraceno, label: Скраћени назив, type: string }
+          - { name: tekst, label: О удружењу, component: kratak-html }
+          - { name: saradnja_naslov, label: Наслов дела о сарадњи, type: string }
+          - name: saradnja
+            label: Сарадња са Институтом
+            type: object
+            list: true
+            fields:
+              - { name: tekst, component: kratak-html }
+          - { name: link, label: Адреса сајта удружења, type: string }
+          - { name: link_tekst, label: Текст дугмета, type: string }
+          - { name: helper_naslov, label: Наслов оквира за хелпера, type: string }
+          - { name: helper_mesto, label: Где, type: string }
+          - { name: helper_vreme, label: Када, type: string }
+          - { name: helper_telefon, label: Телефон хелпера, type: string }
+          - { name: helper_napomena, label: Напомена, type: string }
 
   # Вести: један фајл по вести (src/podaci/vesti/<slug>.json), страница vest-<slug>.html.
   - name: vesti
