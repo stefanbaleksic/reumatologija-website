@@ -399,3 +399,16 @@ html:not(.js) .nav-toggle{display:none!important}
 .pitanje summary:hover{background:var(--bg-subtle)}
 .pitanje>.prose{padding:var(--sp-3) var(--sp-4) var(--sp-4)}
 .pitanje>.prose>:last-child{margin-bottom:0}
+
+/* Почетна: удружење пацијената (ORS) */
+.udr-kartica{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--sp-6);background:var(--bg-subtle);border:1px solid var(--border-default);border-left:4px solid var(--brand-red);border-radius:var(--radius-lg);padding:var(--sp-6)}
+.udr-tekst h2{font-size:var(--fs-xl);margin-bottom:var(--sp-3)}
+.udr-skr{color:var(--text-subtle);font-weight:500}
+.udr-tekst .prose{color:var(--text-default)}
+.udr-tekst h3{font-size:var(--fs-base);margin:var(--sp-4) 0 var(--sp-3)}
+.udr-tekst .btn{margin-top:var(--sp-5)}
+.udr-helper{align-self:start;background:var(--bg-default);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);padding:var(--sp-5)}
+.udr-helper h3{font-size:var(--fs-lg);margin-bottom:var(--sp-2)}
+.udr-helper dl{margin:0;display:flex;flex-direction:column;gap:var(--sp-4)}
+.udr-helper .contact-line dd{font-weight:500}
+@media (max-width:960px){.udr-kartica{grid-template-columns:minmax(0,1fr);padding:var(--sp-5)}}
