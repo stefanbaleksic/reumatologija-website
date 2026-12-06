@@ -1,0 +1,132 @@
+{
+  "naslov": "Institute of Rheumatology, Belgrade",
+  "nadnaslov": "English",
+  "putanja": "English",
+  "uvod": "A specialised public hospital in Belgrade for adults and children with rheumatic diseases. Founded in 1965 and a teaching base of the Faculty of Medicine, University of Belgrade.",
+  "opis": "Institute of Rheumatology, Belgrade: about the Institute, appointments, biologic therapy and contacts in English.",
+  "slika": "",
+  "oznake": [
+    {
+      "tekst": "Resavska 69, Belgrade",
+      "istaknuto": true
+    }
+  ],
+  "blokovi": [
+    {
+      "_block": "naslov",
+      "tekst": "About the Institute",
+      "nivo": "2",
+      "id": "about",
+      "u_sadrzaju": "About"
+    },
+    {
+      "_block": "tekst",
+      "sadrzaj": "<p>The Institute provides highly specialised outpatient and inpatient care for rheumatic diseases, as well as teaching, research and publishing. It has six inpatient wards, including a paediatric rheumatology unit, a day hospital, specialist outpatient clinics, laboratory and radiology departments, and a physical medicine and rehabilitation service.</p>"
+    },
+    {
+      "_block": "brojke",
+      "stavke": [
+        {
+          "broj": "1965",
+          "opis": "founded"
+        },
+        {
+          "broj": "6",
+          "opis": "inpatient wards"
+        },
+        {
+          "broj": "24 h",
+          "opis": "emergency service"
+        },
+        {
+          "broj": "1980",
+          "opis": "teaching base of the Faculty of Medicine"
+        }
+      ]
+    },
+    {
+      "_block": "naslov",
+      "tekst": "Appointments",
+      "nivo": "2",
+      "id": "appointments",
+      "u_sadrzaju": "Appointments"
+    },
+    {
+      "_block": "koraci",
+      "stavke": [
+        {
+          "naslov": "Referral",
+          "tekst": "A referral from your primary care doctor is required. Patients from outside Belgrade need a referral certified by the local branch of the National Health Insurance Fund (RFZO)."
+        },
+        {
+          "naslov": "First appointment",
+          "tekst": "For patients from Belgrade, the first appointment is booked by the primary care doctor through the IZIS system, not by phone."
+        },
+        {
+          "naslov": "Urgent referral",
+          "tekst": "Patients with an urgent referral, valid for 24 hours, are seen at the Institute's emergency clinic every day."
+        }
+      ]
+    },
+    {
+      "_block": "tekst",
+      "sadrzaj": "<p>Outpatient clinics are open from 7:00 to 20:00. The Institute's emergency service works 24 hours a day.</p>"
+    },
+    {
+      "_block": "naslov",
+      "tekst": "Biologic therapy",
+      "nivo": "2",
+      "id": "biologic",
+      "u_sadrzaju": "Biologic therapy"
+    },
+    {
+      "_block": "tekst",
+      "sadrzaj": "<p>Biologic therapy is collected in person by the patient, with a valid ID card, health insurance card and the specialist's report. A close family member or a legal guardian may collect it only in exceptional cases and with additional documents; please inform your doctor in advance.</p>"
+    },
+    {
+      "_block": "naslov",
+      "tekst": "Contact",
+      "nivo": "2",
+      "id": "contact",
+      "u_sadrzaju": "Contact"
+    },
+    {
+      "_block": "telefoni",
+      "stavke": [
+        {
+          "naziv": "Main desk, outpatient clinics",
+          "broj": "011/3600-931"
+        },
+        {
+          "naziv": "Questions about treatment (10:00–12:00)",
+          "broj": "011/3600-891"
+        },
+        {
+          "naziv": "Biologic therapy (12:00–14:00)",
+          "broj": "011/3600-913"
+        }
+      ]
+    },
+    {
+      "_block": "tekst",
+      "sadrzaj": "<p>Address: Resavska 69, 11000 Belgrade, Serbia. Email: <a href=\"mailto:info.pacijenti@reumatologija.org.rs\">info.pacijenti@reumatologija.org.rs</a>. From abroad, dial +381 11 instead of 011.</p>"
+    },
+    {
+      "_block": "napomena",
+      "tekst": "Detailed information is available in Serbian on the rest of this website."
+    }
+  ],
+  "bocno": [
+    {
+      "_block": "sadrzaj",
+      "naslov": "On this page"
+    },
+    {
+      "_block": "okvir",
+      "naslov": "Main desk",
+      "tekst": "Outpatient clinics, 7:00–20:00.",
+      "telefon": "011/3600-931"
+    }
+  ],
+  "jezik": "en"
+}

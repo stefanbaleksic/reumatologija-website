@@ -8,42 +8,154 @@
   "pacijenti_telefon": "011/3600-891",
   "pacijenti_vreme": "10:00–12:00",
   "pacijenti_email": "info.pacijenti@reumatologija.org.rs",
-  "istaknuto_dugme": { "tekst": "Пријем и заказивање", "link": "prijem-i-zakazivanje.html" },
+  "istaknuto_dugme": {
+    "tekst": "Пријем и заказивање",
+    "link": "prijem-i-zakazivanje.html"
+  },
   "meni": [
     {
       "naziv": "За пацијенте",
       "stavke": [
-        { "naziv": "Пријем и заказивање", "link": "prijem-i-zakazivanje.html" },
-        { "naziv": "Преузимање биолошке терапије", "link": "bioloska-terapija.html" },
-        { "naziv": "Посете", "link": "prijem-i-zakazivanje.html#posete" },
-        { "naziv": "Заштита права пацијената", "link": "kontakt.html#prava-pacijenata" }
+        {
+          "naziv": "Пријем и заказивање",
+          "link": "prijem-i-zakazivanje.html"
+        },
+        {
+          "naziv": "Припрема за преглед",
+          "link": "priprema-za-pregled.html"
+        },
+        {
+          "naziv": "Честа питања",
+          "link": "cesta-pitanja.html"
+        },
+        {
+          "naziv": "Реуматске болести од А до Ш",
+          "link": "reumatske-bolesti.html"
+        },
+        {
+          "naziv": "Преузимање биолошке терапије",
+          "link": "bioloska-terapija.html"
+        },
+        {
+          "naziv": "Ценовник услуга",
+          "link": "cenovnik.html"
+        },
+        {
+          "naziv": "Посете",
+          "link": "prijem-i-zakazivanje.html#posete"
+        },
+        {
+          "naziv": "Заштита права пацијената",
+          "link": "kontakt.html#prava-pacijenata"
+        }
+      ]
+    },
+    {
+      "naziv": "Одељења",
+      "stavke": [
+        {
+          "naziv": "Сва одељења и службе",
+          "link": "odeljenja-i-sluzbe.html"
+        },
+        {
+          "naziv": "Специјалистичке амбуланте",
+          "link": "specijalisticke-ambulante.html"
+        },
+        {
+          "naziv": "Дневна болница",
+          "link": "dnevna-bolnica.html"
+        },
+        {
+          "naziv": "Дечја реуматологија",
+          "link": "odeljenje-vi.html#deca"
+        },
+        {
+          "naziv": "Рехабилитација",
+          "link": "rehabilitacija.html"
+        },
+        {
+          "naziv": "Лабораторија",
+          "link": "laboratorija.html"
+        },
+        {
+          "naziv": "Радиологија и МР",
+          "link": "radiologija.html"
+        }
       ]
     },
     {
       "naziv": "Институт",
       "stavke": [
-        { "naziv": "О Институту", "link": "o-institutu.html" },
-        { "naziv": "Одељења и службе", "link": "odeljenja-i-sluzbe.html" },
-        { "naziv": "Историјат", "link": "o-institutu.html#istorijat" },
-        { "naziv": "Вести и обавештења", "link": "vesti.html" }
+        {
+          "naziv": "О Институту",
+          "link": "o-institutu.html"
+        },
+        {
+          "naziv": "Вести и обавештења",
+          "link": "vesti.html"
+        },
+        {
+          "naziv": "Образовање",
+          "link": "edukacija.html"
+        },
+        {
+          "naziv": "Наука и публикације",
+          "link": "nauka.html"
+        },
+        {
+          "naziv": "Посао на Институту",
+          "link": "karijera.html"
+        },
+        {
+          "naziv": "За лекаре: упућивање",
+          "link": "za-lekare.html"
+        }
       ]
     },
     {
       "naziv": "Јавност рада",
       "stavke": [
-        { "naziv": "Финансијски извештаји", "link": "https://www.reumatologija.org.rs/финисијски-извештај/" },
-        { "naziv": "Јавне набавке", "link": "https://www.reumatologija.org.rs/javne-nabavke/" },
-        { "naziv": "Одлуке и огласи", "link": "https://www.reumatologija.org.rs/одлуке-и-огласи" },
-        { "naziv": "Интерна акта", "link": "https://www.reumatologija.org.rs/систематизација/" }
+        {
+          "naziv": "Информатор о раду",
+          "link": "informator-o-radu.html"
+        },
+        {
+          "naziv": "Финансијски извештаји",
+          "link": "https://www.reumatologija.org.rs/финисијски-извештај/"
+        },
+        {
+          "naziv": "Јавне набавке",
+          "link": "https://www.reumatologija.org.rs/javne-nabavke/"
+        },
+        {
+          "naziv": "Одлуке и огласи",
+          "link": "https://www.reumatologija.org.rs/одлуке-и-огласи"
+        },
+        {
+          "naziv": "Интерна акта",
+          "link": "https://www.reumatologija.org.rs/систематизација/"
+        }
       ]
     },
     {
       "naziv": "Контакт",
       "stavke": [
-        { "naziv": "Контакт и телефони", "link": "kontakt.html" },
-        { "naziv": "Медицинске службе", "link": "odeljenja-i-sluzbe.html" },
-        { "naziv": "Немедицинске службе", "link": "kontakt.html#nemedicinske-sluzbe" },
-        { "naziv": "Како до нас", "link": "kontakt.html#kako-do-nas" }
+        {
+          "naziv": "Контакт и телефони",
+          "link": "kontakt.html"
+        },
+        {
+          "naziv": "Немедицинске службе",
+          "link": "kontakt.html#nemedicinske-sluzbe"
+        },
+        {
+          "naziv": "Како до нас",
+          "link": "kontakt.html#kako-do-nas"
+        },
+        {
+          "naziv": "English",
+          "link": "en.html"
+        }
       ]
     }
   ],
@@ -51,28 +163,92 @@
     {
       "naslov": "За пацијенте",
       "stavke": [
-        { "naziv": "Пријем и заказивање", "link": "prijem-i-zakazivanje.html" },
-        { "naziv": "Биолошка терапија", "link": "bioloska-terapija.html" },
-        { "naziv": "Посете", "link": "prijem-i-zakazivanje.html#posete" },
-        { "naziv": "Заштита права пацијената", "link": "kontakt.html#prava-pacijenata" }
+        {
+          "naziv": "Пријем и заказивање",
+          "link": "prijem-i-zakazivanje.html"
+        },
+        {
+          "naziv": "Припрема за преглед",
+          "link": "priprema-za-pregled.html"
+        },
+        {
+          "naziv": "Честа питања",
+          "link": "cesta-pitanja.html"
+        },
+        {
+          "naziv": "Биолошка терапија",
+          "link": "bioloska-terapija.html"
+        },
+        {
+          "naziv": "Посете",
+          "link": "prijem-i-zakazivanje.html#posete"
+        },
+        {
+          "naziv": "Заштита права пацијената",
+          "link": "kontakt.html#prava-pacijenata"
+        }
       ]
     },
     {
       "naslov": "Институт",
       "stavke": [
-        { "naziv": "О Институту", "link": "o-institutu.html" },
-        { "naziv": "Одељења и службе", "link": "odeljenja-i-sluzbe.html" },
-        { "naziv": "Вести и обавештења", "link": "vesti.html" },
-        { "naziv": "Контакт", "link": "kontakt.html" }
+        {
+          "naziv": "О Институту",
+          "link": "o-institutu.html"
+        },
+        {
+          "naziv": "Одељења и службе",
+          "link": "odeljenja-i-sluzbe.html"
+        },
+        {
+          "naziv": "Образовање и наука",
+          "link": "nauka.html"
+        },
+        {
+          "naziv": "Посао на Институту",
+          "link": "karijera.html"
+        },
+        {
+          "naziv": "Вести и обавештења",
+          "link": "vesti.html"
+        },
+        {
+          "naziv": "Контакт",
+          "link": "kontakt.html"
+        }
       ]
     },
     {
       "naslov": "Јавност рада",
       "stavke": [
-        { "naziv": "Финансијски извештаји", "link": "https://www.reumatologija.org.rs/финисијски-извештај/" },
-        { "naziv": "Јавне набавке", "link": "https://www.reumatologija.org.rs/javne-nabavke/" },
-        { "naziv": "Одлуке и огласи", "link": "https://www.reumatologija.org.rs/одлуке-и-огласи" },
-        { "naziv": "Унутрашње узбуњивање", "link": "https://www.reumatologija.org.rs/wp-content/uploads/2023/02/PRAVILNIK-O-UNUTRASNJEM-UZBUNJIVANJU.pdf" }
+        {
+          "naziv": "Информатор о раду",
+          "link": "informator-o-radu.html"
+        },
+        {
+          "naziv": "Финансијски извештаји",
+          "link": "https://www.reumatologija.org.rs/финисијски-извештај/"
+        },
+        {
+          "naziv": "Јавне набавке",
+          "link": "https://www.reumatologija.org.rs/javne-nabavke/"
+        },
+        {
+          "naziv": "Одлуке и огласи",
+          "link": "https://www.reumatologija.org.rs/одлуке-и-огласи"
+        },
+        {
+          "naziv": "Унутрашње узбуњивање",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2023/02/PRAVILNIK-O-UNUTRASNJEM-UZBUNJIVANJU.pdf"
+        },
+        {
+          "naziv": "Заштита података и колачићи",
+          "link": "privatnost.html"
+        },
+        {
+          "naziv": "Изјава о приступачности",
+          "link": "pristupacnost.html"
+        }
       ]
     }
   ]

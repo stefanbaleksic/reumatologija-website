@@ -1,0 +1,176 @@
+{
+  "naslov": "Наука и публикације",
+  "nadnaslov": "Институт",
+  "putanja": "Институт",
+  "uvod": "Институт се бави научноистраживачким радом из реуматологије и издаје часопис Acta Rheumatologica Belgradensia.",
+  "opis": "Научни рад, часопис Acta Rheumatologica Belgradensia и монографије Института за реуматологију.",
+  "slika": "",
+  "oznake": [],
+  "blokovi": [
+    {
+      "_block": "naslov",
+      "tekst": "Служба за научноистраживачку и образовну делатност",
+      "nivo": "2",
+      "id": "sluzba",
+      "u_sadrzaju": "Служба"
+    },
+    {
+      "_block": "sluzbe",
+      "stavke": [
+        {
+          "naziv": "Служба за научноистраживачку и образовну делатност",
+          "rukovodilac": "Доц. др Мирјана Златковић-Швенда, виши научни сарадник",
+          "telefoni": "011/3600-827"
+        }
+      ]
+    },
+    {
+      "_block": "naslov",
+      "tekst": "Истраживачи",
+      "nivo": "2",
+      "id": "istrazivaci",
+      "u_sadrzaju": "Истраживачи"
+    },
+    {
+      "_block": "brojke",
+      "stavke": [
+        {
+          "broj": "4",
+          "opis": "доктора наука"
+        },
+        {
+          "broj": "2",
+          "opis": "научна сарадника"
+        },
+        {
+          "broj": "5",
+          "opis": "магистара наука"
+        },
+        {
+          "broj": "7",
+          "opis": "примаријуса"
+        }
+      ]
+    },
+    {
+      "_block": "napomena",
+      "tekst": "Бројеви се односе на запослене који нису наставно особље, према старом сајту. Нацрт: треба потврдити са Институтом."
+    },
+    {
+      "_block": "naslov",
+      "tekst": "Acta Rheumatologica Belgradensia",
+      "nivo": "2",
+      "id": "acta",
+      "u_sadrzaju": "Acta Rheumatologica"
+    },
+    {
+      "_block": "tekst",
+      "sadrzaj": "<p><em lang=\"la\">Acta Rheumatologica Belgradensia</em> је часопис Института. Свако годиште има додатак (суплемент) са зборником радова.</p>"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "Годиште 52, суплемент 1",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2022/09/Zbornik-za-Sajt.pdf",
+          "opis": "2022"
+        },
+        {
+          "naziv": "Годиште 51, суплемент 1",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2021/10/Zbornik-2021-low-rez-3.pdf",
+          "opis": "2021"
+        },
+        {
+          "naziv": "Годиште 50, суплемент 1",
+          "link": "https://reumatologija.org.rs/podaci/acta/zbornik_radova_2020.pdf",
+          "opis": "2020"
+        },
+        {
+          "naziv": "Годиште 49, суплемент 1",
+          "link": "http://reumatologija.org.rs/podaci/acta/acta49.2019.pdf",
+          "opis": "2019"
+        },
+        {
+          "naziv": "Годиште 48, суплемент 1",
+          "link": "http://reumatologija.org.rs/podaci/acta/acta48.2018.pdf",
+          "opis": "2018"
+        },
+        {
+          "naziv": "Годиште 47, суплемент 1",
+          "link": "http://reumatologija.org.rs/podaci/acta/acta47.2017.pdf",
+          "opis": "2017"
+        },
+        {
+          "naziv": "Годиште 46, суплемент 1",
+          "link": "http://reumatologija.org.rs/podaci/acta/acta46.2016.pdf",
+          "opis": "2016"
+        },
+        {
+          "naziv": "Годиште 45, суплемент 1",
+          "link": "http://reumatologija.org.rs/podaci/acta/acta45.2015.pdf",
+          "opis": "2015"
+        },
+        {
+          "naziv": "Годиште 44, суплемент 1",
+          "link": "http://reumatologija.org.rs/podaci/acta/acta44.2014.pdf",
+          "opis": "2014"
+        },
+        {
+          "naziv": "Годиште 43, суплемент 1",
+          "link": "http://reumatologija.org.rs/podaci/acta/acta43.2013.pdf",
+          "opis": "2013"
+        },
+        {
+          "naziv": "Годиште 42, суплемент 1",
+          "link": "http://reumatologija.org.rs/podaci/acta/acta42.2012.pdf",
+          "opis": "2012"
+        }
+      ]
+    },
+    {
+      "_block": "napomena",
+      "tekst": "Године уз годишта 42 до 49 прочитане су из назива PDF фајлова. Старија годишта (35 до 41) налазе се на <a href=\"https://www.reumatologija.org.rs/acta-rheum-beograd/\">старом сајту</a>."
+    },
+    {
+      "_block": "naslov",
+      "tekst": "Монографије",
+      "nivo": "2",
+      "id": "monografije",
+      "u_sadrzaju": "Монографије"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "Сјогренов синдром",
+          "link": "http://www.reumatologija.org.rs/podaci/monografija/SjogrenovSindrom.pdf",
+          "opis": "Монографија Института"
+        }
+      ]
+    },
+    {
+      "_block": "naslov",
+      "tekst": "Истраживачки пројекти",
+      "nivo": "2",
+      "id": "projekti",
+      "u_sadrzaju": "Пројекти"
+    },
+    {
+      "_block": "upozorenje",
+      "vrsta": "upozorenje",
+      "naslov": "Подаци недостају",
+      "tekst": "Списак текућих истраживачких пројеката и клиничких студија није објављен на старом сајту. Институт треба да достави податке."
+    }
+  ],
+  "bocno": [
+    {
+      "_block": "sadrzaj",
+      "naslov": "На овој страници"
+    },
+    {
+      "_block": "okvir",
+      "naslov": "Служба за науку и образовање",
+      "telefon": "011/3600-827"
+    }
+  ]
+}

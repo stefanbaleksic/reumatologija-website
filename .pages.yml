@@ -200,6 +200,17 @@ components:
         fields:
           - { name: tekst, component: kratak-html }
 
+  b-pitanja:
+    label: Питања и одговори (отварају се кликом)
+    fields:
+      - name: stavke
+        label: Питања
+        type: object
+        list: true
+        fields:
+          - { name: pitanje, label: Питање, type: string, required: true }
+          - { name: odgovor, label: Одговор, component: bogat-tekst }
+
   b-html:
     label: HTML (напредно)
     fields:
@@ -321,6 +332,11 @@ content:
           - { name: naslov, label: Наслов странице, type: string, required: true }
           - { name: nadnaslov, label: Наднаслов (мала слова изнад наслова), type: string }
           - { name: putanja, label: 'Одељак у путањи (нпр. За пацијенте)', type: string }
+          - { name: putanja_link, label: 'Линк одељка у путањи (нпр. odeljenja-i-sluzbe.html; празно = без линка)', type: string }
+          - name: jezik
+            label: Језик странице
+            type: select
+            options: { values: [{ value: '', label: Српски }, { value: en, label: English }] }
           - { name: uvod, label: Увод испод наслова, type: text }
           - { name: opis, label: Опис за Google и дељење, type: text }
           - name: slika
@@ -352,6 +368,7 @@ content:
               - { name: brojke, component: b-brojke }
               - { name: fajlovi, component: b-fajlovi }
               - { name: slucaj, component: b-slucaj }
+              - { name: pitanja, component: b-pitanja }
               - { name: html, component: b-html }
           - name: bocno
             label: Бочна колона
@@ -400,6 +417,144 @@ content:
         label: Контакт
         type: file
         path: src/podaci/stranice/kontakt.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-priprema-za-pregled
+        label: Припрема за преглед
+        type: file
+        path: src/podaci/stranice/priprema-za-pregled.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-cesta-pitanja
+        label: Честа питања
+        type: file
+        path: src/podaci/stranice/cesta-pitanja.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-reumatske-bolesti
+        label: Реуматске болести од А до Ш
+        type: file
+        path: src/podaci/stranice/reumatske-bolesti.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-cenovnik
+        label: Ценовник услуга
+        type: file
+        path: src/podaci/stranice/cenovnik.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-specijalisticke-ambulante
+        label: 'Одељења: специјалистичке амбуланте'
+        type: file
+        path: src/podaci/stranice/specijalisticke-ambulante.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-dnevna-bolnica
+        label: 'Одељења: дневна болница'
+        type: file
+        path: src/podaci/stranice/dnevna-bolnica.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-odeljenje-ii
+        label: 'Одељења: болничко II'
+        type: file
+        path: src/podaci/stranice/odeljenje-ii.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-odeljenje-iii
+        label: 'Одељења: болничко III'
+        type: file
+        path: src/podaci/stranice/odeljenje-iii.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-odeljenje-iv-a
+        label: 'Одељења: болничко IV-а'
+        type: file
+        path: src/podaci/stranice/odeljenje-iv-a.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-odeljenje-iv-b
+        label: 'Одељења: болничко IV-б'
+        type: file
+        path: src/podaci/stranice/odeljenje-iv-b.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-odeljenje-v
+        label: 'Одељења: болничко V'
+        type: file
+        path: src/podaci/stranice/odeljenje-v.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-odeljenje-vi
+        label: 'Одељења: болничко VI и дечја реуматологија'
+        type: file
+        path: src/podaci/stranice/odeljenje-vi.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-rehabilitacija
+        label: 'Одељења: рехабилитација'
+        type: file
+        path: src/podaci/stranice/rehabilitacija.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-laboratorija
+        label: 'Одељења: лабораторија'
+        type: file
+        path: src/podaci/stranice/laboratorija.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-radiologija
+        label: 'Одељења: радиологија'
+        type: file
+        path: src/podaci/stranice/radiologija.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-edukacija
+        label: Образовање
+        type: file
+        path: src/podaci/stranice/edukacija.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-nauka
+        label: Наука и публикације
+        type: file
+        path: src/podaci/stranice/nauka.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-za-lekare
+        label: 'За лекаре: упућивање'
+        type: file
+        path: src/podaci/stranice/za-lekare.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-karijera
+        label: Посао на Институту
+        type: file
+        path: src/podaci/stranice/karijera.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-informator-o-radu
+        label: Информатор о раду
+        type: file
+        path: src/podaci/stranice/informator-o-radu.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-privatnost
+        label: Заштита података и колачићи
+        type: file
+        path: src/podaci/stranice/privatnost.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-pristupacnost
+        label: Изјава о приступачности
+        type: file
+        path: src/podaci/stranice/pristupacnost.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-en
+        label: English
+        type: file
+        path: src/podaci/stranice/en.json
         format: json
         fields: *polja-stranice
 
