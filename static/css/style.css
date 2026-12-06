@@ -154,6 +154,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 /* Фотографија зграде у заглављу почетне: десна колона, контакт картица прелази преко доње ивице */
 .hero-strana{align-self:start;display:flex;flex-direction:column;min-width:0}
+picture{display:contents}
 .hero-foto{margin:0;border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:4/3;background:var(--bg-strong);box-shadow:var(--shadow-sm)}
 .hero-foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:64% 40%}
 .hero-foto + .contact-card{position:relative;margin:calc(-1 * var(--sp-6)) var(--sp-4) 0}
@@ -416,8 +417,9 @@ html:not(.js) .nav-toggle{display:none!important}
 @media (max-width:960px){.udr-kartica{grid-template-columns:minmax(0,1fr);padding:var(--sp-5)}}
 
 /* Наши лекари */
-.lekari-filter{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--sp-4) var(--sp-5);align-items:end;margin-bottom:var(--sp-6);padding:var(--sp-5);background:var(--bg-subtle);border:1px solid var(--border-default);border-radius:var(--radius-lg)}
-.lekari-filter[hidden]{display:none}
+.lekari-filter{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--sp-4) var(--sp-5);align-items:end;margin-bottom:var(--sp-6);padding:var(--sp-5);background:var(--bg-subtle);border:1px solid var(--border-default);border-radius:var(--radius-lg)}
+.lekari-filter{display:none}
+.js .lekari-filter{display:grid}
 .lekari-polje{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
 .lekari-filter label{display:block;margin:0;font-size:var(--fs-sm);font-weight:600;line-height:1.25;color:var(--text-strong)}
 .lekari-filter input,.lekari-filter select{display:block;width:100%;height:2.5rem;box-sizing:border-box;margin:0;font:inherit;font-size:var(--fs-base);line-height:1.25;padding:0 var(--sp-3);border:1px solid var(--border-strong);border-radius:var(--radius-base);background-color:var(--bg-default);color:var(--text-default);-webkit-appearance:none;appearance:none}
