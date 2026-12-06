@@ -37,7 +37,6 @@
 (function(){
   var forma = document.querySelector('.lekari-filter');
   if(!forma) return;
-  forma.hidden = false;
   var ime = document.getElementById('lekar-ime');
   var odeljenje = document.getElementById('lekar-odeljenje');
   var broj = forma.querySelector('.lekari-broj');

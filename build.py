@@ -108,11 +108,25 @@ def fotografija(ime, klasa="page-head-media"):
         print(f"  ! нема фотографије {fajl}, покрените alati/preuzmi-slike.py", file=sys.stderr)
         return f'<div class="{klasa} foto-nema" aria-hidden="true"></div>'
     sirina, visina = s.get("sirina", 1200), s.get("visina", 800)
-    srcset = ""
-    if os.path.exists(os.path.join(STATIC, f"img/foto/{ime}-640.jpg")):
-        srcset = f' srcset="img/foto/{ime}-640.jpg 640w, {fajl} 1200w" sizes="(max-width: 960px) 100vw, 45vw"'
-    return (f'<figure class="{klasa}"><img src="{fajl}"{srcset} alt="{e(s["alt"])}" width="{sirina}" '
-            f'height="{visina}" decoding="async">{potpis}</figure>')
+    varijante = [(f"img/foto/{ime}-640.jpg", 640), (fajl, sirina)]
+    slika = slika_picture(fajl, varijante, "(max-width: 960px) 100vw, 45vw", s["alt"], sirina, visina)
+    return f'<figure class="{klasa}">{slika}{potpis}</figure>'
+
+
+def slika_picture(fajl, varijante, sizes, alt, sirina, visina, prioritet=True):
+    """<picture>: AVIF, па WebP, па JPEG (ако постоје, види alati/optimizuj-slike.py).
+    varijante: [(путања.jpg, ширина)]; фотографије у заглављу страница су највећи елемент (LCP),
+    па се учитавају одмах (fetchpriority=high), а остале лењо (loading=lazy)."""
+    postoji = [(f, w) for f, w in varijante if os.path.exists(os.path.join(STATIC, f))] or [(fajl, sirina)]
+    izvori = ""
+    for ext, tip in ((".avif", "image/avif"), (".webp", "image/webp")):
+        delovi = [(f[:-4] + ext, w) for f, w in postoji if os.path.exists(os.path.join(STATIC, f[:-4] + ext))]
+        if len(delovi) == len(postoji):
+            izvori += f'<source type="{tip}" srcset="{", ".join(f"{f} {w}w" for f, w in delovi)}" sizes="{sizes}">'
+    srcset = f' srcset="{", ".join(f"{f} {w}w" for f, w in postoji)}" sizes="{sizes}"' if len(postoji) > 1 else ""
+    ucitavanje = ' fetchpriority="high"' if prioritet else ' loading="lazy"'
+    return (f'<picture>{izvori}<img src="{fajl}"{srcset} alt="{e(alt)}" width="{sirina}" height="{visina}"'
+            f' decoding="async"{ucitavanje}></picture>')
 
 
 # ------------------------------------------------------------------ заглавље и подножје
@@ -125,7 +139,22 @@ def _verzija(put):
         return hashlib.sha1(f.read()).hexdigest()[:10]
 
 
-VERZIJA = {p: _verzija(p) for p in ("css/style.css", "css/fontovi.css", "js/site.js")}
+def _sajt_css():
+    """fontovi.css + style.css у један смањен фајл (један захтев мање који блокира приказ)."""
+    t = ""
+    for ime in ("fontovi.css", "style.css"):
+        with open(os.path.join(STATIC, "css", ime), encoding="utf-8") as f:
+            t += f.read() + "\n"
+    t = re.sub(r"/\*.*?\*/", "", t, flags=re.S)
+    t = re.sub(r"\s+", " ", t)
+    t = re.sub(r"\s*([{};])\s*", r"\1", t)
+    t = re.sub(r"([:,])\s+", r"\1", t)
+    return t.replace(";}", "}").strip() + "\n"
+
+
+SAJT_CSS = _sajt_css()
+VERZIJA = {p: _verzija(p) for p in ("js/site.js",)}
+VERZIJA["css/sajt.css"] = hashlib.sha1(SAJT_CSS.encode()).hexdigest()[:10]
 
 
 def link_attr(link):
@@ -198,10 +227,60 @@ def podnozje():
 </footer>'''
 
 
-def strana(naslov, opis, sadrzaj, aktivno, putanja_fajla):
+def cista_adresa(putanja_fajla, pismo=""):
+    """Јавна адреса странице без .html (Cloudflare преусмерава kontakt.html на /kontakt)."""
+    put = "" if putanja_fajla == "index.html" else re.sub(r"\.html$", "", putanja_fajla)
+    return f"{ADRESA}/{pismo}{put}"
+
+
+def ld_json(podaci):
+    """schema.org подаци за претраживаче (JSON-LD; не извршава се, па га CSP не блокира)."""
+    t = json.dumps(podaci, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return f'<script type="application/ld+json">{t}</script>'
+
+
+def organizacija_ld():
+    s = SAJT
+    ulica, _, mesto = s["adresa"].partition(",")
+    posta, _, grad = mesto.strip().partition(" ")
+    return {
+        "@type": ["Hospital", "MedicalOrganization"], "@id": ADRESA + "/#institut",
+        "name": s["naziv"], "alternateName": "Institute of Rheumatology Belgrade",
+        "url": ADRESA + "/", "logo": ADRESA + "/img/logo.svg", "image": ADRESA + "/img/zgrada-instituta-1240.jpg",
+        "telephone": "+381 " + s["glavni_salter"].lstrip("0").replace("/", " "), "email": s.get("pacijenti_email"),
+        "address": {"@type": "PostalAddress", "streetAddress": ulica.strip(), "postalCode": posta,
+                    "addressLocality": grad or s.get("mesto"), "addressCountry": "RS"},
+        "medicalSpecialty": "Rheumatologic", "isAcceptingNewPatients": True,
+        "sameAs": ["https://www.reumatologija.org.rs/"],
+    }
+
+
+def strana(naslov, opis, sadrzaj, aktivno, putanja_fajla, slika=None, putanja=None):
     pun_naslov = naslov if aktivno == "index.html" else f"{naslov} · {SAJT['naziv']}"
     robots = '<meta name="robots" content="noindex">\n' if NACRT else ""
-    kanonski = ADRESA + "/" + ("" if putanja_fajla == "index.html" else putanja_fajla)
+    kanonski = cista_adresa(putanja_fajla)
+    # hreflang: ћирилица, латиница (lat/) и енглески (само почетна ↔ en)
+    if putanja_fajla == "404.html":
+        alt = ""
+    elif putanja_fajla == "en.html":
+        alt = (f'<link rel="alternate" hreflang="en" href="{kanonski}">'
+               f'<link rel="alternate" hreflang="sr-Cyrl" href="{ADRESA}/">'
+               f'<link rel="alternate" hreflang="sr-Latn" href="{ADRESA}/lat/">')
+    else:
+        alt = (f'<link rel="alternate" hreflang="sr-Cyrl" href="{kanonski}">'
+               f'<link rel="alternate" hreflang="sr-Latn" href="{cista_adresa(putanja_fajla, "lat/")}">'
+               f'<link rel="alternate" hreflang="x-default" href="{kanonski}">'
+               + (f'<link rel="alternate" hreflang="en" href="{ADRESA}/en">' if putanja_fajla == "index.html" else ""))
+    alt = f"<!--alt-->{alt}<!--/alt-->" if alt else ""
+    og_slika = ADRESA + "/" + (slika or "img/zgrada-instituta-1240.jpg")
+    ld = [organizacija_ld()] if putanja_fajla == "index.html" else [
+        {"@type": "WebPage", "name": naslov, "url": kanonski, "inLanguage": "en" if putanja_fajla == "en.html" else "sr-Cyrl",
+         "isPartOf": {"@type": "WebSite", "name": SAJT["naziv"], "url": ADRESA + "/"},
+         "publisher": {"@id": ADRESA + "/#institut"},
+         "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [
+             {"@type": "ListItem", "position": i + 1, "name": n, "item": u}
+             for i, (n, u) in enumerate([("Почетна", ADRESA + "/")] + (putanja or []) + [(naslov, kanonski)])]}}]
+    ld_tekst = "" if putanja_fajla == "404.html" else ld_json({"@context": "https://schema.org", "@graph": ld})
     return f'''<!doctype html>
 <html lang="sr-Cyrl">
 <head>
@@ -210,14 +289,20 @@ def strana(naslov, opis, sadrzaj, aktivno, putanja_fajla):
 <title>{e(pun_naslov)}</title>
 <meta name="description" content="{e(opis)}">
 {robots}<link rel="canonical" href="{e(kanonski)}">
+{alt}
 <meta property="og:title" content="{e(naslov)}">
 <meta property="og:description" content="{e(opis)}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{"article" if putanja_fajla.startswith("vest-") else "website"}">
+<meta property="og:url" content="{e(kanonski)}">
+<meta property="og:site_name" content="{e(SAJT["naziv"])}">
+<meta property="og:locale" content="{"en_US" if putanja_fajla == "en.html" else "sr_RS"}">
+<meta property="og:image" content="{e(og_slika)}">
+<meta name="twitter:card" content="summary_large_image">
+{ld_tekst}
 <meta name="theme-color" content="#B5010C">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/fontovi.css?v={VERZIJA["css/fontovi.css"]}">
-<link rel="stylesheet" href="css/style.css?v={VERZIJA["css/style.css"]}">
+<link rel="stylesheet" href="css/sajt.css?v={VERZIJA["css/sajt.css"]}">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -459,7 +544,11 @@ def stranica_iz_blokova(ime, s):
   </aside>
 </div>
 </main>'''
-    return strana(s["naslov"], s.get("opis") or s.get("uvod", ""), main, ime + ".html", ime + ".html")
+    og = f"img/foto/{s['slika']}.jpg" if s.get("slika") and os.path.exists(os.path.join(STATIC, f"img/foto/{s['slika']}.jpg")) else None
+    put = ([(s["putanja"], cista_adresa(s["putanja_link"]) if s.get("putanja_link", "").endswith(".html") else None)]
+           if s.get("putanja") and s["putanja"] != s["naslov"] else [])
+    put = [(n, u) for n, u in put if u]
+    return strana(s["naslov"], s.get("opis") or s.get("uvod", ""), main, ime + ".html", ime + ".html", og, put)
 
 
 # ------------------------------------------------------------------ вести и обавештења
@@ -526,7 +615,8 @@ def stranica_vest(v):
   {link}{dok}
 </article></div>
 </main>'''
-    return strana(v["naslov"], v.get("izvod", ""), main, "vesti.html", f"vest-{v['slug']}.html")
+    return strana(v["naslov"], v.get("izvod", ""), main, "vesti.html", f"vest-{v['slug']}.html",
+                  putanja=[("Вести и обавештења", cista_adresa("vesti.html"))])
 
 
 # ------------------------------------------------------------------ почетна
@@ -552,11 +642,9 @@ def foto_zgrade(p):
     if not fajl or not os.path.exists(os.path.join(STATIC, fajl)):
         return ""
     sirina, visina = jpeg_velicina(os.path.join(STATIC, fajl))
-    vece = fajl[:-4] + "-1240.jpg"
-    srcset = (f' srcset="{fajl} {sirina}w, {vece} 1240w" sizes="(max-width: 960px) 100vw, 40vw"'
-              if os.path.exists(os.path.join(STATIC, vece)) else "")
-    return (f'<figure class="hero-foto"><img src="{fajl}"{srcset} alt="{e(p.get("foto_alt") or "")}" '
-            f'width="{sirina}" height="{visina}" fetchpriority="high"></figure>')
+    varijante = [(fajl, sirina), (fajl[:-4] + "-1240.jpg", 1240)]
+    return (f'<figure class="hero-foto">'
+            f'{slika_picture(fajl, varijante, "(max-width: 960px) 100vw, 40vw", p.get("foto_alt") or "", sirina, visina)}</figure>')
 
 
 def sekcija_udruzenje(u):
@@ -722,7 +810,7 @@ def stranica_lekari():
         grupe.append(f'<section class="lekari-grupa" data-odeljenje="{e(slug)}" aria-labelledby="lg-{i}">'
                      f'<h2 id="lg-{i}"><a href="{e(slug)}.html">{e(odeljenje)}</a></h2><ul class="lekari-lista">{stavke}</ul></section>')
         opcije.append(f'<option value="{e(slug)}">{e(odeljenje)}</option>')
-    filter_html = (f'<form class="lekari-filter" role="search" aria-label="Претрага лекара" hidden>'
+    filter_html = (f'<form class="lekari-filter" role="search" aria-label="Претрага лекара">'
                    f'<div class="lekari-polje"><label for="lekar-ime">Име или презиме</label><input id="lekar-ime" type="search" autocomplete="off"></div>'
                    f'<div class="lekari-polje"><label for="lekar-odeljenje">Одељење</label><select id="lekar-odeljenje">{"".join(opcije)}</select></div>'
                    f'<p class="lekari-broj" aria-live="polite"></p></form>')
@@ -776,6 +864,8 @@ SAMOZATVARAJUCI = {"img", "br", "input", "meta", "link", "source", "use", "hr", 
 
 
 def strana_latinicom(h):
+    alt = re.search(r"<!--alt-->.*?<!--/alt-->", h)
+    alt = alt.group(0) if alt else ""
     delovi = re.split(r"(<[^>]+>)", h)
     stek = []          # отворени елементи у којима се текст не пресловљава
     u_skripti = False
@@ -813,6 +903,10 @@ def strana_latinicom(h):
     h = re.sub(r'<a class="pismo-link" data-notr href="lat/([^"]*)" lang="sr-Latn" hreflang="sr-Latn">Latinica</a>',
                r'<a class="pismo-link" data-notr href="../\1" lang="sr-Cyrl" hreflang="sr-Cyrl">Ћирилица</a>', h)
     h = h.replace(f'<link rel="canonical" href="{ADRESA}/', f'<link rel="canonical" href="{ADRESA}/lat/')
+    h = h.replace(f'<meta property="og:url" content="{ADRESA}/', f'<meta property="og:url" content="{ADRESA}/lat/')
+    h = re.sub(r'(<!--alt-->.*?<!--/alt-->)', lambda m: alt, h, count=1)   # hreflang остаје као на ћирилици
+    h = re.sub(r'("@type":"WebPage","name":"[^"]*","url":")' + re.escape(ADRESA) + "/", r"\g<1>" + ADRESA + "/lat/", h)
+    h = h.replace('"inLanguage":"sr-Cyrl"', '"inLanguage":"sr-Latn"')
     return h
 
 
@@ -822,7 +916,10 @@ def napravi_latinicu(strane):
         with open(os.path.join(DIST, ime), encoding="utf-8") as f:
             h = f.read()
         with open(os.path.join(DIST, "lat", ime), "w", encoding="utf-8") as f:
-            f.write(strana_latinicom(h))
+            lat = strana_latinicom(h)
+            if ime == "en.html":   # енглеска страница нема латиничну верзију: канонска остаје /en
+                lat = lat.replace(f"{ADRESA}/lat/en", f"{ADRESA}/en")
+            f.write(lat)
 
 
 # ------------------------------------------------------------------ претрага (статички индекс, без спољних сервиса)
@@ -871,7 +968,9 @@ ZAGLAVLJA = """/*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-{hes}'; style-src 'self'; font-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
 /css/*
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=31536000, immutable
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
 /img/*
   Cache-Control: public, max-age=604800
 /fonts/*
@@ -883,6 +982,7 @@ def main():
     if os.path.exists(DIST):
         shutil.rmtree(DIST)
     shutil.copytree(STATIC, DIST)
+    zapisi("css/sajt.css", SAJT_CSS)
     vesti = ucitaj_vesti()
     strane = ["index.html", "vesti.html", "404.html"]
     zapisi("index.html", pocetna(vesti))
@@ -912,9 +1012,17 @@ def main():
         zapisi("robots.txt", "User-agent: *\nDisallow: /\n")
     else:
         zapisi("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {ADRESA}/sitemap.xml\n")
-    url = "".join(f"<url><loc>{ADRESA}/{p}{'' if s == 'index.html' else s}</loc></url>"
-                  for p in ("", "lat/") for s in strane if s != "404.html")
-    zapisi("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{url}</urlset>\n')
+    url = ""
+    for s_ in strane:
+        if s_ == "404.html":
+            continue
+        cir, lat = cista_adresa(s_), cista_adresa(s_, "lat/")
+        alt = (f'<xhtml:link rel="alternate" hreflang="sr-Cyrl" href="{cir}"/>'
+               f'<xhtml:link rel="alternate" hreflang="sr-Latn" href="{lat}"/>')
+        for loc in ((cir,) if s_ == "en.html" else (cir, lat)):
+            url += f"<url><loc>{loc}</loc>{'' if s_ == 'en.html' else alt}</url>"
+    zapisi("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+           f'xmlns:xhtml="http://www.w3.org/1999/xhtml">{url}</urlset>\n')
     print(f"Готово: {len(strane)} страница у dist/")
 
 

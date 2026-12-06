@@ -26,11 +26,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install "pillow>=11"
+      - run: pip install "pillow>=11.3"
       - run: python3 alati/preuzmi-slike.py ${{ inputs.sve && '--sve' || '' }}
         env:
           # опционо: кључ са unsplash.com/developers (званични API); без њега се чита јавна страница фотографије
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+      # AVIF и WebP поред сваког JPEG-а (сајт их нуди преко <picture>)
+      - run: python3 alati/optimizuj-slike.py
       - name: Сачувај фотографије
         env:
           GH_TOKEN: ${{ github.token }}
