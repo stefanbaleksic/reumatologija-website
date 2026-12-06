@@ -37,6 +37,10 @@
           "link": "bioloska-terapija.html"
         },
         {
+          "naziv": "Материјали за пацијенте",
+          "link": "materijali.html"
+        },
+        {
           "naziv": "Ценовник услуга",
           "link": "cenovnik.html"
         },
@@ -56,6 +60,10 @@
         {
           "naziv": "Сва одељења и службе",
           "link": "odeljenja-i-sluzbe.html"
+        },
+        {
+          "naziv": "Наши лекари",
+          "link": "lekari.html"
         },
         {
           "naziv": "Специјалистичке амбуланте",
@@ -121,19 +129,19 @@
         },
         {
           "naziv": "Финансијски извештаји",
-          "link": "https://www.reumatologija.org.rs/финисијски-извештај/"
+          "link": "finansije.html"
         },
         {
           "naziv": "Јавне набавке",
-          "link": "https://www.reumatologija.org.rs/javne-nabavke/"
+          "link": "javne-nabavke.html"
         },
         {
           "naziv": "Одлуке и огласи",
-          "link": "https://www.reumatologija.org.rs/одлуке-и-огласи"
+          "link": "oglasi.html"
         },
         {
           "naziv": "Интерна акта",
-          "link": "https://www.reumatologija.org.rs/систематизација/"
+          "link": "interna-akta.html"
         }
       ]
     },
@@ -174,6 +182,10 @@
         {
           "naziv": "Честа питања",
           "link": "cesta-pitanja.html"
+        },
+        {
+          "naziv": "Материјали за пацијенте",
+          "link": "materijali.html"
         },
         {
           "naziv": "Биолошка терапија",
@@ -227,19 +239,19 @@
         },
         {
           "naziv": "Финансијски извештаји",
-          "link": "https://www.reumatologija.org.rs/финисијски-извештај/"
+          "link": "finansije.html"
         },
         {
           "naziv": "Јавне набавке",
-          "link": "https://www.reumatologija.org.rs/javne-nabavke/"
+          "link": "javne-nabavke.html"
         },
         {
           "naziv": "Одлуке и огласи",
-          "link": "https://www.reumatologija.org.rs/одлуке-и-огласи"
+          "link": "oglasi.html"
         },
         {
           "naziv": "Унутрашње узбуњивање",
-          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2023/02/PRAVILNIK-O-UNUTRASNJEM-UZBUNJIVANJU.pdf"
+          "link": "interna-akta.html#uzbunjivanje"
         },
         {
           "naziv": "Заштита података и колачићи",

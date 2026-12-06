@@ -412,3 +412,28 @@ html:not(.js) .nav-toggle{display:none!important}
 .udr-helper dl{margin:0;display:flex;flex-direction:column;gap:var(--sp-4)}
 .udr-helper .contact-line dd{font-weight:500}
 @media (max-width:960px){.udr-kartica{grid-template-columns:minmax(0,1fr);padding:var(--sp-5)}}
+
+/* Наши лекари */
+.lekari-filter{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--sp-4);align-items:end;margin-bottom:var(--sp-6);padding:var(--sp-4);background:var(--bg-subtle);border:1px solid var(--border-default);border-radius:var(--radius-lg)}
+.lekari-filter[hidden]{display:none}
+.lekari-filter label{display:block;font-size:var(--fs-sm);font-weight:600;color:var(--text-strong);margin-bottom:var(--sp-1)}
+.lekari-filter input,.lekari-filter select{width:100%;box-sizing:border-box;font:inherit;padding:var(--sp-2) var(--sp-3);border:1px solid var(--border-strong);border-radius:var(--radius-base);background:var(--bg-default);color:var(--text-default)}
+.lekari-broj{grid-column:1/-1;margin:0;font-size:var(--fs-sm);color:var(--text-subtle)}
+.lekari-grupa{margin-bottom:var(--sp-6)}
+.lekari-grupa h2{font-size:var(--fs-lg);margin-bottom:var(--sp-3)}
+.lekari-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
+.lekari-lista li{padding:var(--sp-3) var(--sp-4);border:1px solid var(--border-default);border-radius:var(--radius-base);background:var(--bg-default);display:flex;flex-direction:column}
+.lekari-lista li[hidden]{display:none}
+.lekar-ime{font-weight:600;color:var(--text-strong)}
+.lekar-funkcija{font-size:var(--fs-sm);color:var(--text-subtle)}
+@media (max-width:640px){.lekari-filter,.lekari-lista{grid-template-columns:minmax(0,1fr)}}
+
+/* Претрага */
+.pretraga-forma label{display:block;font-weight:600;color:var(--text-strong);margin-bottom:var(--sp-2)}
+.pretraga-red{display:flex;gap:var(--sp-2)}
+.pretraga-red input{flex:1;min-width:0;font:inherit;padding:var(--sp-2) var(--sp-3);border:1px solid var(--border-strong);border-radius:var(--radius-base);background:var(--bg-default);color:var(--text-default)}
+.pretraga-status{margin:var(--sp-4) 0 var(--sp-3);font-size:var(--fs-sm);color:var(--text-subtle)}
+.pretraga-rezultati{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-3)}
+.pretraga-rezultati li{padding:var(--sp-3) var(--sp-4);border:1px solid var(--border-default);border-radius:var(--radius-base)}
+.pretraga-rezultati a{font-weight:600}
+.pretraga-rezultati p{margin:var(--sp-1) 0 0;font-size:var(--fs-sm);color:var(--text-subtle)}

@@ -59,22 +59,22 @@
     {
       "naslov": "Финансијски извештаји",
       "opis": "Дневни, периодични, завршни рачун, план",
-      "link": "https://www.reumatologija.org.rs/финисијски-извештај/"
+      "link": "finansije.html"
     },
     {
       "naslov": "Јавне набавке",
       "opis": "Поступци и план јавних набавки",
-      "link": "https://www.reumatologija.org.rs/javne-nabavke/"
+      "link": "javne-nabavke.html"
     },
     {
       "naslov": "Одлуке и огласи",
       "opis": "Сви објављени огласи и одлуке",
-      "link": "https://www.reumatologija.org.rs/одлуке-и-огласи"
+      "link": "oglasi.html"
     },
     {
       "naslov": "Интерна акта",
-      "opis": "Статут, систематизација, правилници",
-      "link": "https://www.reumatologija.org.rs/систематизација/"
+      "opis": "Систематизација послова, узбуњивање",
+      "link": "interna-akta.html"
     },
     {
       "naslov": "О Институту",

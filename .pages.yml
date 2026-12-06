@@ -579,6 +579,36 @@ content:
         path: src/podaci/stranice/en.json
         format: json
         fields: *polja-stranice
+      - name: stranica-materijali
+        label: Материјали за пацијенте
+        type: file
+        path: src/podaci/stranice/materijali.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-finansije
+        label: 'Јавност рада: финансијски извештаји'
+        type: file
+        path: src/podaci/stranice/finansije.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-javne-nabavke
+        label: 'Јавност рада: јавне набавке'
+        type: file
+        path: src/podaci/stranice/javne-nabavke.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-oglasi
+        label: 'Јавност рада: одлуке и огласи'
+        type: file
+        path: src/podaci/stranice/oglasi.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-interna-akta
+        label: 'Јавност рада: интерна акта'
+        type: file
+        path: src/podaci/stranice/interna-akta.json
+        format: json
+        fields: *polja-stranice
 
   - name: podesavanja
     label: Подешавања
