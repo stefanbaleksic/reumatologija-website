@@ -25,62 +25,74 @@
         {
           "naslov": "Специјалистичке амбуланте",
           "opis": "Прегледи и консултације",
-          "link": "specijalisticke-ambulante.html"
+          "link": "specijalisticke-ambulante.html",
+          "ikona": "ambulanta"
         },
         {
           "naslov": "Дневна болница",
           "opis": "Лечење без ноћења, биолошка терапија",
-          "link": "dnevna-bolnica.html"
+          "link": "dnevna-bolnica.html",
+          "ikona": "infuzija"
         },
         {
           "naslov": "Рехабилитација",
           "opis": "Физикална медицина",
-          "link": "rehabilitacija.html"
+          "link": "rehabilitacija.html",
+          "ikona": "rehabilitacija"
         },
         {
           "naslov": "Лабораторија",
           "opis": "Анализе крви",
-          "link": "laboratorija.html"
+          "link": "laboratorija.html",
+          "ikona": "laboratorija"
         },
         {
           "naslov": "Радиологија",
           "opis": "Рендген, МР, DEXA",
-          "link": "radiologija.html"
+          "link": "radiologija.html",
+          "ikona": "radiologija"
         },
         {
           "naslov": "Болничко II одељење",
           "opis": "Стационарно лечење",
-          "link": "odeljenje-ii.html"
+          "link": "odeljenje-ii.html",
+          "ikona": "krevet"
         },
         {
           "naslov": "Болничко III одељење",
           "opis": "Стационарно лечење",
-          "link": "odeljenje-iii.html"
+          "link": "odeljenje-iii.html",
+          "ikona": "krevet"
         },
         {
           "naslov": "Болничко IV-а одељење",
           "opis": "Стационарно лечење",
-          "link": "odeljenje-iv-a.html"
+          "link": "odeljenje-iv-a.html",
+          "ikona": "krevet"
         },
         {
           "naslov": "Болничко IV-б одељење",
           "opis": "Стационарно лечење",
-          "link": "odeljenje-iv-b.html"
+          "link": "odeljenje-iv-b.html",
+          "ikona": "krevet"
         },
         {
           "naslov": "Болничко V одељење",
           "opis": "Стационарно лечење",
-          "link": "odeljenje-v.html"
+          "link": "odeljenje-v.html",
+          "ikona": "krevet"
         },
         {
           "naslov": "Болничко VI одељење",
           "opis": "И дечја реуматологија",
-          "link": "odeljenje-vi.html"
+          "link": "odeljenje-vi.html",
+          "ikona": "deca"
         },
         {
           "naslov": "Наука и образовање",
           "opis": "Настава, Acta Rheumatologica",
-          "link": "nauka.html"
+          "link": "nauka.html",
+          "ikona": "nauka"
         }
       ]
     },
