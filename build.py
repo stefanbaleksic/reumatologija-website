@@ -116,7 +116,7 @@ def link_attr(link):
     return f'href="{e(link)}"' + (' rel="noopener"' if spoljni else "")
 
 
-def zaglavlje(aktivno):
+def zaglavlje(aktivno, putanja_fajla="index.html"):
     s = SAJT
     stavke = []
     for i, grupa in enumerate(s["meni"]):
@@ -134,6 +134,8 @@ def zaglavlje(aktivno):
   <ul>
     <li>{ikona("phone")}Главни шалтер <a class="mono" href="{tel_href(tel)}">{e(tel)}</a></li>
     <li>{ikona("mail")}<a href="mailto:{e(s["pacijenti_email"])}">{e(s["pacijenti_email"])}</a></li>
+    <li><a href="pretraga.html">{ikona("search")}Претрага</a></li>
+    <li><a class="pismo-link" data-notr href="lat/{e(putanja_fajla)}" lang="sr-Latn" hreflang="sr-Latn">Latinica</a></li>
     <li><a href="en.html" lang="en" hreflang="en">English</a></li>
   </ul>
   <p class="utility-adresa">{ikona("location")}{e(s["adresa"])}</p>
@@ -194,16 +196,15 @@ def strana(naslov, opis, sadrzaj, aktivno, putanja_fajla):
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#B5010C">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="preload" href="fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fontovi.css">
 <link rel="stylesheet" href="css/style.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <div id="vrh"></div>
 {svg_defs()}
-{zaglavlje(aktivno)}
+{zaglavlje(aktivno, putanja_fajla)}
 {sadrzaj}
 {podnozje()}
 <script src="js/site.js" defer></script>
@@ -281,7 +282,7 @@ def broj_html(broj):
         if d.strip() == "·":
             out.append(d)
             continue
-        m = re.search(r"(0\d{1,3}[/ ]?\d{3,4}[- ]?\d{2,4}(?:[- ]\d{2,4})?)", d)
+        m = re.search(r"(0\d{1,3}[/ ]?\d{3,4}[- ]?\d{2,4}(?:[- ]\d{2,4})?|06\d[ /]?\d{2,3}[ -]\d{2,3}[ -]\d{2,4})", d)
         if m and not re.search(r"\d:\d", d):
             pre, br, posle = d[:m.start()], m.group(1), d[m.end():]
             out.append(f'{e(pre)}<a class="mono" href="{tel_href(br)}">{e(br)}</a>{e(posle)}')
@@ -297,19 +298,21 @@ def blok_telefoni(b, _):
     return f'{naslov}<dl class="directory">{redovi}</dl>'
 
 
-def blok_sluzbe(b, _):
+def blok_sluzbe(b, ctx):
+    en = (ctx or {}).get("jezik") == "en"
+    oz = ("Head", "Nurse in charge", "Phone", "Email") if en else ("Руководи", "Одговорна сестра или техничар", "Телефон", "Имејл")
     kart = []
     for x in b.get("stavke", []):
         red = [f'<h3>{e(x["naziv"])}</h3>']
         dl = []
         if x.get("rukovodilac"):
-            dl.append(f'<div><dt>Руководи</dt><dd>{e(x["rukovodilac"])}</dd></div>')
+            dl.append(f'<div><dt>{oz[0]}</dt><dd>{e(x["rukovodilac"])}</dd></div>')
         if x.get("sestra"):
-            dl.append(f'<div><dt>Одговорна сестра или техничар</dt><dd>{e(x["sestra"])}</dd></div>')
+            dl.append(f'<div><dt>{oz[1]}</dt><dd>{e(x["sestra"])}</dd></div>')
         if x.get("telefoni"):
-            dl.append(f'<div><dt>Телефон</dt><dd>{broj_html(x["telefoni"])}</dd></div>')
+            dl.append(f'<div><dt>{oz[2]}</dt><dd>{broj_html(x["telefoni"])}</dd></div>')
         if x.get("email"):
-            dl.append(f'<div><dt>Имејл</dt><dd><a href="mailto:{e(x["email"])}">{e(x["email"])}</a></dd></div>')
+            dl.append(f'<div><dt>{oz[3]}</dt><dd><a href="mailto:{e(x["email"])}">{e(x["email"])}</a></dd></div>')
         if dl:
             red.append('<dl>' + "".join(dl) + '</dl>')
         if x.get("napomena"):
@@ -631,6 +634,76 @@ def pocetna(vesti):
     return strana(s["naziv"], p["opis"], main, "index.html", "index.html")
 
 
+# ------------------------------------------------------------------ наши лекари (скупља се са страница одељења)
+def skupi_lekare():
+    """Лекари са страница одељења: ставке списка испод наслова са сидром „lekari“ и руководиоци служби."""
+    lekari = {}
+    for ime in sorted(os.listdir(os.path.join(PODACI, "stranice"))):
+        if not ime.endswith(".json"):
+            continue
+        s = ucitaj("stranice", ime)
+        slug = ime[:-5]
+        u_listi = False
+        for b in s.get("blokovi", []):
+            if b["_block"] == "naslov":
+                u_listi = b.get("id") == "lekari"
+            elif b["_block"] == "lista" and u_listi:
+                for x in b.get("stavke", []):
+                    t = re.sub(r"<[^>]+>", "", x["tekst"]).strip().rstrip(";.")
+                    if re.search(r"(^|\s)[Дд]р\b", t):
+                        ime_l = t.split(",")[0].strip()
+                        lekari.setdefault(cisto_ime(ime_l), (ime_l, s["naslov"], slug, ""))
+            elif b["_block"] == "sluzbe" and slug.startswith(("odeljenje-", "specijalisticke", "dnevna", "rehabilitacija", "radiologija", "nauka")):
+                for x in b.get("stavke", []):
+                    r = x.get("rukovodilac", "")
+                    if re.search(r"(^|\s)[Дд]р\b", r):
+                        ime_l, _, funkcija = r.partition(",")
+                        lekari[cisto_ime(ime_l)] = (ime_l.strip(), s["naslov"], slug, (funkcija.strip() or "") + (", " + x["naziv"] if x["naziv"] != s["naslov"] else ""))
+    return lekari
+
+
+TITULE = ("др", "сци", "мед", "мр", "асист", "клин", "прим", "доц", "проф")
+
+
+def cisto_ime(ime):
+    """„Клин. асист. др Слађана Живојиновић“ -> „Слађана Живојиновић“ (за поређење и сортирање)."""
+    return " ".join(r for r in ime.split() if r.rstrip(".").lower() not in TITULE)
+
+
+def prezime(ime):
+    return cisto_ime(ime).split(" ")[-1]
+
+
+def stranica_lekari():
+    lekari = skupi_lekare()
+    po_odeljenju = {}
+    for ime, odeljenje, slug, funkcija in lekari.values():
+        po_odeljenju.setdefault((odeljenje, slug), []).append((ime, funkcija))
+    grupe = []
+    opcije = ['<option value="">Сва одељења</option>']
+    for i, ((odeljenje, slug), lista) in enumerate(sorted(po_odeljenju.items(), key=lambda k: k[0][1])):
+        lista.sort(key=lambda x: (not x[1], prezime(x[0])))
+        stavke = "".join(
+            f'<li data-ime="{e(ime.lower())}"><span class="lekar-ime">{e(ime)}</span>'
+            + (f'<span class="lekar-funkcija">{e(f.lstrip(", "))}</span>' if f else "") + "</li>"
+            for ime, f in lista)
+        grupe.append(f'<section class="lekari-grupa" data-odeljenje="{e(slug)}" aria-labelledby="lg-{i}">'
+                     f'<h2 id="lg-{i}"><a href="{e(slug)}.html">{e(odeljenje)}</a></h2><ul class="lekari-lista">{stavke}</ul></section>')
+        opcije.append(f'<option value="{e(slug)}">{e(odeljenje)}</option>')
+    filter_html = (f'<form class="lekari-filter" role="search" aria-label="Претрага лекара" hidden>'
+                   f'<div><label for="lekar-ime">Име или презиме</label><input id="lekar-ime" type="search" autocomplete="off"></div>'
+                   f'<div><label for="lekar-odeljenje">Одељење</label><select id="lekar-odeljenje">{"".join(opcije)}</select></div>'
+                   f'<p class="lekari-broj" aria-live="polite"></p></form>')
+    s = {"naslov": "Наши лекари", "nadnaslov": "Институт", "putanja": "Одељења и службе", "putanja_link": "odeljenja-i-sluzbe.html",
+         "uvod": f"Лекари Института по одељењима, са руководиоцима одељења и служби. Укупно {len(lekari)} лекара.",
+         "opis": "Лекари Института за реуматологију по одељењима и службама.",
+         "oznake": [{"tekst": "Подаци са страница одељења", "istaknuto": True}],
+         "blokovi": [{"_block": "html", "kod": filter_html + "".join(grupe)},
+                     {"_block": "napomena", "tekst": "Списак се прави сам са страница одељења: када се на страници одељења измени списак лекара, мења се и овде. Подаци су са старог сајта. Нацрт: треба потврдити са Институтом."}],
+         "bocno": [{"_block": "okvir", "naslov": "Заказивање прегледа", "tekst": "Преглед код одређеног лекара договара се приликом заказивања.", "telefon": "011/3600-931"}]}
+    return stranica_iz_blokova("lekari", s)
+
+
 def stranica_404():
     main = '''<main id="sadrzaj" tabindex="-1" class="subpage">
 <div class="page-head"><div class="wrap"><div class="page-head-text">
@@ -641,6 +714,115 @@ def stranica_404():
 </div></div></div>
 </main>'''
     return strana("Страница није пронађена", "Страница није пронађена.", main, "", "404.html")
+
+
+# ------------------------------------------------------------------ латиница (dist/lat/, прави се из ћириличних страница)
+CIR_LAT = dict(zip("абвгдђежзијклмнопрстћуфхцчш", "abvgdđežzijklmnoprstćufhcčš"))
+CIR_LAT.update({"љ": "lj", "њ": "nj", "џ": "dž"})
+CIR_LAT.update({k.upper(): v.capitalize() for k, v in list(CIR_LAT.items())})
+
+
+def u_latinicu(tekst):
+    out = []
+    for i, c in enumerate(tekst):
+        l = CIR_LAT.get(c)
+        if l is None:
+            out.append(c)
+        elif len(l) == 2 and c.isupper():
+            sledeci = tekst[i + 1] if i + 1 < len(tekst) else ""
+            prethodni = tekst[i - 1] if i else ""
+            out.append(l.upper() if (sledeci.isupper() or (not sledeci.isalpha() and prethodni.isupper())) else l)
+        else:
+            out.append(l)
+    return "".join(out)
+
+
+ATR_TEKST = re.compile(r'(\s(?:alt|aria-label|title|content|placeholder|data-ime)=")([^"]*)(")')
+ATR_PUTANJA = re.compile(r'(\s(?:href|src|srcset)=")((?:css|js|img|fonts|dokumenti)/)')
+NE_PRESLOVLJAVAJ = re.compile(r'<(\w+)\b[^>]*(?:\slang="(?:en|la)"|\sdata-notr)[^>]*>')
+SAMOZATVARAJUCI = {"img", "br", "input", "meta", "link", "source", "use", "hr", "path", "circle", "rect"}
+
+
+def strana_latinicom(h):
+    delovi = re.split(r"(<[^>]+>)", h)
+    stek = []          # отворени елементи у којима се текст не пресловљава
+    u_skripti = False
+    for i, d in enumerate(delovi):
+        if not d:
+            continue
+        if d.startswith("<"):
+            m = re.match(r"</?\s*([a-zA-Z0-9]+)", d)
+            tag = m.group(1).lower() if m else ""
+            if d.startswith("</"):
+                if stek and stek[-1][0] == tag:
+                    stek[-1][1] -= 1
+                    if stek[-1][1] == 0:
+                        stek.pop()
+                if tag in ("script", "style"):
+                    u_skripti = False
+            else:
+                if tag in ("script", "style"):
+                    u_skripti = True
+                samo = d.endswith("/>") or tag in SAMOZATVARAJUCI
+                if stek and stek[-1][0] == tag and not samo:
+                    stek[-1][1] += 1
+                elif not samo and NE_PRESLOVLJAVAJ.match(d):
+                    stek.append([tag, 1])
+                if not stek:
+                    d = ATR_TEKST.sub(lambda m: m.group(1) + u_latinicu(m.group(2)) + m.group(3), d)
+                d = ATR_PUTANJA.sub(lambda m: m.group(1) + "../" + m.group(2), d)
+                d = re.sub(r'(\ssrcset=")([^"]*)', lambda m: m.group(1) + re.sub(r'(,\s*)((?:img|css|js|fonts)/)', r'\1../\2', m.group(2)), d)
+                d = d.replace('lang="sr-Cyrl"', 'lang="sr-Latn"')
+            delovi[i] = d
+        elif not stek and not u_skripti:
+            delovi[i] = u_latinicu(d)
+    h = "".join(delovi)
+    # прекидач писма: на латиничној страници води назад на ћирилицу
+    h = re.sub(r'<a class="pismo-link" data-notr href="lat/([^"]*)" lang="sr-Latn" hreflang="sr-Latn">Latinica</a>',
+               r'<a class="pismo-link" data-notr href="../\1" lang="sr-Cyrl" hreflang="sr-Cyrl">Ћирилица</a>', h)
+    h = h.replace(f'<link rel="canonical" href="{ADRESA}/', f'<link rel="canonical" href="{ADRESA}/lat/')
+    return h
+
+
+def napravi_latinicu(strane):
+    os.makedirs(os.path.join(DIST, "lat"), exist_ok=True)
+    for ime in strane:
+        with open(os.path.join(DIST, ime), encoding="utf-8") as f:
+            h = f.read()
+        with open(os.path.join(DIST, "lat", ime), "w", encoding="utf-8") as f:
+            f.write(strana_latinicom(h))
+
+
+# ------------------------------------------------------------------ претрага (статички индекс, без спољних сервиса)
+def stranica_pretraga():
+    forma = ('<form class="pretraga-forma" role="search" action="pretraga.html" method="get">'
+             '<label for="pretraga-upit">Шта тражите?</label>'
+             '<div class="pretraga-red"><input id="pretraga-upit" name="q" type="search" autocomplete="off" '
+             'placeholder="нпр. биолошка терапија, упут, Радуновић"><button class="btn btn-confirm" type="submit">Тражи</button></div></form>'
+             '<p class="pretraga-status" aria-live="polite"></p><ol class="pretraga-rezultati"></ol>'
+             '<noscript><p>Претрага ради уз укључен JavaScript. Без њега користите мени или <a href="index.html">почетну страницу</a>.</p></noscript>')
+    s = {"naslov": "Претрага", "uvod": "Претражите све странице сајта. Можете писати ћирилицом или латиницом, са или без квачица.",
+         "opis": "Претрага сајта Института за реуматологију.",
+         "blokovi": [{"_block": "html", "kod": forma}],
+         "bocno": [{"_block": "okvir", "naslov": "Не налазите шта тражите?", "tekst": "Позовите главни шалтер амбуланти.", "telefon": "011/3600-931"}]}
+    return stranica_iz_blokova("pretraga", s)
+
+
+def indeks_pretrage(strane):
+    stavke = []
+    for ime in strane:
+        if ime in ("404.html", "pretraga.html"):
+            continue
+        with open(os.path.join(DIST, ime), encoding="utf-8") as f:
+            h = f.read()
+        naslov = re.sub(r"<[^>]+>", "", html.unescape(re.search(r"<h1[^>]*>(.*?)</h1>", h, re.S).group(1))).strip()
+        opis = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', h).group(1))
+        telo = re.search(r"<main[^>]*>(.*)</main>", h, re.S).group(1)
+        telo = re.sub(r"<(script|style|svg)[^>]*>.*?</\1>", " ", telo, flags=re.S)
+        telo = re.sub(r"<[^>]+>", " ", telo)
+        telo = re.sub(r"\s+", " ", html.unescape(telo)).strip()
+        stavke.append({"u": ime, "t": naslov, "o": opis, "x": telo[:8000]})
+    zapisi("pretraga.json", json.dumps(stavke, ensure_ascii=False, separators=(",", ":")))
 
 
 # ------------------------------------------------------------------ сајт
@@ -655,11 +837,13 @@ ZAGLAVLJA = """/*
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
   X-Frame-Options: DENY
   Strict-Transport-Security: max-age=31536000; includeSubDomains
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-{hes}'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-{hes}'; style-src 'self'; font-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
 /css/*
   Cache-Control: public, max-age=86400
 /img/*
   Cache-Control: public, max-age=604800
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
 """
 
 
@@ -672,6 +856,8 @@ def main():
     zapisi("index.html", pocetna(vesti))
     zapisi("vesti.html", stranica_vesti(vesti))
     zapisi("404.html", stranica_404())
+    zapisi("lekari.html", stranica_lekari())
+    strane.append("lekari.html")
     for v in vesti:
         zapisi(f"vest-{v['slug']}.html", stranica_vest(v))
         strane.append(f"vest-{v['slug']}.html")
@@ -681,6 +867,11 @@ def main():
             zapisi(slug + ".html", stranica_iz_blokova(slug, ucitaj("stranice", ime)))
             strane.append(slug + ".html")
 
+    zapisi("pretraga.html", stranica_pretraga())
+    strane.append("pretraga.html")
+    indeks_pretrage(strane)
+    napravi_latinicu(strane)
+
     import base64, hashlib
     skripta = "document.documentElement.classList.add('js')"
     hes = base64.b64encode(hashlib.sha256(skripta.encode()).digest()).decode()
@@ -689,7 +880,8 @@ def main():
         zapisi("robots.txt", "User-agent: *\nDisallow: /\n")
     else:
         zapisi("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {ADRESA}/sitemap.xml\n")
-    url = "".join(f"<url><loc>{ADRESA}/{'' if s == 'index.html' else s}</loc></url>" for s in strane if s != "404.html")
+    url = "".join(f"<url><loc>{ADRESA}/{p}{'' if s == 'index.html' else s}</loc></url>"
+                  for p in ("", "lat/") for s in strane if s != "404.html")
     zapisi("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{url}</urlset>\n')
     print(f"Готово: {len(strane)} страница у dist/")
 

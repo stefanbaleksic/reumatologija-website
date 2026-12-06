@@ -85,6 +85,76 @@
     },
     {
       "_block": "naslov",
+      "tekst": "Departments",
+      "nivo": "2",
+      "id": "departments",
+      "u_sadrzaju": "Departments"
+    },
+    {
+      "_block": "sluzbe",
+      "stavke": [
+        {
+          "naziv": "Specialist outpatient clinics",
+          "rukovodilac": "Dr Dragana Petrović",
+          "telefoni": "011/3600-900",
+          "napomena": "Rheumatology appointments in two shifts, 7:00–20:00; bone densitometry, ultrasound, EMG and capillaroscopy."
+        },
+        {
+          "naziv": "Day hospital",
+          "rukovodilac": "Clin. Asst. Dr Slađana Živojinović",
+          "telefoni": "011/3600-920",
+          "napomena": "Same-day treatment, including the unit for monitoring biologic therapy."
+        },
+        {
+          "naziv": "Biologic therapy service",
+          "telefoni": "011/3600-913",
+          "napomena": "Clinic room 13. Calls with patients 12:00–14:00."
+        },
+        {
+          "naziv": "Inpatient wards II, III, IV-a, IV-b and V",
+          "napomena": "Adult inpatient care. Admission through the admissions clinic or a waiting list."
+        },
+        {
+          "naziv": "Ward VI and paediatric rheumatology",
+          "rukovodilac": "Dr Olivera Stanković",
+          "telefoni": "011/3600-860",
+          "napomena": "Includes the paediatric rheumatology unit for children with rheumatic diseases."
+        },
+        {
+          "naziv": "Laboratory diagnostics",
+          "rukovodilac": "Sandra Stošić, MPharm",
+          "telefoni": "011/3600-982"
+        },
+        {
+          "naziv": "Radiology",
+          "rukovodilac": "Dr Radovan Milenković",
+          "telefoni": "011/3600-991",
+          "napomena": "X-ray, bone density (DEXA) and 0.2 T MRI for peripheral joints and tendons only."
+        },
+        {
+          "naziv": "Physical medicine and rehabilitation",
+          "rukovodilac": "Dr Milica Basarić",
+          "telefoni": "011/3600-960"
+        }
+      ]
+    },
+    {
+      "_block": "tekst",
+      "sadrzaj": "<p>A full list of doctors by department, in Serbian, is on the page <a href=\"lekari.html\" lang=\"sr-Cyrl\">Наши лекари</a>. Contact details of every department are on <a href=\"odeljenja-i-sluzbe.html\" lang=\"sr-Cyrl\">Одељења и службе</a>.</p>"
+    },
+    {
+      "_block": "naslov",
+      "tekst": "Teaching and research",
+      "nivo": "2",
+      "id": "teaching",
+      "u_sadrzaju": "Teaching and research"
+    },
+    {
+      "_block": "tekst",
+      "sadrzaj": "<p>The Institute is a teaching base of the Faculty of Medicine, University of Belgrade, for internal medicine and rheumatology, with teaching also in English. It runs subspecialty training in rheumatology and an international musculoskeletal ultrasound course. The Institute publishes the journal <em lang=\"la\">Acta Rheumatologica Belgradensia</em>.</p>"
+    },
+    {
+      "_block": "naslov",
       "tekst": "Contact",
       "nivo": "2",
       "id": "contact",

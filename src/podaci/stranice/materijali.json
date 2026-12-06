@@ -1,0 +1,104 @@
+{
+  "naslov": "Материјали за пацијенте",
+  "nadnaslov": "За пацијенте",
+  "putanja": "За пацијенте",
+  "uvod": "Брошуре за пацијенте које су написали лекари Института, а издало Удружење оболелих од реуматских болести Србије (ORS). Брошуре можете прочитати или преузети бесплатно.",
+  "opis": "Брошуре о реуматским болестима и лечењу, лекара Института за реуматологију.",
+  "slika": "",
+  "oznake": [],
+  "blokovi": [
+    {
+      "_block": "naslov",
+      "tekst": "Брошуре лекара Института",
+      "nivo": "2",
+      "id": "brosure",
+      "u_sadrzaju": "Брошуре"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "Водич за оболеле од системског еритемског лупуса",
+          "link": "https://www.ors.rs/storage/files/Lupus%20brosura%20za%20web.pdf",
+          "opis": "Проф. др Мирјана Шефик-Букилица и доц. др Ивица Јеремић. ORS, 2023."
+        },
+        {
+          "naziv": "Остеоартроза: водич за пацијенте",
+          "link": "https://www.ors.rs/storage/files/Osteoartroza.pdf",
+          "opis": "Доц. др Горан Радуновић. 2016."
+        },
+        {
+          "naziv": "Процена тежине запаљенских реуматских болести",
+          "link": "https://www.ors.rs/storage/files/Procena-te%C5%BEine-zapaljenskih-reumatskih-bolesti.pdf",
+          "opis": "Асист. др сци. мед. Предраг Остојић. Предавање за пацијенте."
+        },
+        {
+          "naziv": "Анализа личности и утицај оптимизма на позитиван исход лечења",
+          "link": "https://www.ors.rs/storage/files/Bro%C5%A1ura-ANALIZA-LI%C4%8CNOSTI-I-UTICAJ-OPTIMIZMA.pdf",
+          "opis": "Асист. др сци. мед. Вера Милић. 2018."
+        },
+        {
+          "naziv": "Имунизација имунокомпромитованих пацијената",
+          "link": "https://www.ors.rs/storage/brosure/Iunizacija%20imunokompromitovanih%20pacijenata%20final.pdf",
+          "opis": "Доц. др Ивица Јеремић, др Нина Томоњић, др Јована Михаиловић и др Марија Грујић. ORS, 2024."
+        }
+      ]
+    },
+    {
+      "_block": "napomena",
+      "tekst": "Брошуре су на латиници, на сајту удружења ORS."
+    },
+    {
+      "_block": "naslov",
+      "tekst": "Издања Института",
+      "nivo": "2",
+      "id": "izdanja",
+      "u_sadrzaju": "Издања Института"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "Сјогренов синдром",
+          "link": "http://www.reumatologija.org.rs/podaci/monografija/SjogrenovSindrom.pdf",
+          "opis": "Монографија Института"
+        }
+      ]
+    },
+    {
+      "_block": "tekst",
+      "sadrzaj": "<p>Зборнике радова часописа <em lang=\"la\">Acta Rheumatologica Belgradensia</em> наћи ћете на страници <a href=\"nauka.html#acta\">Наука и публикације</a>.</p>"
+    },
+    {
+      "_block": "naslov",
+      "tekst": "Још материјала",
+      "nivo": "2",
+      "id": "jos",
+      "u_sadrzaju": "Још материјала"
+    },
+    {
+      "_block": "tekst",
+      "sadrzaj": "<p>Удружење ORS објављује и брошуре о лековима, исхрани, вежбању, раду и трудноћи, као и савете хелпера. Све су бесплатне на <a href=\"https://www.ors.rs\">сајту удружења</a>.</p>"
+    },
+    {
+      "_block": "upozorenje",
+      "vrsta": "info",
+      "naslov": "Брошура не замењује лекара",
+      "tekst": "О лечењу, дози лека и контролама увек одлучује ваш лекар."
+    }
+  ],
+  "bocno": [
+    {
+      "_block": "sadrzaj",
+      "naslov": "На овој страници"
+    },
+    {
+      "_block": "okvir",
+      "naslov": "Хелпер ORS-а на Институту",
+      "tekst": "Помоћ пацијентима у првим месецима лечења.",
+      "telefon": "060 33 44 692",
+      "dugme_tekst": "Сајт удружења ors.rs",
+      "dugme_link": "https://www.ors.rs"
+    }
+  ]
+}

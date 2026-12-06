@@ -1,0 +1,360 @@
+{
+  "naslov": "Финансијски извештаји",
+  "nadnaslov": "Јавност рада",
+  "putanja": "Јавност рада",
+  "uvod": "Финансијски планови, годишњи и периодични финансијски извештаји Института. Документи су у Excel или PDF формату.",
+  "opis": "Финансијски план, завршни рачун и периодични финансијски извештаји Института за реуматологију.",
+  "slika": "",
+  "oznake": [],
+  "blokovi": [
+    {
+      "_block": "naslov",
+      "tekst": "Финансијски план",
+      "nivo": "2",
+      "id": "plan",
+      "u_sadrzaju": "Финансијски план"
+    },
+    {
+      "_block": "naslov",
+      "tekst": "2026.",
+      "nivo": "3",
+      "id": "plan-2026"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "Финансијски план за 2026.",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2026/11/finansijski-plan-za-2026-4.xls",
+          "opis": "Основни план"
+        },
+        {
+          "naziv": "I измена финансијског плана за 2026.",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2026/11/prva-izmena-finansijskog-plana-za-2026-3.xls"
+        },
+        {
+          "naziv": "II измена финансијског плана за 2026.",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2026/11/druga-izmena-finansijskog-plana-za-2026-3.xls"
+        },
+        {
+          "naziv": "III измена финансијског плана за 2026.",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2026/11/treca-izmena-finansijskog-plana-za-2026-6.xls"
+        },
+        {
+          "naziv": "IV измена финансијског плана за 2026.",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2026/11/cetvrta-izmena-finansijskog-plana-za-2026-4.xls"
+        },
+        {
+          "naziv": "V измена финансијског плана за 2026.",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2026/11/peta-izmena-finansijskog-plana-za-2026.xls"
+        },
+        {
+          "naziv": "VI измена финансијског плана за 2026.",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2026/11/SESTA-izmena-finansijskog-plana-za-20263-2.xls"
+        }
+      ]
+    },
+    {
+      "_block": "naslov",
+      "tekst": "2025.",
+      "nivo": "3",
+      "id": "plan-2025"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "Финансијски план за 2025.",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2026/11/finansijski-plan-za-2025-2.xls",
+          "opis": "Основни план"
+        },
+        {
+          "naziv": "I измена финансијског плана за 2025.",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2026/11/finansijski-plan-za-2025-prva-izmena.xls"
+        },
+        {
+          "naziv": "II измена финансијског плана за 2025.",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2026/11/finansijski-plan-za-2025-druga-izmena.xls"
+        },
+        {
+          "naziv": "III измена финансијског плана за 2025.",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2026/11/finansijski-plan-za-2025-treca-izmena-.xls"
+        },
+        {
+          "naziv": "IV измена финансијског плана за 2025.",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2026/11/finansijski-plan-za-2025-cervrta-izmena.xls"
+        },
+        {
+          "naziv": "V измена финансијског плана за 2025.",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2026/11/finansijski-plan-za-2025-peta-zmena.xls"
+        },
+        {
+          "naziv": "VI измена финансијског плана за 2025.",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2026/11/finansijski-plan-za-2025-sesta-izmena.xls"
+        },
+        {
+          "naziv": "VII измена финансијског плана за 2025.",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2026/11/finansijski-plan-za-2025-sedma-izmena.xls"
+        },
+        {
+          "naziv": "VIII измена финансијског плана за 2025.",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2026/11/finansijski-plan-za-2025-osma-izmena.xls"
+        }
+      ]
+    },
+    {
+      "_block": "naslov",
+      "tekst": "2024.",
+      "nivo": "3",
+      "id": "plan-2024"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "Финансијски план за 2024.",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2026/11/finansijski-plan-za-2024.xls",
+          "opis": "Основни план"
+        },
+        {
+          "naziv": "I измена финансијског плана за 2024.",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2026/11/finansijski-plan-za-2024-prva-izmena-finansijskog-plana.xls"
+        },
+        {
+          "naziv": "II измена финансијског плана за 2024.",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2026/11/finansijski-plan-za-2024-druga-izmena-finansijskog-plana.xls"
+        },
+        {
+          "naziv": "III измена финансијског плана за 2024.",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2026/11/finansijski-plan-za-2024-treca-izmena-finansijskog-plana.xls"
+        },
+        {
+          "naziv": "IV измена финансијског плана за 2024.",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2026/11/finansijski-plan-za-2024-cetvrta-izmena.xls"
+        },
+        {
+          "naziv": "V измена финансијског плана за 2024.",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2026/11/finansijski-plan-za-2024-peta-izmena-finansijskog-plana-Copy.xls"
+        },
+        {
+          "naziv": "VI измена финансијског плана за 2024.",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2026/11/finansijski-plan-za-2024-sesta-izmena.xls"
+        }
+      ]
+    },
+    {
+      "_block": "naslov",
+      "tekst": "2023.",
+      "nivo": "3",
+      "id": "plan-2023"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "Финансијски план за 2023.",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2026/11/finansijski-plan-2023.pdf",
+          "opis": "Основни план"
+        },
+        {
+          "naziv": "I измена финансијског плана за 2023.",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2026/11/prva-izmena-finansijskog-plana-za-2023.xls"
+        },
+        {
+          "naziv": "II измена финансијског плана за 2023.",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2026/11/druga-izmena-finansijskog-plana-2023.pdf"
+        },
+        {
+          "naziv": "III измена финансијског плана за 2023.",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2026/11/treca-izmena-finansijskog-plana-2023.pdf"
+        },
+        {
+          "naziv": "IV измена финансијског плана за 2023.",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2026/11/cetvrta-izmena-finansijskog-plana-za-2023.pdf"
+        },
+        {
+          "naziv": "V измена финансијског плана за 2023.",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2026/11/peta-izmena-finansijskog-plana-2023.pdf"
+        }
+      ]
+    },
+    {
+      "_block": "naslov",
+      "tekst": "2020. и 2019.",
+      "nivo": "3",
+      "id": "plan-starije"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "Финансијски план за 2020.",
+          "link": "http://reumatologija.org.rs/podaci/finasijski_izvestaj/finasijskiplan/2020/FINANASIJSKI.PLAN.2020.xls"
+        },
+        {
+          "naziv": "I измена финансијског плана за 2020.",
+          "link": "http://reumatologija.org.rs/podaci/finasijski_izvestaj/finasijskiplan/2020/I.IZMENA.FINANASIJSKOG.PLANA.ZA .2020..xls"
+        },
+        {
+          "naziv": "III измена финансијског плана за 2020.",
+          "link": "http://reumatologija.org.rs/podaci/finasijski_izvestaj/finasijskiplan/2020/III.IZMENA.FI..PLANA.2020..xls"
+        },
+        {
+          "naziv": "Финансијски план за 2019.",
+          "link": "http://reumatologija.org.rs/podaci/finasijski_izvestaj/finasijskiplan/2019/Finansijski.,plan.2019.xls"
+        },
+        {
+          "naziv": "I измена финансијског плана за 2019.",
+          "link": "http://reumatologija.org.rs/podaci/finasijski_izvestaj/finasijskiplan/2019/Finansijski.plan.2019-I.IZMENA.za.slanje.xls"
+        },
+        {
+          "naziv": "II измена финансијског плана за 2019.",
+          "link": "http://reumatologija.org.rs/podaci/finasijski_izvestaj/finasijskiplan/2019/Finansijski.plan.2019-II.IZMENA.xls"
+        },
+        {
+          "naziv": "III измена финансијског плана за 2019.",
+          "link": "http://reumatologija.org.rs/podaci/finasijski_izvestaj/finasijskiplan/2019/Finansijski.plan.2019-III.IZMENA.xls"
+        }
+      ]
+    },
+    {
+      "_block": "napomena",
+      "tekst": "Финансијски планови за 2021. и 2022. нису објављени на старом сајту."
+    },
+    {
+      "_block": "naslov",
+      "tekst": "Годишњи финансијски извештај (завршни рачун)",
+      "nivo": "2",
+      "id": "godisnji",
+      "u_sadrzaju": "Годишњи извештај"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "Годишњи финансијски извештај за 2025.",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2026/11/Godisnji-finansijski-izvestaj-za-2025.-godinu.xls"
+        },
+        {
+          "naziv": "Годишњи финансијски извештај за 2024.",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2026/11/Godisnji-finansijski-izvestaj-za-2024.-godinu.xls"
+        },
+        {
+          "naziv": "Годишњи финансијски извештај за 2023.",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2026/11/Godisnji-finansijski-izvestaj-za-2023.-godinu.xlsm"
+        },
+        {
+          "naziv": "Завршни рачун за 2020.",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2021/12/Godisnji-2020.xlsx"
+        },
+        {
+          "naziv": "Завршни рачун за 2019.",
+          "link": "http://reumatologija.org.rs/podaci/finasijski_izvestaj/zavrsni/završni.2019..xls"
+        },
+        {
+          "naziv": "Завршни рачун за 2018.",
+          "link": "http://reumatologija.org.rs/podaci/finasijski_izvestaj/zavrsni/zavrsni2018.xls"
+        },
+        {
+          "naziv": "Завршни рачун за 2017.",
+          "link": "http://reumatologija.org.rs/podaci/finasijski_izvestaj/zavrsni/2017/ZAVRŠNI_RAČUN_ZA_2017.GODINU.xls"
+        }
+      ]
+    },
+    {
+      "_block": "naslov",
+      "tekst": "Периодични финансијски извештаји",
+      "nivo": "2",
+      "id": "periodicni",
+      "u_sadrzaju": "Периодични извештаји"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "Јануар–септембар 2021.",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2022/01/Finansijski-izvestaj-za-period-I-IX-2021..xlsx"
+        },
+        {
+          "naziv": "Јануар–јун 2021.",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2022/01/Obrazac_5_Sestomesecni_2021_KontrolaF_NoviExcel1.xlsx"
+        },
+        {
+          "naziv": "Јануар–март 2021.",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2022/01/Periodicni-izvestaj-I-III-2021..xlsx"
+        },
+        {
+          "naziv": "Јануар–септембар 2020.",
+          "link": "http://reumatologija.org.rs/podaci/finasijski_izvestaj/periodicni/2020/Devetomesečni.finansijski.izveštaj.2020.xls"
+        },
+        {
+          "naziv": "Јануар–јун 2020.",
+          "link": "http://reumatologija.org.rs/podaci/finasijski_izvestaj/periodicni/2020/Šestomesečni.finansijski.izveštaj.2020.xls"
+        },
+        {
+          "naziv": "Јануар–март 2020.",
+          "link": "http://reumatologija.org.rs/podaci/finasijski_izvestaj/periodicni/2020/Tromesečni.finansijski.izveštaj.2020.xls"
+        },
+        {
+          "naziv": "Јануар–децембар 2019.",
+          "link": "http://reumatologija.org.rs/podaci/finasijski_izvestaj/periodicni/2019/januar-decembar2019.periodicniiyvestaj.xls"
+        },
+        {
+          "naziv": "Јануар–септембар 2019.",
+          "link": "http://reumatologija.org.rs/podaci/finasijski_izvestaj/periodicni/2019/DEVETOM2019.xlt"
+        },
+        {
+          "naziv": "Јануар–јун 2019.",
+          "link": "http://reumatologija.org.rs/podaci/finasijski_izvestaj/periodicni/2019/sestomesecni2019.xls"
+        },
+        {
+          "naziv": "Јануар–март 2019.",
+          "link": "http://reumatologija.org.rs/podaci/finasijski_izvestaj/periodicni/2019/januar_mart.xls"
+        }
+      ]
+    },
+    {
+      "_block": "naslov",
+      "tekst": "Дневни финансијски извештаји",
+      "nivo": "2",
+      "id": "dnevni",
+      "u_sadrzaju": "Дневни извештаји"
+    },
+    {
+      "_block": "tekst",
+      "sadrzaj": "<p>Дневни извештаји о стању подрачуна објављивани су од маја 2021. до фебруара 2022. Архива (око 160 Excel фајлова) налази се на <a href=\"https://www.reumatologija.org.rs/dnevni_finasijski_zvestaj/\">старом сајту</a>.</p>"
+    },
+    {
+      "_block": "napomena",
+      "tekst": "Нацрт: документи су још на старом сајту Института. Пре гашења старог сајта фајлове треба пренети на нови сајт."
+    }
+  ],
+  "bocno": [
+    {
+      "_block": "sadrzaj",
+      "naslov": "На овој страници"
+    },
+    {
+      "_block": "okvir",
+      "naslov": "Јавност рада",
+      "tekst": "Финансије, набавке, огласи и интерна акта Института.",
+      "lista": [
+        {
+          "tekst": "<a href=\"finansije.html\">Финансијски извештаји</a>"
+        },
+        {
+          "tekst": "<a href=\"javne-nabavke.html\">Јавне набавке</a>"
+        },
+        {
+          "tekst": "<a href=\"oglasi.html\">Одлуке и огласи</a>"
+        },
+        {
+          "tekst": "<a href=\"interna-akta.html\">Интерна акта и узбуњивање</a>"
+        },
+        {
+          "tekst": "<a href=\"informator-o-radu.html\">Информатор о раду</a>"
+        }
+      ]
+    }
+  ]
+}
