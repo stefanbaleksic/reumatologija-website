@@ -6,12 +6,16 @@
 
 Свака фотографија се смањује на ширину 1200 px и 640 px (JPEG). Потребан је Pillow: pip install pillow
 Покреће га и GitHub Actions (.github/workflows/slike.yml) кад се slike.json промени.
+Са тајном UNSPLASH_ACCESS_KEY користи званични Unsplash API; без ње чита јавну страницу фотографије.
 Лиценца: https://unsplash.com/license (бесплатно, без обавезног навођења; аутор се ипак наводи испод слике).
 """
+import html
 import io
 import json
 import os
+import re
 import sys
+import urllib.parse
 import urllib.request
 
 from PIL import Image
@@ -21,12 +25,46 @@ SPISAK = os.path.join(KOREN, "src", "podaci", "slike.json")
 FOLDER = os.path.join(KOREN, "static", "img", "foto")
 
 
-def preuzmi(unsplash_id):
-    # /download бележи преузимање код аутора, као што Unsplash тражи
-    url = f"https://unsplash.com/photos/{unsplash_id}/download?force=true&w=2000"
-    zahtev = urllib.request.Request(url, headers={"User-Agent": "reumatologija-sajt/1.0"})
+ZAGLAVLJA = {"User-Agent": "Mozilla/5.0 (reumatologija-sajt; +https://reumatologija.stefanbaleksic.com)"}
+
+
+def procitaj(url, zaglavlja=None):
+    zahtev = urllib.request.Request(url, headers={**ZAGLAVLJA, **(zaglavlja or {})})
     with urllib.request.urlopen(zahtev, timeout=60) as r:
         return r.read()
+
+
+def adresa_slike(unsplash_id):
+    """Адреса фотографије на images.unsplash.com.
+
+    1. званични API, ако постоји тајна UNSPLASH_ACCESS_KEY (бележи и преузимање код аутора, како Unsplash тражи);
+    2. иначе јавна страница фотографије (og:image).
+    Стара адреса /photos/<id>/download од 2026. тражи пријаву (HTTP 401).
+    """
+    kljuc = os.environ.get("UNSPLASH_ACCESS_KEY")
+    if kljuc:
+        auth = {"Authorization": f"Client-ID {kljuc}"}
+        podaci = json.loads(procitaj(f"https://api.unsplash.com/photos/{unsplash_id}", auth))
+        try:
+            procitaj(podaci["links"]["download_location"], auth)
+        except Exception as greska:  # бележење није услов за преузимање
+            print("  (преузимање није забележено:", greska, ")")
+        return podaci["urls"]["raw"]
+    strana = procitaj(f"https://unsplash.com/photos/{unsplash_id}").decode("utf-8", "replace")
+    m = re.search(r'<meta[^>]+property="og:image"[^>]+content="([^"]+)"', strana) or \
+        re.search(r'<meta[^>]+content="([^"]+)"[^>]+property="og:image"', strana)
+    if not m:
+        raise SystemExit(f"Нема og:image на страници фотографије {unsplash_id}")
+    return html.unescape(m.group(1))
+
+
+def preuzmi(unsplash_id):
+    adresa = adresa_slike(unsplash_id)
+    delovi = urllib.parse.urlsplit(adresa)
+    upit = dict(urllib.parse.parse_qsl(delovi.query))
+    upit = {k: v for k, v in upit.items() if k in ("ixid", "ixlib")}
+    upit.update({"w": "2000", "q": "85", "fm": "jpg", "fit": "max"})
+    return procitaj(urllib.parse.urlunsplit(delovi._replace(query=urllib.parse.urlencode(upit))))
 
 
 def main():
