@@ -5,12 +5,15 @@
 Покретање: python3 build.py   (потребан је само Python 3, без додатних библиотека)
 """
 import datetime
+import hashlib
 import html
 import json
 import os
 import re
 import shutil
 import sys
+
+from ilustracije import ikona as ikona_odeljenja
 
 KOREN = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(KOREN, "src")
@@ -38,7 +41,12 @@ def e(tekst):
 
 def bogat(tekst):
     """Текст из CMS-а у коме су дозвољене основне ознаке (<strong>, <a>, <p>...)."""
-    return str(tekst or "")
+    return ors_link(str(tekst or ""))
+
+
+def ors_link(t):
+    """Линк „ors:bolest-lupus.html“ води на сајт удружења ORS; адреса сајта је у sajt.json (ors_adresa)."""
+    return t.replace('href="ors:', 'href="' + SAJT.get("ors_adresa", "https://www.ors.rs").rstrip("/") + "/") if "ors:" in t else t
 
 
 def datum_tekst(iso):
@@ -111,7 +119,18 @@ def fotografija(ime, klasa="page-head-media"):
 SAJT = ucitaj("sajt.json")
 
 
+# Верзија CSS/JS у адреси (?v=...), да прегледач после измене не користи стари фајл из кеша
+def _verzija(put):
+    with open(os.path.join(KOREN, "static", put), "rb") as f:
+        return hashlib.sha1(f.read()).hexdigest()[:10]
+
+
+VERZIJA = {p: _verzija(p) for p in ("css/style.css", "css/fontovi.css", "js/site.js")}
+
+
 def link_attr(link):
+    if link.startswith("ors:"):
+        link = SAJT.get("ors_adresa", "https://www.ors.rs").rstrip("/") + "/" + link[4:]
     spoljni = link.startswith("http")
     return f'href="{e(link)}"' + (' rel="noopener"' if spoljni else "")
 
@@ -197,8 +216,8 @@ def strana(naslov, opis, sadrzaj, aktivno, putanja_fajla):
 <meta name="theme-color" content="#B5010C">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/fontovi.css">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/fontovi.css?v={VERZIJA["css/fontovi.css"]}">
+<link rel="stylesheet" href="css/style.css?v={VERZIJA["css/style.css"]}">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -207,7 +226,7 @@ def strana(naslov, opis, sadrzaj, aktivno, putanja_fajla):
 {zaglavlje(aktivno, putanja_fajla)}
 {sadrzaj}
 {podnozje()}
-<script src="js/site.js" defer></script>
+<script src="js/site.js?v={VERZIJA["js/site.js"]}" defer></script>
 </body>
 </html>
 '''
@@ -266,12 +285,15 @@ def blok_kartice(b, _):
     stavke = []
     for i, x in enumerate(b.get("stavke", []), 1):
         znak = f'<span class="step mono" aria-hidden="true">{i}</span>' if num else ""
-        unutra = f'{znak}<span><strong>{e(x["naslov"])}</strong><small>{e(x.get("opis"))}</small></span>'
+        slika = ikona_odeljenja(x.get("ikona") or "")
+        unutra = f'{znak}{slika}<span><strong>{e(x["naslov"])}</strong><small>{e(x.get("opis"))}</small></span>'
         if x.get("link"):
             stavke.append(f'<li><a {link_attr(x["link"])}>{unutra}</a></li>')
         else:
             stavke.append(f'<li><div class="kartica">{unutra}</div></li>')
-    return f'<ul class="who{" who-tri" if len(stavke) % 3 == 0 else ""}">' + "".join(stavke) + "</ul>"
+    ikone = any(x.get("ikona") for x in b.get("stavke", []))
+    klase = "who" + (" who-tri" if len(stavke) % 3 == 0 else "") + (" who-ikone" if ikone else "")
+    return f'<ul class="{klase}">' + "".join(stavke) + "</ul>"
 
 
 def broj_html(broj):
@@ -357,6 +379,16 @@ def blok_pitanja(b, _):
     return f'<div class="pitanja">{stavke}</div>'
 
 
+def blok_baner(b, _):
+    """Банер на дну странице: наднаслов, наслов, кратак текст и дугме (нпр. ка сајту удружења ORS)."""
+    i = e(b.get("id") or "baner")
+    nad = f'<p class="eyebrow">{e(b["nadnaslov"])}</p>' if b.get("nadnaslov") else ""
+    dugme = (f'<a class="btn btn-confirm" {link_attr(b["link"])}>{e(b.get("dugme_tekst") or "Сазнајте више")}</a>'
+             if b.get("link") else "")
+    return (f'<section class="sub-block baner" aria-labelledby="h-{i}"><div class="baner-tekst">{nad}'
+            f'<h2 id="h-{i}">{bogat(b.get("naslov"))}</h2><div class="prose">{bogat(b.get("tekst"))}</div></div>{dugme}</section>')
+
+
 def blok_html(b, _):
     return bogat(b.get("kod"))
 
@@ -365,7 +397,7 @@ BLOKOVI = {
     "naslov": blok_naslov, "tekst": blok_tekst, "ukratko": blok_ukratko, "napomena": blok_napomena,
     "upozorenje": blok_upozorenje, "provera": blok_provera, "lista": blok_lista, "koraci": blok_koraci,
     "kartice": blok_kartice, "telefoni": blok_telefoni, "sluzbe": blok_sluzbe, "brojke": blok_brojke,
-    "fajlovi": blok_fajlovi, "slucaj": blok_slucaj, "pitanja": blok_pitanja, "html": blok_html,
+    "fajlovi": blok_fajlovi, "slucaj": blok_slucaj, "pitanja": blok_pitanja, "html": blok_html, "baner": blok_baner,
 }
 
 
@@ -691,8 +723,8 @@ def stranica_lekari():
                      f'<h2 id="lg-{i}"><a href="{e(slug)}.html">{e(odeljenje)}</a></h2><ul class="lekari-lista">{stavke}</ul></section>')
         opcije.append(f'<option value="{e(slug)}">{e(odeljenje)}</option>')
     filter_html = (f'<form class="lekari-filter" role="search" aria-label="Претрага лекара" hidden>'
-                   f'<div><label for="lekar-ime">Име или презиме</label><input id="lekar-ime" type="search" autocomplete="off"></div>'
-                   f'<div><label for="lekar-odeljenje">Одељење</label><select id="lekar-odeljenje">{"".join(opcije)}</select></div>'
+                   f'<div class="lekari-polje"><label for="lekar-ime">Име или презиме</label><input id="lekar-ime" type="search" autocomplete="off"></div>'
+                   f'<div class="lekari-polje"><label for="lekar-odeljenje">Одељење</label><select id="lekar-odeljenje">{"".join(opcije)}</select></div>'
                    f'<p class="lekari-broj" aria-live="polite"></p></form>')
     s = {"naslov": "Наши лекари", "nadnaslov": "Институт", "putanja": "Одељења и службе", "putanja_link": "odeljenja-i-sluzbe.html",
          "uvod": f"Лекари Института по одељењима, са руководиоцима одељења и служби. Укупно {len(lekari)} лекара.",

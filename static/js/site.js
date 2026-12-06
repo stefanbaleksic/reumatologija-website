@@ -55,7 +55,9 @@
       });
       g.hidden = vidljivih === 0; ukupno += vidljivih;
     });
-    broj.textContent = ukupno === 0 ? 'Нема лекара за ову претрагу.' : 'Приказано лекара: ' + ukupno;
+    var lat = document.documentElement.lang === 'sr-Latn';
+    broj.textContent = ukupno === 0 ? (lat ? 'Nema lekara za ovu pretragu.' : 'Нема лекара за ову претрагу.')
+                                    : (lat ? 'Prikazano lekara: ' : 'Приказано лекара: ') + ukupno;
   }
   ime.addEventListener('input', primeni);
   odeljenje.addEventListener('change', primeni);

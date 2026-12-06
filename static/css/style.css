@@ -344,6 +344,8 @@ html:not(.js) .nav-toggle{display:none!important}
 .ukratko{margin:0;padding:var(--sp-4) var(--sp-5);background:var(--bg-band);border-radius:var(--radius-lg);font-size:var(--fs-lg);color:var(--text-strong);max-width:65ch}
 .lista{margin:0;padding-left:1.25rem;display:flex;flex-direction:column;gap:var(--sp-2);max-width:70ch}
 .who .kartica{display:flex;gap:var(--sp-3);align-items:flex-start;height:100%;padding:var(--sp-4);border:1px solid var(--border-default);border-radius:var(--radius-lg)}
+.who-ikone a,.who-ikone .kartica{flex-direction:column;gap:var(--sp-3)}
+.odeljenje-ikona{display:block;flex:none;width:3rem;height:3rem}
 .who:not(.who-tri){grid-template-columns:repeat(2,minmax(0,1fr))}
 .koraci{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-3)}
 .koraci li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--sp-3);padding:var(--sp-4);border:1px solid var(--border-default);border-radius:var(--radius-lg)}
@@ -414,10 +416,14 @@ html:not(.js) .nav-toggle{display:none!important}
 @media (max-width:960px){.udr-kartica{grid-template-columns:minmax(0,1fr);padding:var(--sp-5)}}
 
 /* Наши лекари */
-.lekari-filter{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--sp-4);align-items:end;margin-bottom:var(--sp-6);padding:var(--sp-4);background:var(--bg-subtle);border:1px solid var(--border-default);border-radius:var(--radius-lg)}
+.lekari-filter{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--sp-4) var(--sp-5);align-items:end;margin-bottom:var(--sp-6);padding:var(--sp-5);background:var(--bg-subtle);border:1px solid var(--border-default);border-radius:var(--radius-lg)}
 .lekari-filter[hidden]{display:none}
-.lekari-filter label{display:block;font-size:var(--fs-sm);font-weight:600;color:var(--text-strong);margin-bottom:var(--sp-1)}
-.lekari-filter input,.lekari-filter select{width:100%;box-sizing:border-box;font:inherit;padding:var(--sp-2) var(--sp-3);border:1px solid var(--border-strong);border-radius:var(--radius-base);background:var(--bg-default);color:var(--text-default)}
+.lekari-polje{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.lekari-filter label{display:block;margin:0;font-size:var(--fs-sm);font-weight:600;line-height:1.25;color:var(--text-strong)}
+.lekari-filter input,.lekari-filter select{display:block;width:100%;height:2.5rem;box-sizing:border-box;margin:0;font:inherit;font-size:var(--fs-base);line-height:1.25;padding:0 var(--sp-3);border:1px solid var(--border-strong);border-radius:var(--radius-base);background-color:var(--bg-default);color:var(--text-default);-webkit-appearance:none;appearance:none}
+.lekari-filter select{padding-right:2.25rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%23737278' d='M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .75rem center;background-size:16px 16px;cursor:pointer}
+.lekari-filter input::-webkit-search-cancel-button{cursor:pointer}
+.lekari-filter input:hover,.lekari-filter select:hover{border-color:var(--text-subtle)}
 .lekari-broj{grid-column:1/-1;margin:0;font-size:var(--fs-sm);color:var(--text-subtle)}
 .lekari-grupa{margin-bottom:var(--sp-6)}
 .lekari-grupa h2{font-size:var(--fs-lg);margin-bottom:var(--sp-3)}
@@ -437,3 +443,9 @@ html:not(.js) .nav-toggle{display:none!important}
 .pretraga-rezultati li{padding:var(--sp-3) var(--sp-4);border:1px solid var(--border-default);border-radius:var(--radius-base)}
 .pretraga-rezultati a{font-weight:600}
 .pretraga-rezultati p{margin:var(--sp-1) 0 0;font-size:var(--fs-sm);color:var(--text-subtle)}
+.ors-vise{margin-top:var(--sp-2);font-size:var(--fs-sm)}
+.baner{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-5);margin-top:var(--sp-7);padding:var(--sp-6);background:var(--bg-subtle);border:1px solid var(--border-default);border-left:4px solid var(--brand-red);border-radius:var(--radius-lg)}
+.baner-tekst{flex:1 1 22rem;min-width:0}
+.baner h2{font-size:var(--fs-xl);margin:0 0 var(--sp-2)}
+.baner .prose p{margin:0}
+.baner .btn{flex:none}

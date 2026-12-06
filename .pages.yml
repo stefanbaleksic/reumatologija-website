@@ -132,6 +132,30 @@ components:
           - { name: naslov, label: Наслов, type: string, required: true }
           - { name: opis, label: Опис, type: string }
           - { name: link, label: 'Линк (нпр. kontakt.html или https://…)', type: string }
+          - name: ikona
+            label: Иконица изнад наслова
+            type: select
+            options:
+              values:
+                - { value: '', label: Без иконице }
+                - { value: ambulanta, label: Амбуланта (слушалице) }
+                - { value: infuzija, label: Инфузија }
+                - { value: rehabilitacija, label: Рехабилитација (тег) }
+                - { value: laboratorija, label: Лабораторија (епрувета) }
+                - { value: radiologija, label: Радиологија (снимак) }
+                - { value: krevet, label: Болнички кревет }
+                - { value: deca, label: Деца (меда) }
+                - { value: nauka, label: Наука (микроскоп) }
+
+  b-baner:
+    label: Банер (истакнут позив на дну)
+    fields:
+      - { name: id, label: 'Сидро (латиница, нпр. ors-bolesti)', type: string }
+      - { name: nadnaslov, label: Наднаслов, type: string }
+      - { name: naslov, label: Наслов, type: string, required: true }
+      - { name: tekst, component: kratak-html }
+      - { name: dugme_tekst, label: Текст дугмета, type: string }
+      - { name: link, label: 'Линк (kontakt.html, https://… или ors:bolesti.html за сајт ORS)', type: string }
 
   b-telefoni:
     label: Телефони
@@ -392,6 +416,7 @@ content:
               - { name: slucaj, component: b-slucaj }
               - { name: pitanja, component: b-pitanja }
               - { name: html, component: b-html }
+              - { name: baner, component: b-baner }
           - name: bocno
             label: Бочна колона
             type: block
@@ -625,6 +650,7 @@ content:
           - { name: opis, label: Опис сајта за Google, type: text }
           - { name: adresa, label: Адреса, type: string }
           - { name: mapa_link, label: Линк на мапу, type: string }
+          - { name: ors_adresa, label: 'Адреса сајта удружења ORS (за линкове ors:…)', type: string }
           - { name: glavni_salter, label: Телефон главног шалтера, type: string }
           - { name: pacijenti_telefon, label: Телефон за питања пацијената, type: string }
           - { name: pacijenti_vreme, label: 'Када се јавља (нпр. 10:00–12:00)', type: string }
