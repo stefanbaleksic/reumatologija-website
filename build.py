@@ -70,7 +70,7 @@ with open(os.path.join(SRC, "ikone.txt"), encoding="utf-8") as f:
 with open(os.path.join(STATIC, "img", "logo.svg"), encoding="utf-8") as f:
     _logo = f.read()
 LOGO_SIMBOL = re.sub(r"<title[^>]*>.*?</title>", "", _logo.split(">", 1)[1].rsplit("</svg>", 1)[0])
-LOGO_SIMBOL = LOGO_SIMBOL.replace('fill="#000"', 'style="fill:var(--logo-ink)"')
+LOGO_SIMBOL = LOGO_SIMBOL.replace('fill="#000"', 'class="logo-ink"')
 
 
 def ikona(ime, klasa="icon"):
@@ -79,7 +79,7 @@ def ikona(ime, klasa="icon"):
 
 def svg_defs():
     simboli = "".join(f'<symbol id="{ime}" viewBox="{vb}">{telo}</symbol>' for ime, (vb, telo) in IKONE.items())
-    return ('<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>'
+    return ('<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>'
             f'<symbol id="logo" viewBox="0 0 1064 1121">{LOGO_SIMBOL}</symbol>{simboli}</defs></svg>')
 
 
