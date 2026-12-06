@@ -28,6 +28,9 @@ jobs:
           python-version: "3.12"
       - run: pip install "pillow>=11"
       - run: python3 alati/preuzmi-slike.py ${{ inputs.sve && '--sve' || '' }}
+        env:
+          # опционо: кључ са unsplash.com/developers (званични API); без њега се чита јавна страница фотографије
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
       - name: Сачувај фотографије
         env:
           GH_TOKEN: ${{ github.token }}
