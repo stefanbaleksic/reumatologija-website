@@ -134,6 +134,7 @@ def zaglavlje(aktivno):
   <ul>
     <li>{ikona("phone")}Главни шалтер <a class="mono" href="{tel_href(tel)}">{e(tel)}</a></li>
     <li>{ikona("mail")}<a href="mailto:{e(s["pacijenti_email"])}">{e(s["pacijenti_email"])}</a></li>
+    <li><a href="en.html" lang="en" hreflang="en">English</a></li>
   </ul>
   <p class="utility-adresa">{ikona("location")}{e(s["adresa"])}</p>
 </div></aside>
@@ -345,6 +346,14 @@ def blok_slucaj(b, ctx):
             + blok_provera(b, ctx) + "</section>")
 
 
+def blok_pitanja(b, _):
+    """Питања и одговори: сваки одговор се отвара кликом (<details>), ради и без JavaScript-а."""
+    stavke = "".join(
+        f'<details class="pitanje"><summary>{e(x["pitanje"])}</summary><div class="prose">{bogat(x.get("odgovor"))}</div></details>'
+        for x in b.get("stavke", []))
+    return f'<div class="pitanja">{stavke}</div>'
+
+
 def blok_html(b, _):
     return bogat(b.get("kod"))
 
@@ -353,7 +362,7 @@ BLOKOVI = {
     "naslov": blok_naslov, "tekst": blok_tekst, "ukratko": blok_ukratko, "napomena": blok_napomena,
     "upozorenje": blok_upozorenje, "provera": blok_provera, "lista": blok_lista, "koraci": blok_koraci,
     "kartice": blok_kartice, "telefoni": blok_telefoni, "sluzbe": blok_sluzbe, "brojke": blok_brojke,
-    "fajlovi": blok_fajlovi, "slucaj": blok_slucaj, "html": blok_html,
+    "fajlovi": blok_fajlovi, "slucaj": blok_slucaj, "pitanja": blok_pitanja, "html": blok_html,
 }
 
 
@@ -388,10 +397,15 @@ def stranica_iz_blokova(ime, s):
         (f'<li><span class="badge badge-info">{e(o["tekst"])}</span></li>' if o.get("istaknuto") else f'<li>{e(o["tekst"])}</li>')
         for o in s.get("oznake", []))
     foto = fotografija(s.get("slika")) if s.get("slika") else ""
-    putanja = f'<li><span>{e(s["putanja"])}</span></li>' if s.get("putanja") and s["putanja"] != s["naslov"] else ""
+    if s.get("putanja") and s["putanja"] != s["naslov"]:
+        putanja = (f'<li><a {link_attr(s["putanja_link"])}>{e(s["putanja"])}</a></li>' if s.get("putanja_link")
+                   else f'<li><span>{e(s["putanja"])}</span></li>')
+    else:
+        putanja = ""
+    en = s.get("jezik") == "en"
     glava = f'''<div class="page-head"><div class="wrap{" page-head-grid" if foto else ""}">
   <div class="page-head-text">
-    <nav aria-label="Путања" class="crumbs"><ol><li><a href="index.html">Почетна</a></li>{putanja}<li><span aria-current="page">{e(s["naslov"])}</span></li></ol></nav>
+    <nav aria-label="{"Breadcrumb" if en else "Путања"}" class="crumbs"><ol><li><a href="index.html"{' lang="sr-Cyrl"' if en else ""}>Почетна</a></li>{putanja}<li><span aria-current="page">{e(s["naslov"])}</span></li></ol></nav>
     {f'<p class="eyebrow">{e(s["nadnaslov"])}</p>' if s.get("nadnaslov") else ""}
     <h1>{e(s["naslov"])}</h1>
     {f'<p class="lead">{e(s["uvod"])}</p>' if s.get("uvod") else ""}
@@ -399,13 +413,13 @@ def stranica_iz_blokova(ime, s):
   </div>
   {foto}
 </div></div>'''
-    main = f'''<main id="sadrzaj" tabindex="-1" class="subpage">
+    main = f'''<main id="sadrzaj" tabindex="-1" class="subpage"{' lang="en"' if en else ""}>
 {glava}
 <div class="wrap doc-layout">
   <div class="doc-main">
 {telo}
   </div>
-  <aside class="doc-side" aria-label="Додатне информације">
+  <aside class="doc-side" aria-label="{"More information" if en else "Додатне информације"}">
 {bocno}
   </aside>
 </div>
