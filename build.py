@@ -481,6 +481,35 @@ def stranica_vest(v):
 
 
 # ------------------------------------------------------------------ почетна
+def jpeg_velicina(putanja):
+    """Ширина и висина JPEG-а без спољних библиотека (из SOF заглавља)."""
+    with open(putanja, "rb") as f:
+        podaci = f.read()
+    i = 2
+    while i < len(podaci) - 9:
+        if podaci[i] != 0xFF:
+            i += 1
+            continue
+        oznaka = podaci[i + 1]
+        if oznaka in (0xC0, 0xC1, 0xC2):
+            return int.from_bytes(podaci[i + 7:i + 9], "big"), int.from_bytes(podaci[i + 5:i + 7], "big")
+        i += 2 + int.from_bytes(podaci[i + 2:i + 4], "big")
+    return 1200, 800
+
+
+def foto_zgrade(p):
+    """Фотографија зграде у заглављу почетне (поље foto у pocetna.json, путања у static/)."""
+    fajl = p.get("foto")
+    if not fajl or not os.path.exists(os.path.join(STATIC, fajl)):
+        return ""
+    sirina, visina = jpeg_velicina(os.path.join(STATIC, fajl))
+    vece = fajl[:-4] + "-1240.jpg"
+    srcset = (f' srcset="{fajl} {sirina}w, {vece} 1240w" sizes="(max-width: 960px) 100vw, 40vw"'
+              if os.path.exists(os.path.join(STATIC, vece)) else "")
+    return (f'<figure class="hero-foto"><img src="{fajl}"{srcset} alt="{e(p.get("foto_alt") or "")}" '
+            f'width="{sirina}" height="{visina}" fetchpriority="high"></figure>')
+
+
 def pocetna(vesti):
     p = ucitaj("pocetna.json")
     s = SAJT
@@ -510,6 +539,8 @@ def pocetna(vesti):
     <p class="lead">{e(p["uvod"])}</p>
     <ul class="tasks">{zadaci}</ul>
   </div>
+  <div class="hero-strana">
+  {foto_zgrade(p)}
   <section class="contact-card" aria-labelledby="kontakt-naslov">
     <div><h2 id="kontakt-naslov">{e(p["kontakt_naslov"])}</h2><p>{e(p["kontakt_tekst"])}</p></div>
     <dl>
@@ -519,6 +550,7 @@ def pocetna(vesti):
     </dl>
     <a class="btn btn-default" href="kontakt.html">Сви контакти</a>
   </section>
+  </div>
 </div></section>
 
 <section class="block" aria-labelledby="obavestenja"><div class="wrap">

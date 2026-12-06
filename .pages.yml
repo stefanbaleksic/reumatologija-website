@@ -218,6 +218,8 @@ content:
       - { name: naslov, label: Наслов, type: string, required: true }
       - { name: uvod, label: Увод, type: text }
       - { name: opis, label: Опис за Google и дељење, type: text }
+      - { name: foto, label: 'Фотографија зграде (путања у static/, нпр. img/zgrada-instituta.jpg; празно = без слике)', type: string }
+      - { name: foto_alt, label: Опис фотографије за слепе и слабовиде, type: text }
       - name: zadaci
         label: Брзи линкови (четири плочице)
         type: object
