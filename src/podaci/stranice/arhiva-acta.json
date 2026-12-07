@@ -1,0 +1,77 @@
+{
+  "naslov": "Acta Rheumatologica Belgradensia (архива)",
+  "nadnaslov": "Наука",
+  "putanja": "Јавност рада",
+  "putanja_link": "nauka.html",
+  "uvod": "Ранији бројеви часописа Acta Rheumatologica Belgradensia, који издаје Институт.",
+  "opis": "Ранији бројеви часописа Acta Rheumatologica Belgradensia, који издаје Институт.",
+  "slika": "",
+  "oznake": [],
+  "blokovi": [
+    {
+      "_block": "napomena",
+      "tekst": "Архива пренета са старог сајта Института. Документи су у изворном облику."
+    },
+    {
+      "_block": "napomena",
+      "tekst": "Два најстарија броја (Godiste 41 supplement 2, Godiste 41 supplement 1) су превелика за сајт (25 и 58 MB) и нису пренета; Институт треба да одлучи где ће бити објављена. "
+    },
+    {
+      "_block": "naslov",
+      "tekst": "Acta Rheumatologica Belgradensia:",
+      "nivo": "2",
+      "id": "g1",
+      "u_sadrzaju": "Acta Rheumatologica Belgradensia:"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "Godište 52, supplement 1",
+          "link": "dokumenti/arhiva/2022/09/Zbornik-za-Sajt.pdf"
+        },
+        {
+          "naziv": "Godiste 51 supplement 1",
+          "link": "dokumenti/arhiva/2021/10/Zbornik-2021-low-rez-3.pdf"
+        },
+        {
+          "naziv": "Godiste 50 supplement 1",
+          "link": "dokumenti/arhiva/podaci/acta/zbornik_radova_2020.pdf"
+        },
+        {
+          "naziv": "Godiste 49 supplement 1",
+          "link": "dokumenti/arhiva/podaci/acta/acta49.2019.pdf"
+        },
+        {
+          "naziv": "Godiste 48 supplement 1",
+          "link": "dokumenti/arhiva/podaci/acta/acta48.2018.pdf"
+        },
+        {
+          "naziv": "Godiste 47 supplement 1",
+          "link": "dokumenti/arhiva/podaci/acta/acta47.2017.pdf"
+        },
+        {
+          "naziv": "Godiste 46 supplement 1",
+          "link": "dokumenti/arhiva/podaci/acta/acta46.2016.pdf"
+        },
+        {
+          "naziv": "Godiste 45 supplement 1",
+          "link": "dokumenti/arhiva/podaci/acta/acta45.2015.pdf"
+        },
+        {
+          "naziv": "Godiste 44 supplement 1",
+          "link": "dokumenti/arhiva/podaci/acta/acta44.2014.pdf"
+        },
+        {
+          "naziv": "Godiste 43 supplement 1",
+          "link": "dokumenti/arhiva/podaci/acta/acta43.2013.pdf"
+        },
+        {
+          "naziv": "Godiste 42 supplement 1",
+          "link": "dokumenti/arhiva/podaci/acta/acta42.2012.pdf"
+        }
+      ]
+    }
+  ],
+  "bocno": []
+}

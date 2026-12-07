@@ -1,0 +1,77 @@
+{
+  "naslov": "Отворени поступак (архива)",
+  "nadnaslov": "Јавне набавке",
+  "putanja": "Јавност рада",
+  "putanja_link": "javne-nabavke.html",
+  "uvod": "Јавне набавке у отвореном поступку из ранијих година: позиви, конкурсна документација, одлуке и обавештења.",
+  "opis": "Јавне набавке у отвореном поступку из ранијих година: позиви, конкурсна документација, одлуке и обавештења.",
+  "slika": "",
+  "oznake": [],
+  "blokovi": [
+    {
+      "_block": "napomena",
+      "tekst": "Архива пренета са старог сајта Института. Документи су у изворном облику."
+    },
+    {
+      "_block": "napomena",
+      "tekst": "8 докумената са старог сајта није пренето, јер више не постоје ни на старом сајту."
+    },
+    {
+      "_block": "naslov",
+      "tekst": "2020",
+      "nivo": "2",
+      "id": "g1",
+      "u_sadrzaju": "2020"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "-Конкурсна документација (10.06.2020)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/otvorene_postupak/2020/Konkursna.dokumentacija.obrok.2020.doc"
+        },
+        {
+          "naziv": "– Измене и допуне конкурсне документације (11.06.2020)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/otvorene_postupak/2020/Izmene.i.dopune.konkursne.dokumentacije.obrok.pacijenti.2020.PDF"
+        },
+        {
+          "naziv": "Одкука о додели уговора (10.07.2020)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/otvorene_postupak/2020/Odluka.o.dodeli.ugovora.obroka.2020.PDF"
+        },
+        {
+          "naziv": "-Конкурсна документација (21.05.2020)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/otvorene_postupak/2020/Konkursna-dokumentacija.doc"
+        },
+        {
+          "naziv": "-Одговор бр 1 (25.05.2020)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/otvorene_postupak/2020/Odgovor.br.1.higijena.2020.PDF"
+        },
+        {
+          "naziv": "Одкука о додели уговора (24.06.2020)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/otvorene_postupak/2020/Odluka.o.dodel.-ugovora.odrzavanjeobjekta.2020.PDF"
+        },
+        {
+          "naziv": "-Конкурсна документација (24.04.2020)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/otvorene_postupak/2020/Konkursna.dokumentacija.laboratorija2020.doc"
+        },
+        {
+          "naziv": "-Одговор бр 1 (30.04.20)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/otvorene_postupak/2020/Odgovor.br.1.III.30.04.20.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору (15.05.2020)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/otvorene_postupak/2020/laboratoreija2020.PDF"
+        },
+        {
+          "naziv": "Одкука о додели уговора (27.05.2020)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/otvorene_postupak/2020/dodela.ugovora.27.05.2020.PDF"
+        },
+        {
+          "naziv": "– Одлука о обустави поступка (16.06.20)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/otvorene_postupak/2020/Odluka.o.obustavi.postupka.za.partiju.br.5.laboratorija.2020.PDF"
+        }
+      ]
+    }
+  ],
+  "bocno": []
+}

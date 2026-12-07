@@ -1,0 +1,94 @@
+{
+  "naslov": "Преговарачки поступак без објављивања (архива)",
+  "nadnaslov": "Јавне набавке",
+  "putanja": "Јавност рада",
+  "putanja_link": "javne-nabavke.html",
+  "uvod": "Јавне набавке у преговарачком поступку без објављивања позива, из ранијих година.",
+  "opis": "Јавне набавке у преговарачком поступку без објављивања позива, из ранијих година.",
+  "slika": "",
+  "oznake": [],
+  "blokovi": [
+    {
+      "_block": "napomena",
+      "tekst": "Архива пренета са старог сајта Института. Документи су у изворном облику."
+    },
+    {
+      "_block": "napomena",
+      "tekst": "9 докумената са старог сајта није пренето, јер више не постоје ни на старом сајту."
+    },
+    {
+      "_block": "naslov",
+      "tekst": "Остало",
+      "nivo": "2",
+      "id": "g1",
+      "u_sadrzaju": "Остало"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "-Одлука о додели уговора(02.10.18)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/pregovaracki.postupak/Odluka.o.dodeli.ugovora.rtg.PDF"
+        }
+      ]
+    },
+    {
+      "_block": "naslov",
+      "tekst": "2019",
+      "nivo": "2",
+      "id": "g2",
+      "u_sadrzaju": "2019"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "Конкурсна документација (",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/pregovaracki.postupak/2019/Konkursna.dokumentacija.panel.rendgen.doc"
+        },
+        {
+          "naziv": "-Одлука о додели уговора(06.11.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odluka.o.dodeli.ugovora.fletpanel.PDF"
+        },
+        {
+          "naziv": "Конкурсна документација (",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/pregovaracki.postupak/2019/Konkursna.dokumentacija.radiologija.doc"
+        },
+        {
+          "naziv": "-Одлука о додели уговора(03.10.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/pregovaracki.postupak/2019/Odluka.o.dodeli.ugovora.rendgen.PDF"
+        },
+        {
+          "naziv": "Конкурсна документација (",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/pregovaracki.postupak/2019/Konkursna.dokumentacija.nexBit.doc"
+        },
+        {
+          "naziv": "-Одлука о додели уговора(12.08.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/pregovaracki.postupak/2019/Odluka.o.dodeli.ugovora.bitimpex.PDF"
+        }
+      ]
+    },
+    {
+      "_block": "naslov",
+      "tekst": "2018",
+      "nivo": "2",
+      "id": "g3",
+      "u_sadrzaju": "2018"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "Конкурсна документација (20.09.2018)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/pregovaracki.postupak/Konkursna.dokumentacija.doc"
+        }
+      ]
+    }
+  ],
+  "bocno": [
+    {
+      "_block": "sadrzaj",
+      "naslov": "На овој страници"
+    }
+  ]
+}

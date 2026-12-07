@@ -1,0 +1,294 @@
+{
+  "naslov": "Јавне набавке мале вредности (архива)",
+  "nadnaslov": "Јавне набавке",
+  "putanja": "Јавност рада",
+  "putanja_link": "javne-nabavke.html",
+  "uvod": "Јавне набавке мале вредности од 2015. до 2020. године.",
+  "opis": "Јавне набавке мале вредности од 2015. до 2020. године.",
+  "slika": "",
+  "oznake": [],
+  "blokovi": [
+    {
+      "_block": "napomena",
+      "tekst": "Архива пренета са старог сајта Института. Документи су у изворном облику."
+    },
+    {
+      "_block": "napomena",
+      "tekst": "261 документ са старог сајта није пренет, јер више не постоји ни на старом сајту."
+    },
+    {
+      "_block": "naslov",
+      "tekst": "2020",
+      "nivo": "2",
+      "id": "g1",
+      "u_sadrzaju": "2020"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "-Конкурсна документација ( 29.06.20).",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2020/Konkursna.dokumentacija.imovina.osiguranje.2020.doc"
+        },
+        {
+          "naziv": "Одлука о додели уговора(09.07.20)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2020/Odluka.o.dodeli.ugovora.odluka.o.osiguranju.2020.PDF"
+        },
+        {
+          "naziv": "-Позив за подношење понуда ( 24.06.20)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2020/Poziv.za.podnosenje.ponuda.sanitetski.materijal.apoteka.2020.doc"
+        },
+        {
+          "naziv": "-Конкурсна документација ( 24.06.20)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2020/Konkursna.dokumentacija.sanitetski.materijal.apoteka.2020.doc"
+        },
+        {
+          "naziv": "-Одлука о додели уговора(03.07.20)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2020/Odluka.o.obustavi.postupka.PDF"
+        },
+        {
+          "naziv": "-Одлука о обустави поступка(03.07.20)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2020/Odluka.o.obustavi.postupka.sredstvo.ya.higijenu.2020.PDF"
+        },
+        {
+          "naziv": "-Конкурсна документација ( 19.06.20)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2020/Konkursna.dokumentacija.malex.2020.doc"
+        },
+        {
+          "naziv": "Одлука о додели уговора(29.06.20)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2020/Odluka.o.dodeli.ugovora.malex.2020.PDF"
+        },
+        {
+          "naziv": "-Конкурсна документација ( 16.06.20)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2020/Konkursna.dokumentacija.higijena.2020.doc."
+        },
+        {
+          "naziv": "-Одговор бр 1 (29.06.20)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2020/Odgovor.br.1.sredstva.za.higijenu.2020.PDF"
+        },
+        {
+          "naziv": "-Одлука о додели уговора(29.06.20)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2020/Odluka.o.dodeli.ugovora.sredstvo.ya.higijenu.2020.PDF"
+        },
+        {
+          "naziv": "-Конкурсна документација ( 12.03.20)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2020/Konkursna.dokumentacija.kancelarijskimaterijal.doc"
+        },
+        {
+          "naziv": "Одлука о додели уговора(24.03.20)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2020/Odluka.o.dodeli.ugovora.kan.materijal.PDF"
+        },
+        {
+          "naziv": "-Oбавештење о закљученом уговору(15.05.20)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2020/kancelarija.materijal2020.PDF"
+        }
+      ]
+    },
+    {
+      "_block": "naslov",
+      "tekst": "2019",
+      "nivo": "2",
+      "id": "g2",
+      "u_sadrzaju": "2019"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "Одлука о додели уговора(24.12.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odluka.o.dodeli.ugovora.telefoni.PDF"
+        },
+        {
+          "naziv": "-Конкурсна документација ( 04.11.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Konkursna.dokumentacija.infomedis.doc"
+        },
+        {
+          "naziv": "-Одлука о додели уговора(14.11.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odluka.o.dodeli.ugovora.infomedis.PDF"
+        },
+        {
+          "naziv": "-Конкурсна документација ( 31.10.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Konkursna.dokumentacija.pranjevesa.doc"
+        },
+        {
+          "naziv": "Одлука о додели уговора(13.11.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odluka.o.dodeli.ugovora.fes.PDF"
+        },
+        {
+          "naziv": "-Конкурсна документација ( 28.10.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/KONKURSNA.DOKUMENTACIJA.radovi.ulaz.doc"
+        },
+        {
+          "naziv": "-Конкурсна документација ( 14.10.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/KONKURSNA.DOKUMENTACIJA.ulaz.doc"
+        },
+        {
+          "naziv": "-Одлука о обустави поступка(23.10.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odluka.o.obustavi.postupka.glavni.ulaz.reuma.PDF"
+        },
+        {
+          "naziv": "-Обавештење о обустви поступка(24.10.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odluka.o.obustavi.postupka.stepenice.PDF"
+        },
+        {
+          "naziv": "-Конкурсна документација ( 12.07.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Konkursna.dokumentacija.sredstava.za.odrzavanje.higijene.doc"
+        },
+        {
+          "naziv": "-Измена и одлука конкурсне документације (18.07.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Izmene.i.dopune.konkursne.dokumentacije.higijena.PDF"
+        },
+        {
+          "naziv": "-Одговор бр 2 (27.05.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odgovor.br.2.higijena.PDF"
+        },
+        {
+          "naziv": "-Одлука о обустави поступка(25.07.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odluka.o.obustavi.postupka.za.partiju.br.12.higijena.PDF"
+        },
+        {
+          "naziv": "-Конкурсна документација ( 12.07.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Konkursna.dokumentacija.serveri.doc"
+        },
+        {
+          "naziv": "-Одлука о додели уговора(22.07.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/odluka_severi.PDF"
+        },
+        {
+          "naziv": "-Конкурсна документација ( 09.07.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Konkursna.dokumentacija.IMOVINA.doc"
+        },
+        {
+          "naziv": "-Одлука о додели уговора(18.07.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odluka.o.dodeli.ugovora.zaposleni.PDF"
+        },
+        {
+          "naziv": "-Позив за подношење понуда ( 25.06.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Konkursna_dokumentacija_malex.doc"
+        },
+        {
+          "naziv": "-Одлука о додели уговора(08.07.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odluka_o_dodeli_ugovora.malex.PDF"
+        },
+        {
+          "naziv": "-Конкурсна документација ( 22.05.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Konkursna_dokumentacija_san_materijal.doc"
+        },
+        {
+          "naziv": "-Одговор бр 1 (24.05.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odgovor_br.1_sante_med_materijal.docx"
+        },
+        {
+          "naziv": "-Измена и одлука конкурсне документације (24.05.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Izmene_i_dopune_konkursne_dokumentacije_sante_med_materijal.PDF"
+        },
+        {
+          "naziv": "-Одговор бр 2 (27.05.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odgovor_br.2_san_mater.PDF"
+        },
+        {
+          "naziv": "-Одговор бр 3 (27.05.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odgovor_br.3_san_mater.PDF"
+        },
+        {
+          "naziv": "-Одговор бр 4 (27.05.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odgovor_br.4_san_mater.PDF"
+        },
+        {
+          "naziv": "-Одлука о додели уговора(05.06.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odluka_o_dodeli_ugovora_san_materijal.PDF"
+        },
+        {
+          "naziv": "-Одлука о обустави поступка(05.06.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odluka_o_obustavi_postupka_san_materijal.PDF"
+        },
+        {
+          "naziv": "-Конкурсна документација ( 12.03.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Konkursna.dokumentacija.kanmaterijal.doc"
+        },
+        {
+          "naziv": "-Измена и одлука конкурсне документације (15.03.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Izmena.i.dopuna.konkursne.dokumentacije.kanmaterijal.PDF"
+        },
+        {
+          "naziv": "-Одговор бр 1 (18.03.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odgovor_br._1.kanmaterijal.PDF"
+        },
+        {
+          "naziv": "-Измена и допуне конкурсе документације (18.03.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Izmene.i.dopune.konkursne.dokumentacije.kanmaterijal.PDF"
+        },
+        {
+          "naziv": "-Одлука о додели уговора(29.03.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odluka_o_dodeli_ugovora.kanmaterijal.pdf"
+        },
+        {
+          "naziv": "-Конкурсна документација ( 18.02.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Konkursna_dokumentacija_vozilo.pdf"
+        },
+        {
+          "naziv": "-Одлука о додели уговора(27.02.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odluka.o.dodeli.ugovora.voziloPDF"
+        }
+      ]
+    },
+    {
+      "_block": "naslov",
+      "tekst": "2018",
+      "nivo": "2",
+      "id": "g3",
+      "u_sadrzaju": "2018"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "-Конкурсна документација ( 06.12.18)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2018/Konkursna.dokumentacija.mobilni.pdf"
+        },
+        {
+          "naziv": "-Одлука о додели уговора(18.12.18)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2018/Odluka.o.dodeli.ugovora.telefoni.PDF"
+        },
+        {
+          "naziv": "-Позив за подношење понуда ( 29.10.18)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2018/Konkursna.dokumentacija.infomedis.pdf"
+        },
+        {
+          "naziv": "-Конкурсна документација ( 26.10.18)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2018/Konkursna_dokumentacija_pranjevesa.pdf"
+        },
+        {
+          "naziv": "-Одлука о додели уговора(7.11.18)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2018/Odluka.o.dodeli.ugovora.pranje.PDF"
+        },
+        {
+          "naziv": "-Позив за подношење понуда ( 13.07.18)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2018/Poziv_za_podnosenje_ponuda.doc"
+        },
+        {
+          "naziv": "-Конкурсна документација ( 13.07.18).",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2018/Konkursna_dokumentacija.doc"
+        },
+        {
+          "naziv": "-Одлука о додели уговора(25.7.18)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2018/Odluka_o_dodeli_ugovora1.PDF"
+        },
+        {
+          "naziv": "-Одлука о измени Одлуке о додели уговора(31.7.2018)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2018/Odluka_o_izmeni_Odluke_o_dodeli_ugovora-1-.PDF"
+        },
+        {
+          "naziv": "-Одлука о обустави поступка ( 13.07.18)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2018/Odluka_o_obustavi_postupka.PDF"
+        }
+      ]
+    }
+  ],
+  "bocno": [
+    {
+      "_block": "sadrzaj",
+      "naslov": "На овој страници"
+    }
+  ]
+}

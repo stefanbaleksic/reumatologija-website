@@ -32,56 +32,56 @@
       "stavke": [
         {
           "naziv": "План јавних набавки за 2022.",
-          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2022/04/PLAN-JAVNIH-NABAVKI.pdf",
+          "link": "dokumenti/arhiva/2022/04/PLAN-JAVNIH-NABAVKI.pdf",
           "opis": "Март 2022."
         },
         {
           "naziv": "I измена плана јавних набавки за 2022.",
-          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2023/02/I-IZMENE-PLANA-JAVNIH-NABAVKI.pdf"
+          "link": "dokumenti/arhiva/2023/02/I-IZMENE-PLANA-JAVNIH-NABAVKI.pdf"
         },
         {
           "naziv": "II измена плана јавних набавки за 2022.",
-          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2023/02/II-IZMENE-PLANA-JAVNIH-NABAVKI.pdf"
+          "link": "dokumenti/arhiva/2023/02/II-IZMENE-PLANA-JAVNIH-NABAVKI.pdf"
         },
         {
           "naziv": "III измена плана јавних набавки за 2022.",
-          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2023/02/III-IZMENE-PLANA-JAVNIH-NABAVKI.pdf"
+          "link": "dokumenti/arhiva/2023/02/III-IZMENE-PLANA-JAVNIH-NABAVKI.pdf"
         },
         {
           "naziv": "IV измена плана јавних набавки за 2022.",
-          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2023/02/IV-IZMENE-PLANA-JAVNIH-NABAVKI.pdf"
+          "link": "dokumenti/arhiva/2023/02/IV-IZMENE-PLANA-JAVNIH-NABAVKI.pdf"
         },
         {
           "naziv": "План јавних набавки за 2021.",
-          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2021/05/PLAN-NABAVKI-2021.pdf"
+          "link": "dokumenti/arhiva/2021/05/PLAN-NABAVKI-2021.pdf"
         },
         {
           "naziv": "I измена плана јавних набавки за 2021.",
-          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2021/05/IZMENE-PLANA-NABAVKI.pdf"
+          "link": "dokumenti/arhiva/2021/05/IZMENE-PLANA-NABAVKI.pdf"
         },
         {
           "naziv": "План јавних набавки за 2020.",
-          "link": "http://reumatologija.org.rs/podaci/javne_nabavke/plana_javnih_nabavki/2020/Plan.javnih.nabavki.za.2020.godinu.pdf"
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/plana_javnih_nabavki/2020/Plan.javnih.nabavki.za.2020.godinu.pdf"
         },
         {
           "naziv": "Прва измена плана јавних набавки за 2020.",
-          "link": "http://reumatologija.org.rs/podaci/javne_nabavke/plana_javnih_nabavki/2020/Prva.izmena.2020.PDF"
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/plana_javnih_nabavki/2020/Prva.izmena.2020.PDF"
         },
         {
           "naziv": "План јавних набавки за 2020. (септембар 2020.)",
-          "link": "http://reumatologija.org.rs/podaci/javne_nabavke/plana_javnih_nabavki/2020/Plan.javnih.nabavki.za.2020.g.18.09.2020.xlsx"
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/plana_javnih_nabavki/2020/Plan.javnih.nabavki.za.2020.g.18.09.2020.xlsx"
         },
         {
           "naziv": "План јавних набавки за 2019.",
-          "link": "http://reumatologija.org.rs/podaci/javne_nabavke/plana_javnih_nabavki/2019/Plan.javnih.nabavki.za.2019.godinu.PDF"
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/plana_javnih_nabavki/2019/Plan.javnih.nabavki.za.2019.godinu.PDF"
         },
         {
           "naziv": "Прва измена плана јавних набавки за 2019.",
-          "link": "http://reumatologija.org.rs/podaci/javne_nabavke/plana_javnih_nabavki/2019/Prva.izmena.plana.javnih.nabavki.za.2019.godinu.PDF"
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/plana_javnih_nabavki/2019/Prva.izmena.plana.javnih.nabavki.za.2019.godinu.PDF"
         },
         {
           "naziv": "Трећа измена плана јавних набавки за 2019.",
-          "link": "http://reumatologija.org.rs/podaci/javne_nabavke/plana_javnih_nabavki/2019/Plan.treca.PDF"
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/plana_javnih_nabavki/2019/Plan.treca.PDF"
         }
       ]
     },
@@ -105,26 +105,22 @@
       "stavke": [
         {
           "naziv": "Отворени поступци 2019–2020.",
-          "link": "https://www.reumatologija.org.rs/otvoreni-postupak/",
+          "link": "arhiva-otvoreni-postupak.html",
           "opis": "Позиви, конкурсна документација, одлуке"
         },
         {
           "naziv": "Јавне набавке мале вредности 2015–2020.",
-          "link": "https://www.reumatologija.org.rs/javne-nabavke-male-vrednosti/"
+          "link": "arhiva-nabavke-male-vrednosti.html"
         },
         {
           "naziv": "Преговарачки поступци без објављивања позива",
-          "link": "https://www.reumatologija.org.rs/преговарачки-поступак-без-објављива/"
+          "link": "arhiva-pregovaracki-postupak.html"
         },
         {
           "naziv": "Централизоване јавне набавке 2020. (лекови, реагенси, електрична енергија)",
           "link": "https://www.reumatologija.org.rs/централизоване-јавне-набавке/"
         }
       ]
-    },
-    {
-      "_block": "napomena",
-      "tekst": "Нацрт: документи су још на старом сајту Института. Пре гашења старог сајта фајлове треба пренети на нови сајт."
     }
   ],
   "bocno": [

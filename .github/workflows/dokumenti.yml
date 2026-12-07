@@ -1,0 +1,44 @@
+# Пренос докумената са старог сајта (reumatologija.org.rs) у static/dokumenti/arhiva/ и архивске странице.
+# Покреће се ручно (Actions › Dokumenti › Run workflow) или кад се промени alati/prenesi-stari-sajt.py.
+# Резултат се чува као commit на истој грани.
+name: Dokumenti
+
+on:
+  push:
+    branches: ["claude/dokumenti-*", main]
+    paths: ["alati/prenesi-stari-sajt.py"]
+  workflow_dispatch:
+    inputs:
+      sve:
+        description: Поново направи архивске странице (постојеће измене у њима се губе)
+        type: boolean
+        default: false
+
+concurrency:
+  group: dokumenti-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  prenos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 alati/prenesi-stari-sajt.py ${{ inputs.sve && '--sve' || '' }} | tee prenos.log
+      - name: Сачувај документе
+        run: |
+          git add static/dokumenti src/podaci
+          if git diff --cached --quiet; then echo "Нема измена."; exit 0; fi
+          git config user.name "Reumatologija CMS"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "Документи са старог сајта"
+          git push
+      - name: Извештај
+        if: always()
+        run: cat prenos.log >> "$GITHUB_STEP_SUMMARY" || true
