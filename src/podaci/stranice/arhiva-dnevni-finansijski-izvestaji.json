@@ -1,0 +1,598 @@
+{
+  "naslov": "Дневни финансијски извештаји (архива)",
+  "nadnaslov": "Јавност рада",
+  "putanja": "Јавност рада",
+  "putanja_link": "finansije.html",
+  "uvod": "Дневни извештаји о стању подрачуна Института, објављивани од маја 2021. до фебруара 2022.",
+  "opis": "Дневни извештаји о стању подрачуна Института, објављивани од маја 2021. до фебруара 2022.",
+  "slika": "",
+  "oznake": [],
+  "blokovi": [
+    {
+      "_block": "napomena",
+      "tekst": "Архива пренета са старог сајта Института. Документи су у изворном облику."
+    },
+    {
+      "_block": "naslov",
+      "tekst": "2022",
+      "nivo": "2",
+      "id": "g1",
+      "u_sadrzaju": "2022"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "27 ЈАНУАР 2022 Подрачун 27.01.2022",
+          "link": "dokumenti/arhiva/2022/02/FIN.IZ_.ZA-27.01.22.xls"
+        },
+        {
+          "naziv": "28 ФЕБРУАР 2022 Подрачун 28.02.2022",
+          "link": "dokumenti/arhiva/2022/08/FIN.IZ_.ZA-28.02.22.xls"
+        },
+        {
+          "naziv": "25 ФЕБРУАР 2022 Подрачун 25.02.2022",
+          "link": "dokumenti/arhiva/2022/08/FIN.IZ_.ZA-25.02.22.xls"
+        },
+        {
+          "naziv": "23 ФЕБРУАР 2022 Подрачун 23.02.2022",
+          "link": "dokumenti/arhiva/2022/08/FIN.IZ_.ZA-23.02.22.xls"
+        },
+        {
+          "naziv": "22 ФЕБРУАР 2022 Подрачун 22.02.2022",
+          "link": "dokumenti/arhiva/2022/08/FIN.IZ_.ZA-22.02.22.xls"
+        },
+        {
+          "naziv": "21 ФЕБРУАР 2022 Подрачун 21.02.2022",
+          "link": "dokumenti/arhiva/2022/08/FIN.IZ_.ZA-21.02.22.xls"
+        },
+        {
+          "naziv": "18 ФЕБРУАР 2022 Подрачун 18.02.2022",
+          "link": "dokumenti/arhiva/2022/08/FIN.IZ_.ZA-18.02.22.xls"
+        },
+        {
+          "naziv": "17 ФЕБРУАР 2022 Подрачун 17.02.2022",
+          "link": "dokumenti/arhiva/2022/08/FIN.IZ_.ZA-17.02.22.xls"
+        },
+        {
+          "naziv": "14 ФЕБРУАР 2022 Подрачун 14.02.2022",
+          "link": "dokumenti/arhiva/2022/08/FIN.IZ_.ZA-14.02.22.xls"
+        },
+        {
+          "naziv": "10 ФЕБРУАР 2022 Подрачун 10.02.2022",
+          "link": "dokumenti/arhiva/2022/08/FIN.IZ_.ZA-10.02.22.xls"
+        },
+        {
+          "naziv": "08 ФЕБРУАР 2022 Подрачун 08.02.2022",
+          "link": "dokumenti/arhiva/2022/02/FIN.IZ_.ZA-08.02.22.xls"
+        },
+        {
+          "naziv": "05 ФЕБРУАР 2022 Подрачун 05.02.2022",
+          "link": "dokumenti/arhiva/2022/02/FIN.IZ_.ZA-05.02.22.xls"
+        },
+        {
+          "naziv": "04 ФЕБРУАР 2022 Подрачун 04.02.2022",
+          "link": "dokumenti/arhiva/2022/02/FIN.IZ_.ZA-04.02.22.xls"
+        },
+        {
+          "naziv": "03 ФЕБРУАР 2022 Подрачун 03.02.2022",
+          "link": "dokumenti/arhiva/2022/02/FIN.IZ_.ZA-03.02.22.xls"
+        },
+        {
+          "naziv": "02 ФЕБРУАР 2022 Подрачун 02.02.2022",
+          "link": "dokumenti/arhiva/2022/02/FIN.IZ_.ZA-02.02.22.xls"
+        },
+        {
+          "naziv": "26 ЈАНУАР 2022 Подрачун 26.01.2022",
+          "link": "dokumenti/arhiva/2022/02/FIN.IZ_.ZA-26.01.22.xls"
+        },
+        {
+          "naziv": "24 ЈАНУАР 2022 Подрачун 24.01.2022",
+          "link": "dokumenti/arhiva/2022/02/FIN.IZ_.ZA-24.01.22.xls"
+        },
+        {
+          "naziv": "21 ЈАНУАР 2022 Подрачун 21.01.2022",
+          "link": "dokumenti/arhiva/2022/01/FIN.IZ_.ZA-21.01.22.xls"
+        },
+        {
+          "naziv": "20 ЈАНУАР 2022 Подрачун 20.01.2022",
+          "link": "dokumenti/arhiva/2022/01/FIN.IZ_.ZA-20.01.22.xls"
+        },
+        {
+          "naziv": "17 ЈАНУАР 2022 Подрачун 17.01.2022",
+          "link": "dokumenti/arhiva/2022/01/FIN.IZ_.ZA-17.01.22.xls"
+        },
+        {
+          "naziv": "13 ЈАНУАР 2022 Подрачун 13.01.2022",
+          "link": "dokumenti/arhiva/2022/01/FIN.IZ_.ZA-13.01.22.xls"
+        },
+        {
+          "naziv": "12 ЈАНУАР 2022 Подрачун 12.01.2022",
+          "link": "dokumenti/arhiva/2022/01/FIN.IZ_.ZA-12.01.22.xls"
+        },
+        {
+          "naziv": "11 ЈАНУАР 2022 Подрачун 11.01.2022",
+          "link": "dokumenti/arhiva/2022/01/FIN.IZ_.ZA-11.01.22.xls"
+        },
+        {
+          "naziv": "10 ЈАНУАР 2022 Подрачун 10.01.2022",
+          "link": "dokumenti/arhiva/2022/01/FIN.IZ_.ZA-10.01.22.xls"
+        },
+        {
+          "naziv": "06 ЈАНУАР 2022 Подрачун 06.01.2022",
+          "link": "dokumenti/arhiva/2022/01/FIN.IZ_.ZA-06.01.22.xls"
+        },
+        {
+          "naziv": "04 ЈАНУАР 2022 Подрачун 04.01.2022",
+          "link": "dokumenti/arhiva/2022/01/FIN.IZ_.ZA-04.01.22.xls"
+        }
+      ]
+    },
+    {
+      "_block": "naslov",
+      "tekst": "2021",
+      "nivo": "2",
+      "id": "g2",
+      "u_sadrzaju": "2021"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "31 ДЕЦЕМБАР 2021 Подрачун 31.12.2021",
+          "link": "dokumenti/arhiva/2022/01/FIN.IZ_.ZA-31.12.21.xls"
+        },
+        {
+          "naziv": "30 ДЕЦЕМБАР 2021 Подрачун 30.12.2021",
+          "link": "dokumenti/arhiva/2022/01/FIN.IZ_.ZA-30.12.21.xls"
+        },
+        {
+          "naziv": "28 ДЕЦЕМБАР 2021 Подрачун 28.12.2021",
+          "link": "dokumenti/arhiva/2022/01/FIN.IZ_.ZA-28.12.21.xls"
+        },
+        {
+          "naziv": "27 ДЕЦЕМБАР 2021 Подрачун 27.12.2021",
+          "link": "dokumenti/arhiva/2022/01/FIN.IZ_.ZA-27.12.21.xls"
+        },
+        {
+          "naziv": "24 ДЕЦЕМБАР 2021 Подрачун 24.12.2021",
+          "link": "dokumenti/arhiva/2022/01/FIN.IZ_.ZA-24.12.21.xls"
+        },
+        {
+          "naziv": "23 ДЕЦЕМБАР 2021 Подрачун 23.12.2021",
+          "link": "dokumenti/arhiva/2022/01/FIN.IZ_.ZA-23.12.21.xls"
+        },
+        {
+          "naziv": "21 ДЕЦЕМБАР 2021 Подрачун 21.12.2021",
+          "link": "dokumenti/arhiva/2022/01/FIN.IZ_.ZA-21.12.21.xls"
+        },
+        {
+          "naziv": "20 ДЕЦЕМБАР 2021 Подрачун 20.12.2021",
+          "link": "dokumenti/arhiva/2022/01/FIN.IZ_.ZA-20.12.21.xls"
+        },
+        {
+          "naziv": "17 ДЕЦЕМБАР 2021 Подрачун 17.12.2021",
+          "link": "dokumenti/arhiva/2022/01/FIN.IZ_.ZA-17.12.21.xls"
+        },
+        {
+          "naziv": "16 ДЕЦЕМБАР 2021 Подрачун 16.12.2021",
+          "link": "dokumenti/arhiva/2021/12/FIN.IZ_.ZA-16.12.21.xls"
+        },
+        {
+          "naziv": "15 ДЕЦЕМБАР 2021 Подрачун 15.12.2021",
+          "link": "dokumenti/arhiva/2021/12/FIN.IZ_.ZA-15.12.21.xls"
+        },
+        {
+          "naziv": "10 ДЕЦЕМБАР 2021 Подрачун 10.12.2021",
+          "link": "dokumenti/arhiva/2021/12/FIN.IZ_.ZA-10.12.21.xls"
+        },
+        {
+          "naziv": "09 ДЕЦЕМБАР 2021 Подрачун 09.12.2021",
+          "link": "dokumenti/arhiva/2021/12/FIN.IZ_.ZA-09.12.21.xls"
+        },
+        {
+          "naziv": "08 ДЕЦЕМБАР 2021 Подрачун 08.12.2021",
+          "link": "dokumenti/arhiva/2021/12/FIN.IZ_.ZA-08.12.21.xls"
+        },
+        {
+          "naziv": "07 ДЕЦЕМБАР 2021 Подрачун 07.12.2021",
+          "link": "dokumenti/arhiva/2021/12/FIN.IZ_.ZA-07.12.21.xls"
+        },
+        {
+          "naziv": "06 ДЕЦЕМБАР 2021 Подрачун 06.12.2021",
+          "link": "dokumenti/arhiva/2021/12/FIN.IZ_.ZA-06.12.21.xls"
+        },
+        {
+          "naziv": "02 ДЕЦЕМБАР 2021 Подрачун 02.12.2021",
+          "link": "dokumenti/arhiva/2021/12/FIN.IZ_.ZA-02.12.21.xls"
+        },
+        {
+          "naziv": "01 ДЕЦЕМБАР 2021 Подрачун 01.12.2021",
+          "link": "dokumenti/arhiva/2021/12/FIN.IZ_.ZA-01.12.21.xls"
+        },
+        {
+          "naziv": "24 НОВЕМБАР 2021 Подрачун 24.11.2021",
+          "link": "dokumenti/arhiva/2021/12/FIN.IZ_.ZA-24.11.21.xls"
+        },
+        {
+          "naziv": "23 НОВЕМБАР 2021 Подрачун 23.11.2021",
+          "link": "dokumenti/arhiva/2021/12/FIN.IZ_.ZA-23.11.21.xls"
+        },
+        {
+          "naziv": "22 НОВЕМБАР 2021 Подрачун 22.11.2021",
+          "link": "dokumenti/arhiva/2021/12/FIN.IZ_.ZA-22.11.21.xls"
+        },
+        {
+          "naziv": "18 НОВЕМБАР 2021 Подрачун 18.11.2021",
+          "link": "dokumenti/arhiva/2021/12/FIN.IZ_.ZA-18.11.21.xls"
+        },
+        {
+          "naziv": "17 НОВЕМБАР 2021 Подрачун 17.11.2021",
+          "link": "dokumenti/arhiva/2021/12/FIN.IZ_.ZA-17.11.21.xls"
+        },
+        {
+          "naziv": "16 НОВЕМБАР 2021 Подрачун 16.11.2021",
+          "link": "dokumenti/arhiva/2021/11/FIN.IZ_.ZA-16.11.21.xls"
+        },
+        {
+          "naziv": "15 НОВЕМБАР 2021 Подрачун 15.11.2021",
+          "link": "dokumenti/arhiva/2021/11/FIN.IZ_.ZA-15.11.21.xls"
+        },
+        {
+          "naziv": "12 НОВЕМБАР 2021 Подрачун 12.11.2021",
+          "link": "dokumenti/arhiva/2021/11/FIN.IZ_.ZA-12.11.21.xls"
+        },
+        {
+          "naziv": "10 НОВЕМБАР 2021 Подрачун 10.11.2021",
+          "link": "dokumenti/arhiva/2021/11/FIN.IZ_.ZA-10.11.21.xls"
+        },
+        {
+          "naziv": "09 НОВЕМБАР 2021 Подрачун 09.11.2021",
+          "link": "dokumenti/arhiva/2021/11/FIN.IZ_.ZA-09.11.21.xls"
+        },
+        {
+          "naziv": "03 НОВЕМБАР 2021 Подрачун 03.11.2021",
+          "link": "dokumenti/arhiva/2021/11/FIN.IZ_.ZA-03.11.21.xls"
+        },
+        {
+          "naziv": "02 НОВЕМБАР 2021 Подрачун 02.11.2021",
+          "link": "dokumenti/arhiva/2021/11/FIN.IZ_.ZA-02.11.21.xls"
+        },
+        {
+          "naziv": "01 НОВЕМБАР 2021 Подрачун 01.11.2021",
+          "link": "dokumenti/arhiva/2021/11/FIN.IZ_.ZA-01.11.21.xls"
+        },
+        {
+          "naziv": "27 ОКТОБАР 2021 Подрачун 27.10.2021",
+          "link": "dokumenti/arhiva/2021/11/FIN.IZ_.ZA-27.10.21.xls"
+        },
+        {
+          "naziv": "26 ОКТОБАР 2021 Подрачун 26.10.2021",
+          "link": "dokumenti/arhiva/2021/11/FIN.IZ_.ZA-26.10.21.xls"
+        },
+        {
+          "naziv": "22 ОКТОБАР 2021 Подрачун 22.10.2021",
+          "link": "dokumenti/arhiva/2021/10/FIN.IZ_.ZA-22.10.21.xls"
+        },
+        {
+          "naziv": "21 ОКТОБАР 2021 Подрачун 21.10.2021",
+          "link": "dokumenti/arhiva/2021/10/FIN.IZ_.ZA-21.10.21.xls"
+        },
+        {
+          "naziv": "20 ОКТОБАР 2021 Подрачун 20.10.2021",
+          "link": "dokumenti/arhiva/2021/10/FIN.IZ_.ZA-20.10.21.xls"
+        },
+        {
+          "naziv": "19 ОКТОБАР 2021 Подрачун 19.10.2021",
+          "link": "dokumenti/arhiva/2021/10/FIN.IZ_.ZA-19.10.21.xls"
+        },
+        {
+          "naziv": "16 ОКТОБАР 2021 Подрачун 16.10.2021",
+          "link": "dokumenti/arhiva/2021/10/FIN.IZ_.ZA-16.10.21.xls"
+        },
+        {
+          "naziv": "15 ОКТОБАР 2021 Подрачун 15.10.2021",
+          "link": "dokumenti/arhiva/2021/10/FIN.IZ_.ZA-15.10.21.xls"
+        },
+        {
+          "naziv": "13 ОКТОБАР 2021 Подрачун 13.10.2021",
+          "link": "dokumenti/arhiva/2021/10/FIN.IZ_.ZA-13.10.21.xls"
+        },
+        {
+          "naziv": "11 ОКТОБАР 2021 Подрачун 11.10.2021",
+          "link": "dokumenti/arhiva/2021/10/FIN.IZ_.ZA-11.10.21.xls"
+        },
+        {
+          "naziv": "08 ОКТОБАР 2021 Подрачун 08.10.2021",
+          "link": "dokumenti/arhiva/2021/10/FIN.IZ_.ZA-8.10.21.xls"
+        },
+        {
+          "naziv": "07 ОКТОБАР 2021 Подрачун 07.10.2021",
+          "link": "dokumenti/arhiva/2021/10/FIN.IZ_.ZA-7.10.21.xls"
+        },
+        {
+          "naziv": "06 ОКТОБАР 2021 Подрачун 06.10.2021",
+          "link": "dokumenti/arhiva/2021/10/FIN.IZ_.ZA-6.10.21.xls"
+        },
+        {
+          "naziv": "05 ОКТОБАР 2021 Подрачун 05.10.2021",
+          "link": "dokumenti/arhiva/2021/10/FIN.IZ_.ZA-5.10.21.xls"
+        },
+        {
+          "naziv": "04 ОКТОБАР 2021 Подрачун 04.10.2021",
+          "link": "dokumenti/arhiva/2021/10/FIN.IZ_.ZA-4.10.21.xls"
+        },
+        {
+          "naziv": "01 ОКТОБАР 2021 Подрачун 01.10.2021",
+          "link": "dokumenti/arhiva/2021/10/FIN.IZ_.ZA-1.10.21.xls"
+        },
+        {
+          "naziv": "29 СЕПТЕМБАР 2021 Подрачун 29.09.2021",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2021/09/FIN.IZ_.ZA-29.09.21.xls"
+        },
+        {
+          "naziv": "28 СЕПТЕМБАР 2021 Подрачун 28.09.2021",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2021/09/FIN.IZ_.ZA-28.09.21.xls"
+        },
+        {
+          "naziv": "27 СЕПТЕМБАР 2021 Подрачун 27.09.2021",
+          "link": "dokumenti/arhiva/2021/09/FIN.IZ_.ZA-27.09.21.xls"
+        },
+        {
+          "naziv": "24 СЕПТЕМБАР 2021 Подрачун 24.09.2021",
+          "link": "dokumenti/arhiva/2021/09/FIN.IZ_.ZA-24.09.21.xls"
+        },
+        {
+          "naziv": "23 СЕПТЕМБАР 2021 Подрачун 23.09.2021",
+          "link": "dokumenti/arhiva/2021/09/FIN.IZ_.ZA-23.09.21.xls"
+        },
+        {
+          "naziv": "21 СЕПТЕМБАР 2021 Подрачун 21.09.2021",
+          "link": "dokumenti/arhiva/2021/09/FIN.IZ_.ZA-21.09.21.xls"
+        },
+        {
+          "naziv": "16 СЕПТЕМБАР 2021 Подрачун 16.09.2021",
+          "link": "dokumenti/arhiva/2021/09/FIN.IZ_.ZA-16.09.21.xls"
+        },
+        {
+          "naziv": "15 СЕПТЕМБАР 2021 Подрачун 15.09.2021",
+          "link": "dokumenti/arhiva/2021/09/FIN.IZ_.ZA-15.09.21.xls"
+        },
+        {
+          "naziv": "13 СЕПТЕМБАР 2021 Подрачун 13.09.2021",
+          "link": "dokumenti/arhiva/2021/09/FIN.IZ_.ZA-13.09.21.xls"
+        },
+        {
+          "naziv": "10 СЕПТЕМБАР 2021 Подрачун 10.09.2021",
+          "link": "dokumenti/arhiva/2021/09/FIN.IZ_.ZA-10.09.21.xls"
+        },
+        {
+          "naziv": "09 СЕПТЕМБАР 2021 Подрачун 09.09.2021",
+          "link": "dokumenti/arhiva/2021/09/FIN.IZ_.ZA-09.09.21.xls"
+        },
+        {
+          "naziv": "08 СЕПТЕМБАР 2021 Подрачун 08.09.2021",
+          "link": "dokumenti/arhiva/2021/09/FIN.IZ_.ZA-08.09.21.xls"
+        },
+        {
+          "naziv": "07 СЕПТЕМБАР 2021 Подрачун 07.09.2021",
+          "link": "dokumenti/arhiva/2021/09/FIN.IZ_.ZA-07.09.21.xls"
+        },
+        {
+          "naziv": "06 СЕПТЕМБАР 2021 Подрачун 06.09.2021",
+          "link": "dokumenti/arhiva/2021/09/FIN.IZ_.ZA-06.09.21.xls"
+        },
+        {
+          "naziv": "03 СЕПТЕМБАР 2021 Подрачун 03.09.2021",
+          "link": "dokumenti/arhiva/2021/09/FIN.IZ_.ZA-03.09.21.xls"
+        },
+        {
+          "naziv": "02 СЕПТЕМБАР 2021 Подрачун 02.09.2021",
+          "link": "dokumenti/arhiva/2021/09/FIN.IZ_.ZA-02.09.21-1.xls"
+        },
+        {
+          "naziv": "01 СЕПТЕМБАР 2021 Подрачун 01.09.2021",
+          "link": "dokumenti/arhiva/2021/09/FIN.IZ_.ZA-01.09.21.xls"
+        },
+        {
+          "naziv": "25 АВГУСТ 2021 Подрачун 25.08.2021",
+          "link": "dokumenti/arhiva/2021/08/FIN.IZ_.ZA-25.08.21.xls"
+        },
+        {
+          "naziv": "24 АВГУСТ 2021 Подрачун 24.08.2021",
+          "link": "dokumenti/arhiva/2021/08/FIN.IZ_.ZA-24.08.21.xls"
+        },
+        {
+          "naziv": "23 АВГУСТ 2021 Подрачун 23.08.2021",
+          "link": "dokumenti/arhiva/2021/08/FIN.IZ_.ZA-23.08.21.xls"
+        },
+        {
+          "naziv": "18 АВГУСТ 2021 Подрачун 18.08.2021",
+          "link": "dokumenti/arhiva/2021/08/FIN.IZ_.ZA-18.08.21.xls"
+        },
+        {
+          "naziv": "16 АВГУСТ 2021 Подрачун 16.08.2021",
+          "link": "dokumenti/arhiva/2021/08/FIN.IZ_.ZA-16.08.21.xls"
+        },
+        {
+          "naziv": "13 АВГУСТ 2021 Подрачун 13.08.2021",
+          "link": "dokumenti/arhiva/2021/08/FIN.IZ_.ZA-13.08.21.xls"
+        },
+        {
+          "naziv": "11 АВГУСТ 2021 Подрачун 11.08.2021",
+          "link": "dokumenti/arhiva/2021/08/FIN.IZ_.ZA-11.08.21.xls"
+        },
+        {
+          "naziv": "10 АВГУСТ 2021 Подрачун 10.08.2021",
+          "link": "dokumenti/arhiva/2021/08/FIN.IZ_.ZA-10.08.21.xls"
+        },
+        {
+          "naziv": "09 АВГУСТ 2021 Подрачун 09.08.2021",
+          "link": "dokumenti/arhiva/2021/08/FIN.IZ_.ZA-9.08.21.xls"
+        },
+        {
+          "naziv": "06 АВГУСТ 2021 Подрачун 06.08.2021",
+          "link": "dokumenti/arhiva/2021/08/FIN.IZ_.ZA-6.08.21.xls"
+        },
+        {
+          "naziv": "30 ЈУЛ 2021 Подрачун 30.07.2021",
+          "link": "dokumenti/arhiva/2021/08/FIN.IZ_.ZA-30.07.21.xls"
+        },
+        {
+          "naziv": "29 ЈУЛ 2021 Подрачун 29.07.2021",
+          "link": "dokumenti/arhiva/2021/07/FIN.IZ_.ZA-29.07.21.xls"
+        },
+        {
+          "naziv": "28 ЈУЛ 2021 Подрачун 28.07.2021",
+          "link": "dokumenti/arhiva/2021/07/FIN.IZ_.ZA-28.07.21.xls"
+        },
+        {
+          "naziv": "22 ЈУЛ 2021 Подрачун 22.07.2021",
+          "link": "dokumenti/arhiva/2021/07/FIN.IZ_.ZA-22.07.21.xls"
+        },
+        {
+          "naziv": "21 ЈУЛ 2021 Подрачун 21.07.2021",
+          "link": "dokumenti/arhiva/2021/07/FIN.IZ_.ZA-21.07.21.xls"
+        },
+        {
+          "naziv": "19 ЈУЛ 2021 Подрачун 19.07.2021",
+          "link": "dokumenti/arhiva/2021/07/FIN.IZ_.ZA-19.07.21.xls"
+        },
+        {
+          "naziv": "16 ЈУЛ 2021 Подрачун 16.07.2021",
+          "link": "dokumenti/arhiva/2021/07/FIN.IZ_.ZA-16.07.21.xls"
+        },
+        {
+          "naziv": "15 ЈУЛ 2021 Подрачун 15.07.2021",
+          "link": "dokumenti/arhiva/2021/07/FIN.IZ_.ZA-15.07.21.xls"
+        },
+        {
+          "naziv": "14 ЈУЛ 2021 Подрачун 14.07.2021",
+          "link": "dokumenti/arhiva/2021/07/FIN.IZ_.ZA-14.07.21.xls"
+        },
+        {
+          "naziv": "12 ЈУЛ 2021 Подрачун 12.07.2021",
+          "link": "dokumenti/arhiva/2021/07/FIN.IZ_.ZA-12.07.21.xls"
+        },
+        {
+          "naziv": "09 ЈУЛ 2021 Подрачун 09.07.2021",
+          "link": "dokumenti/arhiva/2021/07/FIN.IZ_.ZA-09.07.21.xls"
+        },
+        {
+          "naziv": "08 ЈУЛ 2021 Подрачун 08.07.2021",
+          "link": "dokumenti/arhiva/2021/07/FIN.IZ_.ZA-08.07.21.xls"
+        },
+        {
+          "naziv": "07 ЈУЛ 2021 Подрачун 07.07.2021",
+          "link": "dokumenti/arhiva/2021/07/FIN.IZ_.ZA-07.07.21.xls"
+        },
+        {
+          "naziv": "06 ЈУЛ 2021 Подрачун 06.07.2021",
+          "link": "dokumenti/arhiva/2021/07/FIN.IZ_.ZA-06.07.21.xls"
+        },
+        {
+          "naziv": "01 ЈУЛ 2021 Подрачун 01.07.2021",
+          "link": "dokumenti/arhiva/2021/07/FIN.IZ_.ZA-01.07.21.xls"
+        },
+        {
+          "naziv": "29 ЈУН 2021 Подрачун 29.06.2021",
+          "link": "dokumenti/arhiva/2021/06/FIN.IZ_.ZA-29.06.21.xls"
+        },
+        {
+          "naziv": "28 ЈУН 2021 Подрачун 28.06.2021",
+          "link": "dokumenti/arhiva/2021/06/FIN.IZ_.ZA-28.06.21.xls"
+        },
+        {
+          "naziv": "25 ЈУН 2021 Подрачун 25.06.2021",
+          "link": "dokumenti/arhiva/2021/06/FIN.IZ_.ZA-25.06.21.xls"
+        },
+        {
+          "naziv": "23 ЈУН 2021 Подрачун 23.06.2021",
+          "link": "dokumenti/arhiva/2021/07/FIN.IZ_.ZA-23.06.21.xls"
+        },
+        {
+          "naziv": "22 ЈУН 2021 Подрачун 22.06.2021",
+          "link": "dokumenti/arhiva/2021/06/FIN.IZ_.ZA-22.06.21.xls"
+        },
+        {
+          "naziv": "21 ЈУН 2021 Подрачун 21.06.2021",
+          "link": "dokumenti/arhiva/2021/06/FIN.IZ_.ZA-21.06.21.xls"
+        },
+        {
+          "naziv": "17 ЈУН 2021 Подрачун 17.06.2021",
+          "link": "dokumenti/arhiva/2021/06/FIN.IZ_.ZA-17.06.21.xls"
+        },
+        {
+          "naziv": "16 ЈУН 2021 Подрачун 16.06.2021",
+          "link": "dokumenti/arhiva/2021/06/FIN.IZ_.ZA-16.06.21.xls"
+        },
+        {
+          "naziv": "15 ЈУН 2021 Подрачун 15.06.2021",
+          "link": "dokumenti/arhiva/2021/06/FIN.IZ_.ZA-15.06.21.xls"
+        },
+        {
+          "naziv": "14 ЈУН 2021 Подрачун 14.06.2021",
+          "link": "dokumenti/arhiva/2021/06/FIN.IZ_.ZA-14.06.21.xls"
+        },
+        {
+          "naziv": "11 ЈУН 2021 Подрачун 11.06.2021",
+          "link": "dokumenti/arhiva/2021/06/FIN.IZ_.ZA-11.06.21.xls"
+        },
+        {
+          "naziv": "09 ЈУН 2021 Подрачун 09.06.2021",
+          "link": "dokumenti/arhiva/2021/06/FIN.IZ_.ZA-09.06.21.xls"
+        },
+        {
+          "naziv": "08 ЈУН 2021 Подрачун 08.06.2021",
+          "link": "dokumenti/arhiva/2021/06/FIN.IZ_.ZA-08.06.21.xls"
+        },
+        {
+          "naziv": "07 ЈУН 2021 Подрачун 07.06.2021",
+          "link": "dokumenti/arhiva/2021/06/FIN.IZ_.ZA-07.06.21.xls"
+        },
+        {
+          "naziv": "03 ЈУН 2021 Подрачун 03.06.2021",
+          "link": "dokumenti/arhiva/2021/06/FIN.IZ_.ZA-03.06.21.xls"
+        },
+        {
+          "naziv": "02 ЈУН 2021 Подрачун 02.06.2021",
+          "link": "dokumenti/arhiva/2021/06/FIN.IZ_.ZA-02.06.21.xls"
+        },
+        {
+          "naziv": "01 Јун 2021 Подрачун 01.06.2021",
+          "link": "dokumenti/arhiva/2021/06/FIN.IZ_.ZA-01.06.21.xls"
+        },
+        {
+          "naziv": "31 МАЈ 2021 Подрачун 31.05.2021",
+          "link": "dokumenti/arhiva/2021/06/FIN.IZ_.ZA-31.05.21.xls"
+        },
+        {
+          "naziv": "27 МАЈ 2021 Подрачун 27.05.2021",
+          "link": "dokumenti/arhiva/2021/05/FIN.IZ_.ZA-27.05.21.xls"
+        },
+        {
+          "naziv": "26 МАЈ 2021 Подрачун 26.05.2021",
+          "link": "dokumenti/arhiva/2021/05/FIN.IZ_.ZA-26.05.21.xls"
+        },
+        {
+          "naziv": "25 МАЈ 2021 Подрачун 25.05.2021",
+          "link": "dokumenti/arhiva/2021/05/FIN.IZ_.ZA-25.05.21.xls"
+        },
+        {
+          "naziv": "24 МАЈ 2021 Подрачун 24.05.2021",
+          "link": "dokumenti/arhiva/2021/05/FIN.IZ_.ZA-24.05.21.xls"
+        },
+        {
+          "naziv": "21 МАЈ 2021 Подрачун 21.05.2021",
+          "link": "dokumenti/arhiva/2021/05/FIN.IZ_.ZA-19.05.21.xls"
+        }
+      ]
+    }
+  ],
+  "bocno": [
+    {
+      "_block": "sadrzaj",
+      "naslov": "На овој страници"
+    }
+  ]
+}

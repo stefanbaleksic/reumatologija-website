@@ -1,0 +1,130 @@
+{
+  "naslov": "Кадровски подаци (архива)",
+  "nadnaslov": "Јавност рада",
+  "putanja": "Јавност рада",
+  "putanja_link": "oglasi.html",
+  "uvod": "Извештаји о кадровима и запошљавању Института из ранијих година.",
+  "opis": "Извештаји о кадровима и запошљавању Института из ранијих година.",
+  "slika": "",
+  "oznake": [],
+  "blokovi": [
+    {
+      "_block": "napomena",
+      "tekst": "Архива пренета са старог сајта Института. Документи су у изворном облику."
+    },
+    {
+      "_block": "naslov",
+      "tekst": "Остало",
+      "nivo": "2",
+      "id": "g1",
+      "u_sadrzaju": "Остало"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "Број запослених и радно ангажованих лица",
+          "link": "dokumenti/arhiva/podaci/kadrovski_podaci/KADROVSKI.PODACI.ZA.SAJT.docx"
+        }
+      ]
+    },
+    {
+      "_block": "naslov",
+      "tekst": "2023",
+      "nivo": "2",
+      "id": "g2",
+      "u_sadrzaju": "2023"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "Број запослених и ангажованих лица, јун 2023",
+          "link": "dokumenti/arhiva/2023/06/Struktura-zaposlenih-uz-PRM-na-dan-02.06.2023.docx"
+        },
+        {
+          "naziv": "Број запослених и ангажованих лица, април 2023",
+          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2023/04/Struktura-zaposlenih-uz-PRM-na-dan-04.04.2023.docx"
+        },
+        {
+          "naziv": "Број запослених и ангажованих лица, март 2023",
+          "link": "dokumenti/arhiva/2023/04/Struktura-zaposlenih-uz-PRM-na-dan-01.03.2023.docx"
+        }
+      ]
+    },
+    {
+      "_block": "naslov",
+      "tekst": "2022",
+      "nivo": "2",
+      "id": "g3",
+      "u_sadrzaju": "2022"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "Број запослених и ангажованих лица, децембар 2022",
+          "link": "dokumenti/arhiva/2022/12/Struktura-zaposlenih-uz-PRM-na-dan-02.12.2022.docx"
+        },
+        {
+          "naziv": "Број запослених и ангажованих лица, новембар 2022",
+          "link": "dokumenti/arhiva/2022/12/Struktura-zaposlenih-uz-PRM-na-dan-03.11.2022.docx"
+        },
+        {
+          "naziv": "Број запослених и ангажованих лица, октобар 2022",
+          "link": "dokumenti/arhiva/2022/10/Struktura-zaposlenih-uz-PRM-na-dan-05.10.2022.docx"
+        },
+        {
+          "naziv": "Број запослених и ангажованих лица, јул 2022",
+          "link": "dokumenti/arhiva/2022/07/Struktura-zaposlenih-uz-PRM-na-dan-01.07.2022.docx"
+        },
+        {
+          "naziv": "Број запослених и ангажованих лица, мај 2022",
+          "link": "dokumenti/arhiva/2022/05/Struktura-zaposlenih-uz-PRM-na-dan-12.05.2022.docx"
+        },
+        {
+          "naziv": "Број запослених и ангажованих лица, април 2022",
+          "link": "dokumenti/arhiva/2022/04/Struktura-zaposlenih-uz-PRM-na-dan-05.04.2022.docx"
+        },
+        {
+          "naziv": "Број запослених и ангажованих лица, фебруар 2022",
+          "link": "dokumenti/arhiva/2022/02/Struktura-zaposlenih-na-dan-04.02.2022.docx"
+        },
+        {
+          "naziv": "Број запослених и ангажованих лица, јануар 2022",
+          "link": "dokumenti/arhiva/2021/12/Struktura-zaposlenih-uz-PRM-na-dan-15.12.2021.docx"
+        }
+      ]
+    },
+    {
+      "_block": "naslov",
+      "tekst": "2021",
+      "nivo": "2",
+      "id": "g4",
+      "u_sadrzaju": "2021"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "Број запослених и ангажованих лица, новембар 2021",
+          "link": "dokumenti/arhiva/2021/11/Struktura-zaposlenih-uz-PRM-na-dan-23.11.2021.docx"
+        },
+        {
+          "naziv": "Број запослених и ангажованих лица, октобар 2021",
+          "link": "dokumenti/arhiva/2021/10/04.10.-Struktura-zaposlenih.docx"
+        },
+        {
+          "naziv": "Број запослених и ангажованих лица, април 2021",
+          "link": "dokumenti/arhiva/2021/05/Struktura-zaposlenih-uz-PRM-na-dan-23.04.2021.docx"
+        }
+      ]
+    }
+  ],
+  "bocno": [
+    {
+      "_block": "sadrzaj",
+      "naslov": "На овој страници"
+    }
+  ]
+}

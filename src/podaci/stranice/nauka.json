@@ -72,64 +72,64 @@
       "stavke": [
         {
           "naziv": "Годиште 52, суплемент 1",
-          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2022/09/Zbornik-za-Sajt.pdf",
+          "link": "dokumenti/arhiva/2022/09/Zbornik-za-Sajt.pdf",
           "opis": "2022"
         },
         {
           "naziv": "Годиште 51, суплемент 1",
-          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2021/10/Zbornik-2021-low-rez-3.pdf",
+          "link": "dokumenti/arhiva/2021/10/Zbornik-2021-low-rez-3.pdf",
           "opis": "2021"
         },
         {
           "naziv": "Годиште 50, суплемент 1",
-          "link": "https://reumatologija.org.rs/podaci/acta/zbornik_radova_2020.pdf",
+          "link": "dokumenti/arhiva/podaci/acta/zbornik_radova_2020.pdf",
           "opis": "2020"
         },
         {
           "naziv": "Годиште 49, суплемент 1",
-          "link": "http://reumatologija.org.rs/podaci/acta/acta49.2019.pdf",
+          "link": "dokumenti/arhiva/podaci/acta/acta49.2019.pdf",
           "opis": "2019"
         },
         {
           "naziv": "Годиште 48, суплемент 1",
-          "link": "http://reumatologija.org.rs/podaci/acta/acta48.2018.pdf",
+          "link": "dokumenti/arhiva/podaci/acta/acta48.2018.pdf",
           "opis": "2018"
         },
         {
           "naziv": "Годиште 47, суплемент 1",
-          "link": "http://reumatologija.org.rs/podaci/acta/acta47.2017.pdf",
+          "link": "dokumenti/arhiva/podaci/acta/acta47.2017.pdf",
           "opis": "2017"
         },
         {
           "naziv": "Годиште 46, суплемент 1",
-          "link": "http://reumatologija.org.rs/podaci/acta/acta46.2016.pdf",
+          "link": "dokumenti/arhiva/podaci/acta/acta46.2016.pdf",
           "opis": "2016"
         },
         {
           "naziv": "Годиште 45, суплемент 1",
-          "link": "http://reumatologija.org.rs/podaci/acta/acta45.2015.pdf",
+          "link": "dokumenti/arhiva/podaci/acta/acta45.2015.pdf",
           "opis": "2015"
         },
         {
           "naziv": "Годиште 44, суплемент 1",
-          "link": "http://reumatologija.org.rs/podaci/acta/acta44.2014.pdf",
+          "link": "dokumenti/arhiva/podaci/acta/acta44.2014.pdf",
           "opis": "2014"
         },
         {
           "naziv": "Годиште 43, суплемент 1",
-          "link": "http://reumatologija.org.rs/podaci/acta/acta43.2013.pdf",
+          "link": "dokumenti/arhiva/podaci/acta/acta43.2013.pdf",
           "opis": "2013"
         },
         {
           "naziv": "Годиште 42, суплемент 1",
-          "link": "http://reumatologija.org.rs/podaci/acta/acta42.2012.pdf",
+          "link": "dokumenti/arhiva/podaci/acta/acta42.2012.pdf",
           "opis": "2012"
         }
       ]
     },
     {
       "_block": "napomena",
-      "tekst": "Године уз годишта 42 до 49 прочитане су из назива PDF фајлова. Старија годишта (35 до 41) налазе се на <a href=\"https://www.reumatologija.org.rs/acta-rheum-beograd/\">старом сајту</a>."
+      "tekst": "Године уз годишта 42 до 49 прочитане су из назива PDF фајлова. Старија годишта (35 до 41) налазе се на <a href=\"arhiva-acta.html\">старом сајту</a>."
     },
     {
       "_block": "naslov",
@@ -143,7 +143,7 @@
       "stavke": [
         {
           "naziv": "Сјогренов синдром",
-          "link": "http://www.reumatologija.org.rs/podaci/monografija/SjogrenovSindrom.pdf",
+          "link": "dokumenti/arhiva/podaci/monografija/SjogrenovSindrom.pdf",
           "opis": "Монографија Института"
         }
       ]

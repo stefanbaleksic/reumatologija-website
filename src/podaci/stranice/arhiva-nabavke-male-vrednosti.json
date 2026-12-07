@@ -1,0 +1,1370 @@
+{
+  "naslov": "Јавне набавке мале вредности (архива)",
+  "nadnaslov": "Јавне набавке",
+  "putanja": "Јавност рада",
+  "putanja_link": "javne-nabavke.html",
+  "uvod": "Јавне набавке мале вредности од 2015. до 2020. године.",
+  "opis": "Јавне набавке мале вредности од 2015. до 2020. године.",
+  "slika": "",
+  "oznake": [],
+  "blokovi": [
+    {
+      "_block": "napomena",
+      "tekst": "Архива пренета са старог сајта Института. Документи су у изворном облику."
+    },
+    {
+      "_block": "naslov",
+      "tekst": "2020",
+      "nivo": "2",
+      "id": "g1",
+      "u_sadrzaju": "2020"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "-Позив за подношење понуда ( 29.06.20)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2020/Poziv.za.podno%C5%A1enje.ponuda.imovina.osiguranje.2020.PDF"
+        },
+        {
+          "naziv": "-Конкурсна документација ( 29.06.20).",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2020/Konkursna.dokumentacija.imovina.osiguranje.2020.doc"
+        },
+        {
+          "naziv": "Одлука о додели уговора(09.07.20)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2020/Odluka.o.dodeli.ugovora.odluka.o.osiguranju.2020.PDF"
+        },
+        {
+          "naziv": "-Oбавештење о закљученом уговору(21.07.20)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2020/Obave%C5%A1tenje.o.zaklju%C4%8Denom.ugovoru.2020.osiguranje.PDF"
+        },
+        {
+          "naziv": "-Позив за подношење понуда ( 24.06.20)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2020/Poziv.za.podnosenje.ponuda.sanitetski.materijal.apoteka.2020.doc"
+        },
+        {
+          "naziv": "-Конкурсна документација ( 24.06.20)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2020/Konkursna.dokumentacija.sanitetski.materijal.apoteka.2020.doc"
+        },
+        {
+          "naziv": "-Одлука о додели уговора(03.07.20)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2020/Odluka.o.obustavi.postupka.PDF"
+        },
+        {
+          "naziv": "-Одлука о обустави поступка(03.07.20)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2020/Odluka.o.obustavi.postupka.sredstvo.ya.higijenu.2020.PDF"
+        },
+        {
+          "naziv": "-Oбавештење о закљученом уговору(28.07.20)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2020/Obave%C5%A1tenje.o.zaklju%C4%8Denim.ugovorima.SANITETSKI.MATERIJAL.2020.PDF"
+        },
+        {
+          "naziv": "-Позив за подношење понуда ( 19.06.20)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2020/Poziv.za.podno%C5%A1enje.ponuda.malex.2020.PDF"
+        },
+        {
+          "naziv": "-Конкурсна документација ( 19.06.20)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2020/Konkursna.dokumentacija.malex.2020.doc"
+        },
+        {
+          "naziv": "Одлука о додели уговора(29.06.20)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2020/Odluka.o.dodeli.ugovora.malex.2020.PDF"
+        },
+        {
+          "naziv": "-Oбавештење о закљученом уговору(09.07.20)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2020/Obave%C5%A1tenje.o.zaklju%C4%8Denom.ugovoru.malex.2020.PDF"
+        },
+        {
+          "naziv": "-Позив за подношење понуда ( 16.06.20)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2020/Poziv.za.podno%C5%A1enje.ponuda.higijena.2020.PDF"
+        },
+        {
+          "naziv": "-Конкурсна документација ( 16.06.20)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2020/Konkursna.dokumentacija.higijena.2020.doc."
+        },
+        {
+          "naziv": "-Одговор бр 1 (29.06.20)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2020/Odgovor.br.1.sredstva.za.higijenu.2020.PDF"
+        },
+        {
+          "naziv": "-Одлука о додели уговора(29.06.20)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2020/Odluka.o.dodeli.ugovora.sredstvo.ya.higijenu.2020.PDF"
+        },
+        {
+          "naziv": "бавештење о обустави поступка за партијубр.6 (06.07.20)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2020/Obave%C5%A1tenje.o.obustavi.postupka.za.partiju.br.6.sredstvo.za.odrzavanje.higijene.2020.PDF"
+        },
+        {
+          "naziv": "-Oбавештење о закљученом уговору(24.08.20)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2020/Obave%C5%A1tenje.o.zaklju%C4%8Denim.ugovorima.higijena.2020.PDF"
+        },
+        {
+          "naziv": "-Позив за подношење понуда ( 12.03.20)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2020/Poziv.za.podno%C5%A1enje.ponuda.kancelarijskimaetrijal.PDF"
+        },
+        {
+          "naziv": "-Конкурсна документација ( 12.03.20)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2020/Konkursna.dokumentacija.kancelarijskimaterijal.doc"
+        },
+        {
+          "naziv": "Одлука о додели уговора(24.03.20)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2020/Odluka.o.dodeli.ugovora.kan.materijal.PDF"
+        },
+        {
+          "naziv": "-Oбавештење о закљученом уговору(15.05.20)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2020/kancelarija.materijal2020.PDF"
+        }
+      ]
+    },
+    {
+      "_block": "naslov",
+      "tekst": "2019",
+      "nivo": "2",
+      "id": "g2",
+      "u_sadrzaju": "2019"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "Позив за подношење понуда ( 12.12.19)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2019/Poziv.za.podno%C5%A1enje.ponude.%D0%BC%D0%BE%D0%B1%D0%B8%D0%BB%D0%BD%D0%B8.PDF"
+        },
+        {
+          "naziv": "-Конкурсна документација ( 12.12.19)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2019/Konkursna.dokumentacija.%D0%BC%D0%BE%D0%B1%D0%B8%D0%BB%D0%BD%D0%B8.doc"
+        },
+        {
+          "naziv": "Одлука о додели уговора(24.12.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odluka.o.dodeli.ugovora.telefoni.PDF"
+        },
+        {
+          "naziv": "Oбавештење о закљученом уговору(16.01.20)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2019/Obave%C5%A1tenje.o.zaklju%C4%8Denom.ugovoru.mobilni.PDF"
+        },
+        {
+          "naziv": "Позив за подношење понуда ( 04.11.19)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2019/Poziv.za.podno%C5%A1enje.ponuda.infomedis.PDF"
+        },
+        {
+          "naziv": "-Конкурсна документација ( 04.11.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Konkursna.dokumentacija.infomedis.doc"
+        },
+        {
+          "naziv": "-Одлука о додели уговора(14.11.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odluka.o.dodeli.ugovora.infomedis.PDF"
+        },
+        {
+          "naziv": "Oбавештење о закљученом уговору(28.11.19)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2019/Obave%C5%A1tenje.o.zaklju%C4%8Denom.ugovoru.infomedis.PDF"
+        },
+        {
+          "naziv": "-Позив за подношење понуда ( 31.10.19)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2019/Poziv.za.podno%C5%A1enje.ponude.peglanjevesa.PDF"
+        },
+        {
+          "naziv": "-Конкурсна документација ( 31.10.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Konkursna.dokumentacija.pranjevesa.doc"
+        },
+        {
+          "naziv": "Одлука о додели уговора(13.11.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odluka.o.dodeli.ugovora.fes.PDF"
+        },
+        {
+          "naziv": "-Oбавештење о закљученом уговору(28.11.19)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2019/Obave%C5%A1tenje.o.zaklju%C4%8Denom.ugovoru.peglanje.vesa.PDF"
+        },
+        {
+          "naziv": "-Позив за подношење понуда ( 28.10.19)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2019/Poziv.za.podno%C5%A1enje.ponude.radovi.ulaz.PDF"
+        },
+        {
+          "naziv": "-Конкурсна документација ( 28.10.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/KONKURSNA.DOKUMENTACIJA.radovi.ulaz.doc"
+        },
+        {
+          "naziv": "Одлука о обустави поступка(07.11.19)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2019/Odluka.o.obustavi.postupka.%D1%80%D0%B0%D0%B4%D0%BE%D0%B2%D0%B8.PDF"
+        },
+        {
+          "naziv": "-Обавештење о обустви поступка(12.11.19)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2019/Obave%C5%A1tenje.o.obustavi.postupka.%D1%80%D0%B0%D0%B4%D0%BE%D0%B2%D0%B8.PDF"
+        },
+        {
+          "naziv": "-Позив за подношење понуда ( 14.10.19)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2019/Poziv.za.podno%C5%A1enje.ponude.ulaz.PDF"
+        },
+        {
+          "naziv": "-Конкурсна документација ( 14.10.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/KONKURSNA.DOKUMENTACIJA.ulaz.doc"
+        },
+        {
+          "naziv": "-Одлука о обустави поступка(23.10.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odluka.o.obustavi.postupka.glavni.ulaz.reuma.PDF"
+        },
+        {
+          "naziv": "-Обавештење о обустви поступка(24.10.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odluka.o.obustavi.postupka.stepenice.PDF"
+        },
+        {
+          "naziv": "-Позив за подношење понуда ( 12.07.19)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2019/Poziv.za.podno%C5%A1enje.ponuda.sredstava.za.odrzavanje.higijene.PDF"
+        },
+        {
+          "naziv": "-Конкурсна документација ( 12.07.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Konkursna.dokumentacija.sredstava.za.odrzavanje.higijene.doc"
+        },
+        {
+          "naziv": "-Одговор бр 1 (18.07.19)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2019/%D0%9E%D0%B4%D0%B3%D0%BE%D0%B2%D0%BE%D1%80.%D0%B1%D1%80.1.higijena.docx"
+        },
+        {
+          "naziv": "-Измена и одлука конкурсне документације (18.07.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Izmene.i.dopune.konkursne.dokumentacije.higijena.PDF"
+        },
+        {
+          "naziv": "-Конкурсна документација – прећишћен текст (18.07.19)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2019/Konkursna.dokumentacija-pre%C4%8Di%C5%A1%C4%87en.text.higijena.doc"
+        },
+        {
+          "naziv": "-Обавештење о продужењу рока за подношење понуде (18.07.19)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2019/Obave%C5%A1tenje.o.produ%C5%BEenju.roka.za.podno%C5%A1enje.ponuda.higijena.PDF"
+        },
+        {
+          "naziv": "-Одговор бр 2 (27.05.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odgovor.br.2.higijena.PDF"
+        },
+        {
+          "naziv": "-Одлука о додели уговора(25.07.19)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2019/Odluka.o.dodeli.ugovora.%D1%85%D0%B8%D0%B3%D0%B8%D1%98%D0%B5%D0%BD%D0%B0.PDF"
+        },
+        {
+          "naziv": "-Одлука о обустави поступка(25.07.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odluka.o.obustavi.postupka.za.partiju.br.12.higijena.PDF"
+        },
+        {
+          "naziv": "-Обавештење о обустви поступка(31.07.19)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2019/Obave%C5%A1tenje.o.obustavi.postupka.higijena.PDF"
+        },
+        {
+          "naziv": "-Oбавештење о закљученом оговору(12.08.19)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/pregovaracki.postupak/2019/Obave%C5%A1tenje.o.zaklju%C4%8Denim.ugovorima.bitimpex.PDF"
+        },
+        {
+          "naziv": "-Позив за подношење понуда ( 12.07.19)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2019/Poziv.za.podno%C5%A1enje.ponude.serveri.PDF"
+        },
+        {
+          "naziv": "-Конкурсна документација ( 12.07.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Konkursna.dokumentacija.serveri.doc"
+        },
+        {
+          "naziv": "-Одлука о додели уговора(22.07.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/odluka_severi.PDF"
+        },
+        {
+          "naziv": "-Позив за подношење понуда ( 09.07.19)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2019/Poziv.za.podno%C5%A1enje.ponude.IMOVINA.PDF"
+        },
+        {
+          "naziv": "-Конкурсна документација ( 09.07.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Konkursna.dokumentacija.IMOVINA.doc"
+        },
+        {
+          "naziv": "-Одлука о додели уговора(18.07.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odluka.o.dodeli.ugovora.zaposleni.PDF"
+        },
+        {
+          "naziv": "-Обавештење о закљученом уговору(02.08.2019)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2019/Obave%C5%A1tenje.o.zaklju%C4%8Denom.ugovoru.osiguranje.PDF"
+        },
+        {
+          "naziv": "-Позив за подношење понуда ( 25.06.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Konkursna_dokumentacija_malex.doc"
+        },
+        {
+          "naziv": "-Одлука о додели уговора(08.07.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odluka_o_dodeli_ugovora.malex.PDF"
+        },
+        {
+          "naziv": "-Обавештење о закљученом уговору(15.07.2019)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2019/Obave%C5%A1tenje.o.zaklju%C4%8Denom.ugovoru.malex.PDF"
+        },
+        {
+          "naziv": "-Позив за подношење понуда ( 22.05.19)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2019/Poziv_za_podno%C5%A1enje_ponuda_san_materijal.PDF"
+        },
+        {
+          "naziv": "-Конкурсна документација ( 22.05.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Konkursna_dokumentacija_san_materijal.doc"
+        },
+        {
+          "naziv": "-Одговор бр 1 (24.05.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odgovor_br.1_sante_med_materijal.docx"
+        },
+        {
+          "naziv": "-Измена и одлука конкурсне документације (24.05.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Izmene_i_dopune_konkursne_dokumentacije_sante_med_materijal.PDF"
+        },
+        {
+          "naziv": "-Обавештење о продужењу рока за подношење понуде (24.05.19)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2019/Obave%C5%A1tenje_o_produ%C5%BEenju_roka_za_podno%C5%A1enje_ponuda_sante_med_materijal.PDF"
+        },
+        {
+          "naziv": "-Конкурсна документација – прећишћен текст (24.05.19)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2019/Konkursna_dokumentacija-pre%C4%8Di%C5%A1%C4%87en_tekst_sante_med_materijal.doc"
+        },
+        {
+          "naziv": "-Одговор бр 2 (27.05.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odgovor_br.2_san_mater.PDF"
+        },
+        {
+          "naziv": "-Одговор бр 3 (27.05.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odgovor_br.3_san_mater.PDF"
+        },
+        {
+          "naziv": "-Одговор бр 4 (27.05.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odgovor_br.4_san_mater.PDF"
+        },
+        {
+          "naziv": "-Одлука о додели уговора(05.06.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odluka_o_dodeli_ugovora_san_materijal.PDF"
+        },
+        {
+          "naziv": "-Одлука о обустави поступка(05.06.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odluka_o_obustavi_postupka_san_materijal.PDF"
+        },
+        {
+          "naziv": "-Обавештење о обустви поступка(20.06.19)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2019/Obave%C5%A1tenje_o_obustavi_postupka_sanitet_20.06.2019.PDF"
+        },
+        {
+          "naziv": "-Обавештење о закљученом уговору(09.07.2019)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2019/Obave%C5%A1tenje_o_zaklju%C4%8Denim_ugovorima_san_materijal.PDF"
+        },
+        {
+          "naziv": "-Позив за подношење понуда ( 12.03.19)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2019/Poziv.za.podno%C5%A1enje.ponuda.kanmaterijal.PDF"
+        },
+        {
+          "naziv": "-Конкурсна документација ( 12.03.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Konkursna.dokumentacija.kanmaterijal.doc"
+        },
+        {
+          "naziv": "-Измена и одлука конкурсне документације (15.03.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Izmena.i.dopuna.konkursne.dokumentacije.kanmaterijal.PDF"
+        },
+        {
+          "naziv": "-Конкурсна документација – прећишћен текст (15.03.19)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2019/Konkursna.dokumentacij-pre%C4%8Di%C5%A1%C4%87en.tekst.kanmaterijal.doc"
+        },
+        {
+          "naziv": "-Обавештење о продужењу рока за подношење понуде (15.03.19)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2019/Obave%C5%A1tenje.o.produ%C5%BEenju.roka.za.podno%C5%A1enje.ponuda.kanmaterijal.PDF"
+        },
+        {
+          "naziv": "-Одговор бр 1 (18.03.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odgovor_br._1.kanmaterijal.PDF"
+        },
+        {
+          "naziv": "-Измена и допуне конкурсе документације (18.03.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Izmene.i.dopune.konkursne.dokumentacije.kanmaterijal.PDF"
+        },
+        {
+          "naziv": "-Пречишћен текст конкурсне документације (18.03.19)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2019/Konkursna.dokumentacija-pre%C4%8Di%C5%A1%C4%87en.tekst.kanmaterijal.doc"
+        },
+        {
+          "naziv": "-Обавештење о продужењу рока за подношење понуде (18.03.19)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2019/Obave%C5%A1tenje_o_produ%C5%BEenju_roka_za_podno%C5%A1enje_ponuda.kanmaterijal.PDF"
+        },
+        {
+          "naziv": "-Одлука о додели уговора(29.03.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odluka_o_dodeli_ugovora.kanmaterijal.pdf"
+        },
+        {
+          "naziv": "-Обавештење о закљученом уговору(25.04.2019)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2019/Obave%C5%A1tenje.o.zaklju%C4%8Denim.ugovorima.kancemater.PDF"
+        },
+        {
+          "naziv": "-Позив за подношење понуда ( 18.02.19)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2019/%D0%9F%D0%BE%D0%B7%D0%B8%D0%B2_%D0%B7%D0%B0_%D0%BF%D0%BE%D0%B4%D0%BD%D0%BE%D1%88%D0%B5%D1%9A%D0%B5_%D0%BF%D0%BE%D0%BD%D1%83%D0%B4%D0%B0_vozilo.PDF"
+        },
+        {
+          "naziv": "-Конкурсна документација ( 18.02.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Konkursna_dokumentacija_vozilo.pdf"
+        },
+        {
+          "naziv": "-Одлука о додели уговора(27.02.19)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odluka.o.dodeli.ugovora.voziloPDF"
+        },
+        {
+          "naziv": "-Обавештење о закљученом уговору(11.03.2019)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2019/Obave%C5%A1tenje_o_zaklju%C4%8Denom_ugovoru.kola.PDF"
+        }
+      ]
+    },
+    {
+      "_block": "naslov",
+      "tekst": "2018",
+      "nivo": "2",
+      "id": "g3",
+      "u_sadrzaju": "2018"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "-Позив за подношење понуда ( 06.12.18)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2018/Poziv.za.podno%C5%A1enje.ponuda.mobilni.PDF"
+        },
+        {
+          "naziv": "-Конкурсна документација ( 06.12.18)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2018/Konkursna.dokumentacija.mobilni.pdf"
+        },
+        {
+          "naziv": "-Одлука о додели уговора(18.12.18)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2018/Odluka.o.dodeli.ugovora.telefoni.PDF"
+        },
+        {
+          "naziv": "-Позив за подношење понуда ( 29.10.18)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2018/Konkursna.dokumentacija.infomedis.pdf"
+        },
+        {
+          "naziv": "-Конкурсна документација ( 26.10.18)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2018/Poziv.za.podno%C5%A1enje.ponuda.infomedis.PDF"
+        },
+        {
+          "naziv": "-Обавештење о закљученом уговору(19.11.2018)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2018/Obave%C5%A1tenje.o.zaklju%C4%8Denom.ugovoru.infomedis.PDF"
+        },
+        {
+          "naziv": "-Позив за подношење понуда ( 26.10.18)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2018/Poziv_za_podno%C5%A1enje_ponuda_pranjevesa.PDF"
+        },
+        {
+          "naziv": "-Конкурсна документација ( 26.10.18)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2018/Konkursna_dokumentacija_pranjevesa.pdf"
+        },
+        {
+          "naziv": "-Одлука о додели уговора(7.11.18)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2018/Odluka.o.dodeli.ugovora.pranje.PDF"
+        },
+        {
+          "naziv": "-Обавештење о закљученом уговору(21.11.18)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2018/Obave%C5%A1tenje.o.zaklju%C4%8Denom.ugovoru.pranje.vesa.PDF"
+        },
+        {
+          "naziv": "-Позив за подношење понуда ( 13.07.18)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2018/Poziv_za_podnosenje_ponuda.doc"
+        },
+        {
+          "naziv": "-Конкурсна документација ( 13.07.18).",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2018/Konkursna_dokumentacija.doc"
+        },
+        {
+          "naziv": "-Одлука о додели уговора(25.7.18)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2018/Odluka_o_dodeli_ugovora1.PDF"
+        },
+        {
+          "naziv": "-Одлука о измени Одлуке о додели уговора(31.7.2018)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2018/Odluka_o_izmeni_Odluke_o_dodeli_ugovora-1-.PDF"
+        },
+        {
+          "naziv": "-Обавештење о закљученом уговору(08.08.2018)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2018/Obave%C5%A1tenje_o_zaklju%C4%8Denom_ugovoru(1).PDF"
+        },
+        {
+          "naziv": "Позив за подношење понуда (02.07.2018)",
+          "link": "https://www.reumatologija.org.rs/scripts/02%20juli%202018%20Poziv%20za%20podnosenje%20ponuda.doc"
+        },
+        {
+          "naziv": "Конкурсна документација (02.07.2018)",
+          "link": "https://www.reumatologija.org.rs/scripts/02%20juli%202018%20Konkursna%20dokumentacija-1.doc"
+        },
+        {
+          "naziv": "-Одлука о додели уговора ( 13.07.18)",
+          "link": "https://www.reumatologija.org.rs/publhttps://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2018/Odluka_o_dodeli_ugovora.PDF"
+        },
+        {
+          "naziv": "-Одлука о обустави поступка ( 13.07.18)",
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2018/Odluka_o_obustavi_postupka.PDF"
+        },
+        {
+          "naziv": "-Обавештење о закљученим уговорима(26.7.18)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2018/Obave%C5%A1tenje_o_zaklju%C4%8Denim_ugovorima.PDF"
+        },
+        {
+          "naziv": "-Обавештење о обустави поступка(20.7.18)",
+          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/male_vrednosti/2018/Obave%C5%A1tenje_o_obustavi_postupka.PDF"
+        },
+        {
+          "naziv": "Позив за подношење понуда (25.06.2018)",
+          "link": "https://www.reumatologija.org.rs/scripts/25%20juni%202018%20Poziv%20za%20podnosenje%20ponuda.doc"
+        },
+        {
+          "naziv": "Конкурсна докумена (25.06.2018)",
+          "link": "https://www.reumatologija.org.rs/scripts/25%20juni%202018%20Konkursna%20dokumentacija.doc"
+        },
+        {
+          "naziv": "Одлука о додели уговора (04.07.2018)",
+          "link": "https://www.reumatologija.org.rs/scripts/04%20juli%202018%20Odluka%20o%20dodeli%20ugovora.pdf"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору (10.07.2018)",
+          "link": "https://www.reumatologija.org.rs/scripts/10%20juli%202018%20Obavestenje%20o%20zakljucenom%20%20%20ugovoru.pdf"
+        },
+        {
+          "naziv": "Позив за подношење понуда (01.06.2018)",
+          "link": "https://www.reumatologija.org.rs/scripts/01%20juni%202018%20Poziv%20za%20podnosenje%20ponuda.pdf"
+        },
+        {
+          "naziv": "Конкурсна документација (01.06.2018)",
+          "link": "https://www.reumatologija.org.rs/scripts/01%20juni%202018%20Konkursna%20dokumentacija.doc"
+        },
+        {
+          "naziv": "Одговор број 1. (06.06.2018)",
+          "link": "https://www.reumatologija.org.rs/scripts/06%20juni%202018%20Odgovor%20br.%201.pdf"
+        },
+        {
+          "naziv": "Одлука о додели уговора (19.06.2018)",
+          "link": "https://www.reumatologija.org.rs/scripts/19%20juni%202018%20Odluka%20o%20dodeli%20ugtovora.pdf"
+        },
+        {
+          "naziv": "Одлука о обустави поступка (19.06.2018)",
+          "link": "https://www.reumatologija.org.rs/scripts/19%20juni%202018%20Odluka%20oobustavi%20postupka.pdf"
+        },
+        {
+          "naziv": "Обавештење о обустави поступка за партију бр 6 и бр.12 (27.06.2018)",
+          "link": "https://www.reumatologija.org.rs/scripts/27%20jun%202018%20%20Obavestenje%20o%20obustavi%20postupka%20za%20%20%20partije%206%20i%2012.pdf"
+        },
+        {
+          "naziv": "Обавештење о закљученим уговорима (10.07.2018)",
+          "link": "https://www.reumatologija.org.rs/scripts/10%20juli%202018%20Obavestenje%20o%20zakljucenim%20%20%20ugovorima.pdf"
+        },
+        {
+          "naziv": "Позив за подношење понуда (16.05.2018)",
+          "link": "https://www.reumatologija.org.rs/scripts/16%20maj%202018%20Poziv%20za%20podnosenje%20ponuda.pdf"
+        },
+        {
+          "naziv": "Конкурсна документација (16.05.2018)",
+          "link": "https://www.reumatologija.org.rs/scripts/16%20maj%202018%20Konkursna%20dokumentacija.doc"
+        },
+        {
+          "naziv": "Одлука о додели уговора (31.05.2018)",
+          "link": "https://www.reumatologija.org.rs/scripts/31%20maj%202018%20Odluka%20o%20dodeli%20ugovora.pdf"
+        },
+        {
+          "naziv": "Одлука о обустави поступка за партију 10. и за партију бр. 24 (01.06.2018)",
+          "link": "https://www.reumatologija.org.rs/scripts/01%20juni%202018%20Odluka%20o%20obustavi%20postupka%20za%20%20%20partije%20br.10%20i%2024.pdf"
+        },
+        {
+          "naziv": "Обавештење о обустави поступка за партију бр. 10 и партију бр. 24 (07.06.2018)",
+          "link": "https://www.reumatologija.org.rs/scripts/07%20juni%202018%20Obavestenje%20o%20obustavi%20postupka%20za%20partije%2010%20i%2024.pdf"
+        },
+        {
+          "naziv": "Обавештење п закљученим уговорима (26.06.2018)",
+          "link": "https://www.reumatologija.org.rs/scripts/26%20juni%202018%20Obavestenje%20o%20zakljucenim%20ugovorima.pdf"
+        },
+        {
+          "naziv": "Позив за подношење понуда (08.03.2018)",
+          "link": "https://www.reumatologija.org.rs/scripts/8.%20mart%202018%20Poziv%20za%20podnosenje%20ponuda.pdf"
+        },
+        {
+          "naziv": "Конкурсна документација (08.03.2018)",
+          "link": "https://www.reumatologija.org.rs/scripts/8%20mart%202018%20Konkursna%20dokumentacija.doc"
+        },
+        {
+          "naziv": "Одговор бр. 1. (14.03.2018)",
+          "link": "https://www.reumatologija.org.rs/scripts/14%20mart%202018%20Odgovor%20br.%201.pdf"
+        },
+        {
+          "naziv": "Измене и допуне конкурсне документације (14.03.2018)",
+          "link": "https://www.reumatologija.org.rs/scripts/14%20mart%202018%20Izmene%20i%20dopune%20konkursne%20dokumentacije.pdf"
+        },
+        {
+          "naziv": "Конкурсна документација-пречишћен текст (14.03.2018)",
+          "link": "https://www.reumatologija.org.rs/scripts/14%20mart%202018%20Konkursna%20dokumentacija-preciscen%20tekst.doc"
+        },
+        {
+          "naziv": "Обавештење о продужењу рока за подношеље понуда (14.03.2018)",
+          "link": "https://www.reumatologija.org.rs/scripts/14%20mart%202018%20Obavestenje%20o%20produzenju%20roka%20za%20podnosenje%20ponuda.pdf"
+        },
+        {
+          "naziv": "Одлука о додели уговора (23.03.2018)",
+          "link": "https://www.reumatologija.org.rs/scripts/23%20mart%202018%20Odluka%20o%20dodeli%20ugovora.pdf"
+        },
+        {
+          "naziv": "Обавестење о закљученом уговору (10.04.2018)",
+          "link": "https://www.reumatologija.org.rs/scripts/10%20april%202018%20Obavestenje%20o%20zakljucenom%20%20%20ugovoru.pdf"
+        }
+      ]
+    },
+    {
+      "_block": "naslov",
+      "tekst": "2017",
+      "nivo": "2",
+      "id": "g4",
+      "u_sadrzaju": "2017"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "Позив за подношење понуда",
+          "link": "https://www.reumatologija.org.rs/scripts/05%20dec%202017%20Poziv%20za%20podnosenje%20ponuda.doc"
+        },
+        {
+          "naziv": "Конкурсна документација",
+          "link": "https://www.reumatologija.org.rs/scripts/05%20dec%202017%20Konkursna%20dokumentacija.doc"
+        },
+        {
+          "naziv": "Одговор бр. 1. (07.12.2017)",
+          "link": "https://www.reumatologija.org.rs/scripts/07%20dec%202017%20Odgovor%20br.%201.pdf"
+        },
+        {
+          "naziv": "Одлука о додели уговора (14.12.2017)",
+          "link": "https://www.reumatologija.org.rs/scripts/14%20dec%202017%20Odluka%20o%20dodeli%20ugovora.pdf"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – MV XI/2017- Услуга мобилне телефоније( 09.01.2018.)",
+          "link": "https://www.reumatologija.org.rs/scripts/09%20januar%20Obavestenje%20o%20zakljucenom%20%20%20ugovoru.pdf"
+        },
+        {
+          "naziv": "Позив за подношење понуда (23.09.2017)",
+          "link": "https://www.reumatologija.org.rs/scripts/23%20oktobar%202017%20Poziv%20za%20podnosenje%20ponuda.doc"
+        },
+        {
+          "naziv": "Конкурсна документација (23.09.2017)",
+          "link": "https://www.reumatologija.org.rs/scripts/23%20oktobar%202017%20Konkursna%20dokumentacija.doc"
+        },
+        {
+          "naziv": "Одлука о додели уговора (02.11.2017)",
+          "link": "https://www.reumatologija.org.rs/scripts/02.%20nov%202017%20Odluka%20o%20dodeli%20ugovora.pdf"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору (27.11.2017)",
+          "link": "https://www.reumatologija.org.rs/scripts/27%20nov%202017%20Obavestenje%20o%20zakljucenom%20%20%20ugovoru.pdf"
+        },
+        {
+          "naziv": "Позив за подношење понуда (06.10.2017)",
+          "link": "https://www.reumatologija.org.rs/scripts/6%20oktobar%202017%20Poziv%20za%20podnosenje%20ponuda.doc"
+        },
+        {
+          "naziv": "Конкурсна документација (06.10.2017)",
+          "link": "https://www.reumatologija.org.rs/scripts/6%20oktobar%202017%20Konkursna%20dokumentacija.doc"
+        },
+        {
+          "naziv": "Обавештење о поднетом захтеву за заштиту права (13.10.2017)",
+          "link": "https://www.reumatologija.org.rs/scripts/13%20octobar%20Obavestenje%20o%20podnetom%20zahtevu%20za%20%20%20zastitu%20prava.pdf"
+        },
+        {
+          "naziv": "Обавештење о продужењу рока за подношење понуда и конкурсне документације (пречишћен текст) (25.10.2017)",
+          "link": "https://www.reumatologija.org.rs/scripts/25%20oktobar%202017%20Obavestenje%20o%20produzenju%20roka%20za%20%20%20podnosenje%20ponuda.pdf"
+        },
+        {
+          "naziv": "Конкурсна документација (пречишћен текст) (25.10.2017)",
+          "link": "https://www.reumatologija.org.rs/scripts/25%20oktobar%202017%20Konkursna%20dokumentacija-preciscen%20%20%20tekst.doc"
+        },
+        {
+          "naziv": "Одлука о додели уговора (08.11.2017)",
+          "link": "https://www.reumatologija.org.rs/scripts/07%20nov%202017%20Odluka%20o%20dodeli%20ugovora.pdf"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору (30.11.2017)",
+          "link": "https://www.reumatologija.org.rs/scripts/30%20nov%202017%20Obavestenje%20o%20zakljucenom%20%20%20ugovoru.pdf"
+        },
+        {
+          "naziv": "Позив за подношење понуда (07.09.2017)",
+          "link": "https://www.reumatologija.org.rs/scripts/7%209%20Poziv%20za%20podnosenje%20ponuda.doc"
+        },
+        {
+          "naziv": "Конкурсна документација (07.09.2017)",
+          "link": "https://www.reumatologija.org.rs/scripts/7%209%20KONKURSNA%20DOKUMENTACIJA.doc"
+        },
+        {
+          "naziv": "Oдлука о додели уговора (20.09.2017)",
+          "link": "https://www.reumatologija.org.rs/scripts/MV82017%20Odluka%20o%20dodeli%20ugovora.pdf"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору (29.09.2017)",
+          "link": "https://www.reumatologija.org.rs/scripts/29.9.2017%20Obavestenje%20o%20zakljucenom%20%20ugovoru.pdf"
+        },
+        {
+          "naziv": "Позив за подношење понуда (10.09.2017)",
+          "link": "https://www.reumatologija.org.rs/scripts/1%20Poziv%20za%20podnosenje%20ponuda.doc"
+        },
+        {
+          "naziv": "Конкурсна документација (10.09.2017)",
+          "link": "https://www.reumatologija.org.rs/scripts/2%20KONKURSNA%20DOKUMENTACIJA.doc"
+        },
+        {
+          "naziv": "Одлука о додели уговора (23.08.2017)",
+          "link": "https://www.reumatologija.org.rs/scripts/Odluka%20o%20dodeli%20ugovora%2023%20avgust.pdf"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору (06.09.2017)",
+          "link": "https://www.reumatologija.org.rs/scripts/6%209%20Obavestenje%20o%20zakljucenom%20ugovoru.pdf"
+        },
+        {
+          "naziv": "Позив за подношење понуда (25.05.2017)",
+          "link": "https://www.reumatologija.org.rs/scripts/25.05.2017%20Poziv%20za%20podnosenje%20ponuda.pdf"
+        },
+        {
+          "naziv": "Конкурсна документација (25.05.2017)",
+          "link": "https://www.reumatologija.org.rs/scripts/25.5.2017%20Konkursna%20dokumentacija.doc"
+        },
+        {
+          "naziv": "Позив за подношење понуда (22.05.2017)",
+          "link": "https://www.reumatologija.org.rs/scripts/22.05.2017%20Poziv%20za%20podnosenje%20ponuda.pdf"
+        },
+        {
+          "naziv": "Конкурсна документација (22.05.2017)",
+          "link": "https://www.reumatologija.org.rs/scripts/22.05.2017%20Konkursna%20dokumentacija.doc"
+        },
+        {
+          "naziv": "Одговор бр. 1 (24.05.2018)",
+          "link": "https://www.reumatologija.org.rs/scripts/24.05.%202017%20Odgovor%20br.%201.pdf"
+        },
+        {
+          "naziv": "Позив за подношење понуда (22.02.2017)",
+          "link": "https://www.reumatologija.org.rs/scripts/22.02.2017%20-%20Poziv%20za%20podnosenje%20ponuda.pdf"
+        },
+        {
+          "naziv": "Конкурсна документација (22.02.2017)",
+          "link": "https://www.reumatologija.org.rs/scripts/22.02.2017%20-%20Konkursna%20dokumentacija.doc"
+        },
+        {
+          "naziv": "Измене и допуне конкурсне документације (28.02.2017)",
+          "link": "https://www.reumatologija.org.rs/scripts/28.02.2017%20-%20Izmene%20i%20dopune%20konkursne%20dokumentacije.pdf"
+        },
+        {
+          "naziv": "Конкурсна документација – пречишћен текст (28.02.2017)",
+          "link": "https://www.reumatologija.org.rs/scripts/28.02.%202017%20-%20Konkursna%20dokumentacija-preciscen%20tekst.doc"
+        },
+        {
+          "naziv": "Обавештење о продужењу рока за подношење понуда (28.02.2017)",
+          "link": "https://www.reumatologija.org.rs/scripts/28.02.2017%20-%20Obavestenje%20o%20produzenju%20roka%20za%20podnosenje%20ponuda.pdf"
+        },
+        {
+          "naziv": "Одлука о додели уговора (13.03.2017)",
+          "link": "https://www.reumatologija.org.rs/scripts/13.03.2017%20Odluka%20o%20dodeli%20ugovora.pdf"
+        },
+        {
+          "naziv": "Oбавестење о закљученом уговору (22.03.2017)",
+          "link": "https://www.reumatologija.org.rs/scripts/22.03.2017%20Obavestenje%20o%20zakljucenom%20%20ugovoru.pdf"
+        }
+      ]
+    },
+    {
+      "_block": "naslov",
+      "tekst": "2016",
+      "nivo": "2",
+      "id": "g5",
+      "u_sadrzaju": "2016"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "Позив за подношење понуда (24.11.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/24.11.2016%20-%20Poziv%20za%20podnosenje%20ponuda.pdf"
+        },
+        {
+          "naziv": "Конкурсна документација (24.11.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/24.11.2016%20-%20Konkursna%20dokumentacija.doc"
+        },
+        {
+          "naziv": "Одговор бр. 1 (28.11.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/29.11.2016%20-Odgovor%20br.1.pdf"
+        },
+        {
+          "naziv": "Измене и допуне конкурсне документације (28.11.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/29.11.2016%20-%20Izmene%20i%20dopune%20konkursne%20dokumentacije.pdf"
+        },
+        {
+          "naziv": "Конкурсна документација (пречишћен текст) )(28.11.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/29.11.2016%20-%20Konkursna%20dokumentacija.doc"
+        },
+        {
+          "naziv": "Обавештење о продужењу рока за подношење понуда (28.11.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/29.11.2016%20-%20obavestenje%20o%20produzenju%20roka.pdf"
+        },
+        {
+          "naziv": "Oдговор бр. 2 (01.12.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/1.12.2016%20-%20Odgovor%20br.2.pdf"
+        },
+        {
+          "naziv": "Одлука о додели уговора (06.12.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/6.12.2016%20-%20MV%203-%20Odluka%20o%20dodeli%20ugovora.pdf"
+        },
+        {
+          "naziv": "Позив за подношење понуда (21.10.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/21.10.2016,%20MV%2012-%20Poziv%20za%20podnosenje%20ponuda.doc"
+        },
+        {
+          "naziv": "Конкурсна документација (21.10.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/21.10.2016%20%20MV%2012%20-%20Konkursna%20dokumentacija%20.doc"
+        },
+        {
+          "naziv": "Одлука о додели угобвора (02.11.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/2.11.2016%20-%20Odluka%20o%20dodeli%20ugovora.pdf"
+        },
+        {
+          "naziv": "– Обавештење о ѕакљученом уговору (18.11.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/18.11.2016-%20Obavestenje%20o%20zakjljucenom%20ugovoru.pdf"
+        },
+        {
+          "naziv": "озив за подношење понуда (10.10.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/10.10.2016.%20Poziv%20za%20podnosenje%20ponuda.doc"
+        },
+        {
+          "naziv": "Конкурсна документација (10.102016)",
+          "link": "https://www.reumatologija.org.rs/scripts/10.10.2016%20Konkursna%20dokumentacija.doc"
+        },
+        {
+          "naziv": "Одлука о додели уговора (21.10.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/21.10.2016.%20MV%209%20-%20Odluka%20o%20dodeli%20ugovora-MV%20XI-2016.pdf"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору (03.11.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/3.11.%202016%20-%20MV%20XI-Obavestenje%20o%20zakljucenom%20ugovoru.pdf"
+        },
+        {
+          "naziv": "Позив за поднођење понуда (21.07.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/21.7.2016%20-%20MV%2010%20-%20Poziv%20za%20podnosenje%20ponuda.doc"
+        },
+        {
+          "naziv": "Конкурна документација (21.07.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/21.7.2016%20-%20MV%2010%20-%20Konkursna%20dokumentacija.doc"
+        },
+        {
+          "naziv": "Одговор бр. 1 (22.07.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/22.07.2016%20-%20MV%2010%20-%20Odgovor%20br.%201.pdf"
+        },
+        {
+          "naziv": "Одлука о обустави поступка (29.07.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/29.07.2016%20-%20MV%2010%20-%20Odluka%20o%20obustavi%20postupka.pdf"
+        },
+        {
+          "naziv": "Обавештење о обустави поступка (04.08.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/4.8.2016%20-%20%20MV%2010%20-%20Obavestenje%20o%20obustavi%20postupka%20%20javne%20nabavke.pdf"
+        },
+        {
+          "naziv": "Позив за подношење упонуда (27.06.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/27.06.2016,%20MV-%20IX-Poziv%20za%20podnosenje%20ponuda.doc"
+        },
+        {
+          "naziv": "Конкурсна документација (27.06.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/27.06.2016,%20Mv-ix-Konkursna%20dokumentacija.doc"
+        },
+        {
+          "naziv": "Одлука о додели уговора (7.07.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/7.7.2016%20-%20MV%20IX-Odluka%20o%20dodeli%20ugovora%20(1).pdf"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору (18.07.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/18.07.2016-MV%20IX%20-%20Obavestenje%20o%20zakljucenom%20ugovoru.pdf"
+        },
+        {
+          "naziv": "Позив за подношење понуда (14.07.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/14.07.2016%20-%20MV%208%20-%20Poziv%20za%20podnosenje%20ponuda.doc"
+        },
+        {
+          "naziv": "Конкурсна документација (14.07.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/14.07.2016%20-%20MV%208%20-%20Konkursna%20dokumentacija.doc"
+        },
+        {
+          "naziv": "Одговор бр. 1. (21.07.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/21.7.2016-%20MV%208-Odgovor%20br.%201.pdf"
+        },
+        {
+          "naziv": "Одлука о додели уговора (25.07.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/25.7.2016%20-%20MV%208%20-Odluka%20o%20dodeli%20ugovora.pdf"
+        },
+        {
+          "naziv": "Обавестење о закљученом уговору (17.08.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/17.8.2016%20-%20MV%208%20-%20Obavestenje%20o%20zakljucenom%20ugovoru.pdf"
+        },
+        {
+          "naziv": "Позив за подношење понуда (14.06.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/14.06.2016.%20MV%207%202016-Poziv%20za%20podnosenje%20ponuda.doc"
+        },
+        {
+          "naziv": "Конкурсна документација (14.06.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/14.06.2016.%20MV%207-2016%20-%20Konkursna%20dokumentacija.doc"
+        },
+        {
+          "naziv": "Одлука о додели уговора (23.06.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/23.06.2016-%20MV%207%20-%20Odluka%20o%20dodeli%20ugovora%20(1).pdf"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору (01.07.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/1.7.2016%20-%20MV%207%20-%20Obavestenje%20o%20zakljucenom%20ugovoru.pdf"
+        },
+        {
+          "naziv": "Позив за подношење понуда (3.06.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/3.6.2016.%20MV%20VI%20Poziv%20za%20podnosenje%20ponuda.doc"
+        },
+        {
+          "naziv": "Конкурсна документација (3.06.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/3.6.2016,%20%20MV%20VI%20-%20Konkursna%20dokumentacija.doc"
+        },
+        {
+          "naziv": "Oдлука о додели уговора (22.06.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/22.06.2016.%20MV%206-%20Odluka%20o%20dodeli%20ugovora.pdf"
+        },
+        {
+          "naziv": "Обавештење о закњученом уговору (5.07.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/05.07.2016%20%20MV%20VI%202016Obavestenje%20o%20zakljucenom%20ugovoru.pdf"
+        },
+        {
+          "naziv": "Позив за подношење понуда (13.05.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/13.5.%20Poziv%20za%20podnosenje%20ponuda.doc"
+        },
+        {
+          "naziv": "Конкурсна документација (13.05.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/13.5.%20Konkursna%20dokumentacija.doc"
+        },
+        {
+          "naziv": "Oдговор бр. 1 (17.05.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/17.05.%20MV%20V%20%202016%20Odgovor%20br.1.pdf"
+        },
+        {
+          "naziv": "Одговор бр. 2 (17.05.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/17.05.2016%20Odgovor%20br.%202.pdf"
+        },
+        {
+          "naziv": "– Одговор бр. 3 (18.05.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/18.05.2016%20-%20Odgovor%20br.%203.pdf"
+        },
+        {
+          "naziv": "Одлука о додели уговора (30.05.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/30.05.%20MV%205%20-%20Odluka%20o%20dodeli%20ugovora.pdf"
+        },
+        {
+          "naziv": "Одлука о обустави поступка за партију бр. 9 (30.05.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/30.05.%20MV%205%20-%20Odluka%20o%20obustavi%20postupka.pdf"
+        },
+        {
+          "naziv": "Обавештење о обустави поступка (6.06.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/6.6.2016%20MV%205%20Obavestenje%20o%20obustavi%20postupka%20za%20higijenu.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученим уговорима (16.06.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/16.6.2016,%20MV%20V%20-Obavestenje%20o%20zakljucenim%20ugovorima.pdf"
+        },
+        {
+          "naziv": "Позив за подношење понуда (1.04.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/1.04.2016%20Poziv%20za%20podnosenje%20ponuda.pdf"
+        },
+        {
+          "naziv": "Конкурсна документација (1.04.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/1.04.2016%20Konkursna%20dokumentacija.doc"
+        },
+        {
+          "naziv": "Одговor бр. 1. (5.04.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/5.04.%202016%20-MV%20IV%20Odgovor%20br.%201.pdf"
+        },
+        {
+          "naziv": "Измена и допуна конкурсне документације (05.04.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/5.04.2016%20MV%20IV-%20Izmene%20i%20dopune%20konkursne%20dokumentacije.pdf"
+        },
+        {
+          "naziv": "Конкурсна документација (пречишћен текст) (5.04.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/05.04.2016.%20%20-%20Konkursna%20dokumentacija-preciscen%20tekst.doc"
+        },
+        {
+          "naziv": "Обавештење о продужењу рока (05.04.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/55.04.2016.%20Obavestenje%20o%20produzenju%20roka%20za%20podnosenje%20ponuda.pdf"
+        },
+        {
+          "naziv": "Одговор бр. 2 (7.04.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/7.04.2016%20%20MV%20IV%20Odgovor%20br.%202.pdf"
+        },
+        {
+          "naziv": "Одговор бр. 3 (7.04.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/7.04.2016%20-%20Odgovor%20br.%203.pdf"
+        },
+        {
+          "naziv": "Одлука о додели уговора (21.04.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/21.04.%202016%20Odluka%20o%20dodeli%20ugovora.pdf"
+        },
+        {
+          "naziv": "Одлука о обустави поступка (21.04.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/21.04.2016%20Odluka%20o%20obustavi%20postupka.pdf"
+        },
+        {
+          "naziv": "Одлука о обустави поступка јавне набавке (27.04.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/27.04.2016%20-%20%20MV%20IV%20Obavestenje%20o%20obustavi%20postupka%20javne%20nabavke.pdf"
+        },
+        {
+          "naziv": "Обавештење о закљученим уговорима (1.06.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/01.06.2016,%20MV%204%20-%20Obavestenje%20o%20zakljucenim%20ugovorima.pdf"
+        },
+        {
+          "naziv": "Позив за подношење понуде (18.03.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/18.3.2016%20Poziv%20za%20podnosenje%20ponuda.pdf"
+        },
+        {
+          "naziv": "Конкурсна документација (18.03.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/18.03.2016.%20Konkursna%20dokumentacija.doc"
+        },
+        {
+          "naziv": "Одговор бр. 1. (21.03.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/21.03.2016%20Odgovor%20br.1.doc"
+        },
+        {
+          "naziv": "Одговор бр. 2. (24.03.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/24.03.%202016%20Odgovor%20br.2.pdf"
+        },
+        {
+          "naziv": "Одговор бр. 3. (24.03.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/24.03.2016%20Odgovor%20br.3.pdf"
+        },
+        {
+          "naziv": "Измена и допуна конкурсне документације (24.03.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/24.03.2016%20Izmena%20i%20dopuna%20konkursne%20dokumentacije.pdf"
+        },
+        {
+          "naziv": "Конкурсна документација (пречишћен текст) (24.03.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/24.03.2016%20Konkursna%20dokumentacija-preciscen%20tekst.doc"
+        },
+        {
+          "naziv": "Обавештење о поднетом захтеву за заштиту права (29.03.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/5.04.2016%20-%20Obavestenje%20o%20podnetom%20zahtevu%20za%20zastitu%20prava.pdf"
+        },
+        {
+          "naziv": "Обавештење о продужењу рока за подношење понуда (20.09.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/20.09.2016%20Obavestenje%20o%20produzenju%20roka%20za%20podnosenje%20ponuda.pdf"
+        },
+        {
+          "naziv": "Конкурсна документација (20.09.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/20.09.2016%20Konkursna%20dokumentacija%20-preciscen%20tekst.doc"
+        },
+        {
+          "naziv": "Одговор бр. 1 (26.09.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/26.9.%202016%20-%20Odgovor%20br.%201.pdf"
+        },
+        {
+          "naziv": "Измене и допуне конкурсне документације (26.09.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/26.9.2016%20-%20Izmene%20i%20dopune%20konkursne%20dokumentacije.pdf"
+        },
+        {
+          "naziv": "Конкурсна документација-пречишћен текст (26.09.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/26.9.2016%20-%20Konkursna%20dokumentacija-preciscen%20tekst.doc"
+        },
+        {
+          "naziv": "Обавештење о продуђељу рока за подношеље понуда (26.09.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/26.9.2016%20-%20Obavestenje%20o%20produzenju%20roka%20za%20podnosenje%20ponuda.pdf"
+        },
+        {
+          "naziv": "Одлука о додели уговора (10.10.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/10.10.2016.%20Odluka%20o%20dodeli%20ugovora.pdf"
+        },
+        {
+          "naziv": "Одлука о додели уговора (14.10.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/14.10.2016%20Odluka%20o%20dodeli%20ugovora.pdf"
+        },
+        {
+          "naziv": "ЈАВНА НАБАВКА МАЛЕ ВРЕДНОСТИ ДОБАРА  Душеци за болничке кревете   Редни број набавке МВ III//2016  Позив за подношење понуде (18.03.2016)  Конкурсна документаци",
+          "link": "https://www.reumatologija.org.rs/scripts/23.02.2016%20Poziv%20za%20podnosenje%20ponuda.PDF"
+        },
+        {
+          "naziv": "Позив за подношење понуде (01.03.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/1.3.2016%20Poziv%20za%20podnosenje%20ponuda.doc"
+        },
+        {
+          "naziv": "Конкурсна документација (01.03.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/1.03.2016%20Konkursna%20dokumentacija.doc"
+        },
+        {
+          "naziv": "Одлука о додели уговора (11.03.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/11.03.%20Odluka%20o%20dodeli%20ugovora.pdf"
+        },
+        {
+          "naziv": "Одлука о обустави поступка (11.03.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/11.3.%20Odluka%20o%20obustavi%20postupka.pdf"
+        },
+        {
+          "naziv": "Обавештење о обустави поступка за партије бр 2 и 3. (17.03.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/17.03.2016%20Obavestenje%20o%20obustavi%20postupka%20za%20partije%20br.%202%20i%203.pdf"
+        },
+        {
+          "naziv": "Обавештење о закљученим уговорима (28.03.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/28.03.2016%20MV%20II%20-%20Obavestenje%20o%20zakljucenim%20ugovorima.pdf"
+        },
+        {
+          "naziv": "Конкурсна документација (2",
+          "link": "https://www.reumatologija.org.rs/scripts/23.02.2016%20Konkursna%20dokumentacija.doc"
+        },
+        {
+          "naziv": "Одговор број 1. (24.02.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/24.02.2016%20Odgovor%20br.%201.PDF"
+        },
+        {
+          "naziv": "Oдлука о додели уговора (3.03.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/3.3.%20Odluka%20o%20dodeli%20ugovora.pdf"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору (14.03.2016)",
+          "link": "https://www.reumatologija.org.rs/scripts/14.03.2016%20Obavestenje%20o%20zakljucenom%20ugovoru.pdf"
+        }
+      ]
+    },
+    {
+      "_block": "naslov",
+      "tekst": "2015",
+      "nivo": "2",
+      "id": "g6",
+      "u_sadrzaju": "2015"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "Позив за подношење понуда (5.10.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Poziv%20za%20podnosenje%20ponuda%20MV%20XIII%20-%202015.pdf"
+        },
+        {
+          "naziv": "Конкурсна документација (5.10.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/konkursna%20dokumentacija%20MV%20XIII%20-%202015.doc"
+        },
+        {
+          "naziv": "Обавештење о закључпеном уговору (06.11.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Obavestenje%20o%20zakljucenom%20ugovoru%20MV%20XIII-2015%20.pdf"
+        },
+        {
+          "naziv": "Позив за подношење понуда (28.09.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Poziv%20za%20podnosenje%20ponuda%20MV%20XII-%202015.doc"
+        },
+        {
+          "naziv": "Конкурсна документација (28.09.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Konkursna%20dokumentacija%20MV%20XII-2015.doc"
+        },
+        {
+          "naziv": "Измена и допуна конкурсне документације (1.10.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Izmene%20i%20dopune%20konkursne%20MV%20XII-2015.pdf"
+        },
+        {
+          "naziv": "Конкурсна документација -пречишћен текст (1.10.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Konkursna%20dokumentacija%20-%20MV%20XII%20-2015-preciscen%20tekst.doc"
+        },
+        {
+          "naziv": "Обавештење о измени и допуни конкурсне документације (1.10.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Obavestenje%20o%20izmenama%20i%20dopunama%20MV%20XII%20-%202015.pdf"
+        },
+        {
+          "naziv": "Одговор бр. 1 (2.10.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Odgovor%20br.1%20za%20MV%20XII%202015.pdf"
+        },
+        {
+          "naziv": "Измене и допуне конкурсне документације (2.10.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Izmene%20i%20dopune%20konkursne%20dokumentacije%202.10.2105%20za%20MV%20XII.pdf"
+        },
+        {
+          "naziv": "Обавештење о измени и допуни конкурсне документације и продужењу рока за подношење понуда (2.10.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Obavestenje%20o%20produzenju%20roka%20za%20podnosenje%20ponuda%202.10.%202015.%20MV%20XII%20VESpdf.pdf"
+        },
+        {
+          "naziv": "Конкурсна документација (пречишћен текст 02.10.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Konkursna%20dokumentacija%2002.10.doc"
+        },
+        {
+          "naziv": "Одлука о додели уговора (13.10.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Odluka%20o%20dodeli%20ugovora%20Top%20Market%20MV%20XII%202015.pdf"
+        },
+        {
+          "naziv": "Обавештење о закључпеном уговору (2.11.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Obavestenje%20o%20zakljucenom%20ugovoru%20%20MV%20XII%202915.pdf"
+        },
+        {
+          "naziv": "Позив за подношење понуда (23.07.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Poziv%20za%20podnosenje%20ponuda(8)%20MV%20XI%202015.pdf"
+        },
+        {
+          "naziv": "Конкурсна документација (23.07.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Konkursna%20dokumentacija-1%20MV%20XI%202015.doc"
+        },
+        {
+          "naziv": "Обавештење о обустави поступка (12.08.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Obavestenje%20o%20obustavi%20postupka%20MV%2011%202015%20part%201.pdf"
+        },
+        {
+          "naziv": "Обавештење о закљученим уговорима (20.08.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Obavestenje%20o%20zakljucenim%20ugovorima%20MV%2011%20-%202015.pdf"
+        },
+        {
+          "naziv": "Позив за подношење понуда (26.06.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Poziv%20za%20podnosenje%20ponuda(5)%20MV%20X%202015.pdf"
+        },
+        {
+          "naziv": "Конкурсна документација (26.06.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/KONKURSNA-sredstva%20za%20odrzavanje%20higijene%20-%20%20MV%20X%202015.doc"
+        },
+        {
+          "naziv": "Oдговор бр.1",
+          "link": "https://www.reumatologija.org.rs/scripts/bane.pdf"
+        },
+        {
+          "naziv": "Обавештење о обустави поступка (16.07.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Obavestenje%20o%20obustavi%20postupka(1)%20MV%20X%202015pdf.pdf"
+        },
+        {
+          "naziv": "Oбавештење о закљученим уговорима (28.07.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Obavestenje%20o%20zakljucenim%20ugovorima(7).pdf"
+        },
+        {
+          "naziv": "Позив за подношење понуда (19.06.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Poziv%20za%20podnosenje%20ponuda%20MV%209-2015.pdf"
+        },
+        {
+          "naziv": "Конкурсна документација (19.06.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/KONKURSNA%20DOKUMENTACIJA-1%20teh%20materijal%209-2015.doc"
+        },
+        {
+          "naziv": "Обавештење о обустави поступка за партије 4,5,6,7 и 8 (08.07.2015.)",
+          "link": "https://www.reumatologija.org.rs/scripts/3Obavestenje%20o%20obustavi%20postupka.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученим уговорима (17.07.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Obavestenje%20o%20zakljucenim%20ugovorima(4)%20MV%209%20-2015.pdf"
+        },
+        {
+          "naziv": "Позив за подношење понуда (17.06.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Poziv%20za%20podnosenje%20ponuda(2)%20-%20stampanje.pdf"
+        },
+        {
+          "naziv": "Конкурсна документација (17.06.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/KONKURSNA%20DOKUMENTACIJA%20-%20stampanje.doc"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору (08.07.2015.)",
+          "link": "https://www.reumatologija.org.rs/scripts/2Obavestenje%20o%20zakljucenom%20ugovoru.PDF"
+        },
+        {
+          "naziv": "Позив за подношење понуда (26.05.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Poziv%20za%20podnosenje%20ponuda(MUP).pdf"
+        },
+        {
+          "naziv": "Конкурсна документација (26.05.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/KONKURSNA-%20gr.radovi%20zbog%20saglasnosti%20MUP.doc"
+        },
+        {
+          "naziv": "Одговор број 1. 02.06.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Odgovor%20i%20sheme%20vrata.pdf"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору (07.07.2015.)",
+          "link": "https://www.reumatologija.org.rs/scripts/1obavestenje%20o%20zakljucenom%20ugovoru.PDF"
+        },
+        {
+          "naziv": "Позив за подношење понуда (21.05.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Poziv%20za%20podnosenje%20ponuda%20pacijent%20monitor.pdf"
+        },
+        {
+          "naziv": "Конкурсна документација (21.05.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/KOnkursna%20dokumentacija%20pacijent%20monitor.doc"
+        },
+        {
+          "naziv": "Одговор на питање (28.05.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Odgovor%20MV%206%20-%202015.pdf"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору (22.06.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Obavestenje%20o%20zakljucenom%20ugovoru(1)%20MV-%20VI%20-2015.pdf"
+        },
+        {
+          "naziv": "Позив за подношење понуда (19.05.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Poziv%20MV%207.pdf"
+        },
+        {
+          "naziv": "Конкурсна документација (19.05.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Konkursna%20dokumentacija%20MV%20%207.doc"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору (22.06.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Obavestenje%20o%20zakljucenom%20ugovoru(2)%20MV%20VII%202015.pdf"
+        },
+        {
+          "naziv": "Позив за подношење понуде (16.04.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/POZIV%20za%20podnosenje%20ponuda%20MV%20IV-2015.doc"
+        },
+        {
+          "naziv": "Конкурсна документација (16.04.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/KONKURSNA%20%20MED%20OTPAD%20%202015.doc"
+        },
+        {
+          "naziv": "Одговор број 1. (20.04.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/ODGOVOR%20SAJT%20MV%20IV%202015%20.pdf"
+        },
+        {
+          "naziv": "ОБАВЕШТЕЊЕ О ПОДНЕТОМ ЗАХТЕВУ ЗА ЗАШТИТУ ПРАВА",
+          "link": "https://www.reumatologija.org.rs/scripts/OBAVE%C4%B9%C2%A0TENJE%20O%20PDNETOM%20ZAHTEVU%20ZA%20ZASTITU%20PRAVA%20MV%20IV%202015.pdf"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору (25.06.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/OBAVESTENJE%20O%20ZAKLJUCENOM%20UGOVORU%20MV%20IV-2015.pdf"
+        },
+        {
+          "naziv": "Позив за подношење понуда (01.04.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/POZIV%20POZIV.pdf"
+        },
+        {
+          "naziv": "Конкурсна документација (01.04.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/KONKURSNA%20sredstva%20za%20odrzavanje%20higijene%20MV%20III%202015%20.doc"
+        },
+        {
+          "naziv": "Одговор бр. 1 (6.04.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/ODGOVOR%20br.1%20MV%20III.pdf"
+        },
+        {
+          "naziv": "Обавестење о поднетом захтеву за заштиту права (24-04-2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Obavestenje%20o%20podnetom%20zahtevu%20za%20zastitu%20prava%20MV%20III%202015.pdf"
+        },
+        {
+          "naziv": "Обавештење о закљученим уговорима (11.05.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Obavestenje%20o%20zakljucenim%20ugovorima(2).%20MV%20III%202015.pdf"
+        },
+        {
+          "naziv": "Обавестење о обустави поступка јавне набавке за партију 8 (18.05.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Obavestenje%20O%20Obustavi%20Postupka.pdf"
+        },
+        {
+          "naziv": "Позив за подношење понуде (11.03.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Poziv%20za%20podnosenje%20ponuda%20OTPAD%20MV%20II%202015.doc"
+        },
+        {
+          "naziv": "Конкурсна документација (11.03.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/KONKURSNA%20%20MED%20OTPAD%20MV%20II%202015.doc"
+        },
+        {
+          "naziv": "Обавештење о обустави поступка јавне набавке (07.04.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/ObavestenjeOObustaviPostupkaJavneNabavke%20MED.%20OTPAD.pdf"
+        },
+        {
+          "naziv": "Позив за подношење понуде (12.02.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Poziv%20za%20podnosenje%20ponuda%20%20MV%20I-%202015.doc"
+        },
+        {
+          "naziv": "Конкурсна документација (12.02.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Konkursna%20dokumentacija%20MV%20I%20-%202015.doc"
+        },
+        {
+          "naziv": "Одговор број 1. (18.02.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Odgovor%20br.1%20%20%20MV%20I%202015.pdf"
+        },
+        {
+          "naziv": "Обавештење о закљученим уговоорима (12.03.2015)",
+          "link": "https://www.reumatologija.org.rs/scripts/Obavestenje%20o%20zaklj.%20ugovoru%20MV%20I-2015.pdf"
+        }
+      ]
+    }
+  ],
+  "bocno": [
+    {
+      "_block": "sadrzaj",
+      "naslov": "На овој страници"
+    }
+  ]
+}
