@@ -610,6 +610,30 @@ content:
         path: src/podaci/stranice/materijali.json
         format: json
         fields: *polja-stranice
+      - name: stranica-kako-do-nas
+        label: Како до нас
+        type: file
+        path: src/podaci/stranice/kako-do-nas.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-prava-pacijenata
+        label: Права пацијената и приговори
+        type: file
+        path: src/podaci/stranice/prava-pacijenata.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-boravak-u-bolnici
+        label: Боравак у болници
+        type: file
+        path: src/podaci/stranice/boravak-u-bolnici.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-biolosko-lecenje
+        label: Биолошка терапија (лечење)
+        type: file
+        path: src/podaci/stranice/biolosko-lecenje.json
+        format: json
+        fields: *polja-stranice
       - name: stranica-finansije
         label: 'Јавност рада: финансијски извештаји'
         type: file

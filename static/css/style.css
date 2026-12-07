@@ -35,6 +35,7 @@
   --badge-success-bg:#C3E6CD; --badge-success-fg:#24663B;
   --badge-danger-bg:#FDD4CD; --badge-danger-fg:#AE1800;
   --badge-info-bg:#CBE2F9; --badge-info-fg:#0B5CAD;
+  --badge-warning-bg:#F5D9A8; --badge-warning-fg:#8F4700;
 
   --shadow-sm:0 0 2px rgba(5,5,6,.08),0 1px 4px rgba(5,5,6,.16);
   --shadow-md:0 0 2px rgba(5,5,6,.08),0 2px 8px rgba(5,5,6,.16);
@@ -61,6 +62,7 @@
   --badge-success-bg:#0D532A; --badge-success-fg:#91D4A8;
   --badge-danger-bg:#660E00; --badge-danger-fg:#FCB5AA;
   --badge-info-bg:#033464; --badge-info-fg:#97ACFF;
+  --badge-warning-bg:#5C2900; --badge-warning-fg:#F5D9A8;
   --shadow-sm:0 0 0 1px var(--gl-gray-800); --shadow-md:0 0 0 1px var(--gl-gray-700),0 4px 12px rgba(0,0,0,.4);
   color-scheme:dark;
 }}
@@ -76,6 +78,7 @@
   --badge-success-bg:#0D532A; --badge-success-fg:#91D4A8;
   --badge-danger-bg:#660E00; --badge-danger-fg:#FCB5AA;
   --badge-info-bg:#033464; --badge-info-fg:#97ACFF;
+  --badge-warning-bg:#5C2900; --badge-warning-fg:#F5D9A8;
   --shadow-sm:0 0 0 1px var(--gl-gray-800); --shadow-md:0 0 0 1px var(--gl-gray-700),0 4px 12px rgba(0,0,0,.4);
   color-scheme:dark;
 }
@@ -385,6 +388,7 @@ html:not(.js) .nav-toggle{display:none!important}
 .vesti-kratko .vest h2,.vest h3{font-size:var(--fs-base)}
 .clanak{display:flex;flex-direction:column;gap:var(--sp-5);max-width:70ch}
 .clanak .btn .icon{order:2}
+.badge-warning{background:var(--badge-warning-bg);color:var(--badge-warning-fg)}
 .badge-danger{background:var(--badge-danger-bg);color:var(--badge-danger-fg)}
 @media (max-width:960px){.sluzbe{grid-template-columns:minmax(0,1fr)}.brojke{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.who:not(.who-tri){grid-template-columns:minmax(0,1fr)}}

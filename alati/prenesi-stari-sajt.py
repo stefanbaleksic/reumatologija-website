@@ -10,6 +10,7 @@
 
 Стари сајт није доступан из сваке мреже; скрипта се покреће у GitHub Actions (.github/workflows/dokumenti.yml).
 Само стандардна библиотека Python-а."""
+import concurrent.futures
 import glob
 import html
 import json
@@ -60,12 +61,14 @@ def preuzmi(url, pokusaja=3):
     for i in range(pokusaja):
         try:
             zahtev = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (prenos dokumenata na novi sajt)"})
-            with urllib.request.urlopen(zahtev, timeout=60) as r:
+            with urllib.request.urlopen(zahtev, timeout=90) as r:
                 return r.read()
         except Exception as g:
             if i == pokusaja - 1:
                 raise
-            print("  поново:", url, g)
+            if getattr(g, "code", 0) == 404:
+                raise
+            print("  поново:", url, g, flush=True)
             time.sleep(3 * (i + 1))
 
 
@@ -75,7 +78,11 @@ def apsolutna(href):
         href = "https:" + href
     elif href.startswith("/"):
         href = STARI + href
-    return DOMEN.sub(STARI, href)
+    href = DOMEN.sub(STARI, href)
+    # ћирилица и квачице у адреси: urllib прима само ASCII
+    d = urllib.parse.urlsplit(href)
+    return urllib.parse.urlunsplit((d.scheme, d.netloc, urllib.parse.quote(d.path, safe="/%:@!$&'()*+,;=-._~"),
+                                    urllib.parse.quote(d.query, safe="=&%/"), ""))
 
 
 class Sadrzaj(HTMLParser):
@@ -246,23 +253,32 @@ def main():
                 linkovi.add(u)
     print(f"Документи за пренос: {len(linkovi)}")
     ukupno, greske = 0, []
-    for u in sorted(linkovi):
+
+    def jedan(u):
         lok = lokalna_putanja(u)
         cilj = os.path.join(KOREN, "static", lok)
         if not os.path.exists(cilj):
             try:
                 podaci = preuzmi(apsolutna(u))
             except Exception as g:
-                greske.append((u, str(g)))
-                continue
+                return u, None, str(g)
             if len(podaci) > NAJVISE:
-                greske.append((u, f"превелик ({len(podaci) // 1024 // 1024} MB)"))
-                continue
+                return u, None, f"превелик ({len(podaci) // 1024 // 1024} MB)"
             os.makedirs(os.path.dirname(cilj), exist_ok=True)
             with open(cilj, "wb") as f:
                 f.write(podaci)
-        ukupno += os.path.getsize(cilj)
-        zamene[u] = lok
+        return u, lok, None
+
+    # више преузимања одједном: стари сајт споро одговара (око 2 s по захтеву)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
+        for i, (u, lok, g) in enumerate(ex.map(jedan, sorted(linkovi)), 1):
+            if g:
+                greske.append((u, g))
+            else:
+                ukupno += os.path.getsize(os.path.join(KOREN, "static", lok))
+                zamene[u] = lok
+            if i % 50 == 0:
+                print(f"  {i}/{len(linkovi)}", flush=True)
     for p in jsoni:
         with open(p, encoding="utf-8") as f:
             t = f.read()
