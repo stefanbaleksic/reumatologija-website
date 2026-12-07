@@ -604,6 +604,48 @@ content:
         path: src/podaci/stranice/en.json
         format: json
         fields: *polja-stranice
+      - name: stranica-arhiva-acta
+        label: 'Acta Rheumatologica Belgradensia (архива)'
+        type: file
+        path: src/podaci/stranice/arhiva-acta.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-arhiva-dnevni-finansijski-izvestaji
+        label: 'Дневни финансијски извештаји (архива)'
+        type: file
+        path: src/podaci/stranice/arhiva-dnevni-finansijski-izvestaji.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-arhiva-kadrovski-podaci
+        label: 'Кадровски подаци (архива)'
+        type: file
+        path: src/podaci/stranice/arhiva-kadrovski-podaci.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-arhiva-nabavke-male-vrednosti
+        label: 'Јавне набавке мале вредности (архива)'
+        type: file
+        path: src/podaci/stranice/arhiva-nabavke-male-vrednosti.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-arhiva-oglasi
+        label: 'Огласи за посао (архива)'
+        type: file
+        path: src/podaci/stranice/arhiva-oglasi.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-arhiva-otvoreni-postupak
+        label: 'Отворени поступак (архива)'
+        type: file
+        path: src/podaci/stranice/arhiva-otvoreni-postupak.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-arhiva-pregovaracki-postupak
+        label: 'Преговарачки поступак без објављивања (архива)'
+        type: file
+        path: src/podaci/stranice/arhiva-pregovaracki-postupak.json
+        format: json
+        fields: *polja-stranice
       - name: stranica-materijali
         label: Материјали за пацијенте
         type: file

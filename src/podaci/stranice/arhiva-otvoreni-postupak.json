@@ -13,6 +13,10 @@
       "tekst": "Архива пренета са старог сајта Института. Документи су у изворном облику."
     },
     {
+      "_block": "napomena",
+      "tekst": "8 докумената са старог сајта није пренето, јер више не постоје ни на старом сајту."
+    },
+    {
       "_block": "naslov",
       "tekst": "2020",
       "nivo": "2",
@@ -23,10 +27,6 @@
       "_block": "fajlovi",
       "stavke": [
         {
-          "naziv": "Позив за подношење понуда (10.06.2020)",
-          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/otvorene_postupak/2020/Poziv.za.podno%C5%A1enje.ponude.obrok.za.pacijente.2020.PDF"
-        },
-        {
           "naziv": "-Конкурсна документација (10.06.2020)",
           "link": "dokumenti/arhiva/podaci/javne_nabavke/otvorene_postupak/2020/Konkursna.dokumentacija.obrok.2020.doc"
         },
@@ -35,20 +35,8 @@
           "link": "dokumenti/arhiva/podaci/javne_nabavke/otvorene_postupak/2020/Izmene.i.dopune.konkursne.dokumentacije.obrok.pacijenti.2020.PDF"
         },
         {
-          "naziv": "Конкурсна документација – Пречишћен текст (11.06.2020)",
-          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/otvorene_postupak/2020/Konkursna.dokumentacija-pre%C4%8Di%C5%A1%C4%87en.tekst.obrok.2020.doc"
-        },
-        {
           "naziv": "Одкука о додели уговора (10.07.2020)",
           "link": "dokumenti/arhiva/podaci/javne_nabavke/otvorene_postupak/2020/Odluka.o.dodeli.ugovora.obroka.2020.PDF"
-        },
-        {
-          "naziv": "Обавештење о закљученом уговору (14.07.2020)",
-          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/otvorene_postupak/2020/Obave%C5%A1tenje.o.zaklju%C4%8Denom.ugovoru.Prof.odr%C5%BEavanje.higijene.2020.PDF"
-        },
-        {
-          "naziv": "Позив за подношење понуда (21.05.2020)",
-          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/otvorene_postupak/2020/Poziv-za-podno%C5%A1enje-ponuda.PDF"
         },
         {
           "naziv": "-Конкурсна документација (21.05.2020)",
@@ -61,14 +49,6 @@
         {
           "naziv": "Одкука о додели уговора (24.06.2020)",
           "link": "dokumenti/arhiva/podaci/javne_nabavke/otvorene_postupak/2020/Odluka.o.dodel.-ugovora.odrzavanjeobjekta.2020.PDF"
-        },
-        {
-          "naziv": "Обавештење о закљученом уговору (16.07.2020)",
-          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/otvorene_postupak/2020/Obave%C5%A1tenje.o.zaklju%C4%8Denom.ugovoru.odr%C5%BEavanje.objekta.2020.PDF"
-        },
-        {
-          "naziv": "Позив за подношење понуда (24.04.2020)",
-          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/otvorene_postupak/2020/Poziv.za.podno%C5%A1enje.ponuda.laboratorija2020.pdf"
         },
         {
           "naziv": "-Конкурсна документација (24.04.2020)",
@@ -89,14 +69,6 @@
         {
           "naziv": "– Одлука о обустави поступка (16.06.20)",
           "link": "dokumenti/arhiva/podaci/javne_nabavke/otvorene_postupak/2020/Odluka.o.obustavi.postupka.za.partiju.br.5.laboratorija.2020.PDF"
-        },
-        {
-          "naziv": "Обавештење о закљученом уговору (16.06.2020)",
-          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/otvorene_postupak/2020/Obave%C5%A1tenje.o.zaklju%C4%8Denim.ugovorima.laboratorija.2020.PDF"
-        },
-        {
-          "naziv": "– Обавештење о обустави поступка (26.06.20)",
-          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/otvorene_postupak/2020/Obave%C5%A1tenje.o.obustavi.postupka.laboratorija.i.fizikala.26.06.2020.PDF"
         }
       ]
     }

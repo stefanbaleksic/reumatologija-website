@@ -13,6 +13,10 @@
       "tekst": "Архива пренета са старог сајта Института. Документи су у изворном облику."
     },
     {
+      "_block": "napomena",
+      "tekst": "9 докумената са старог сајта није пренето, јер више не постоје ни на старом сајту."
+    },
+    {
       "_block": "naslov",
       "tekst": "Остало",
       "nivo": "2",
@@ -25,10 +29,6 @@
         {
           "naziv": "-Одлука о додели уговора(02.10.18)",
           "link": "dokumenti/arhiva/podaci/javne_nabavke/pregovaracki.postupak/Odluka.o.dodeli.ugovora.rtg.PDF"
-        },
-        {
-          "naziv": "-Obaveštewe o zaključenim ugovorima(19.10.18)",
-          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/pregovaracki.postupak/Obave%C5%A1tenje_o_zaklju%C4%8Denom_ugovoru_rtg.PDF"
         }
       ]
     },
@@ -43,28 +43,12 @@
       "_block": "fajlovi",
       "stavke": [
         {
-          "naziv": "Обавештење о покретању преповарачког постуpка (28.10.2019)",
-          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/pregovaracki.postupak/2019/Obave%C5%A1tenje.o.pokretanju.pregovara%C4%8Dkog.postupka.panel.rendgen.PDF"
-        },
-        {
           "naziv": "Конкурсна документација (",
           "link": "dokumenti/arhiva/podaci/javne_nabavke/pregovaracki.postupak/2019/Konkursna.dokumentacija.panel.rendgen.doc"
         },
         {
-          "naziv": "28.10.2019",
-          "link": "https://www.reumatologija.org.rs/scripts/26%20juni%202018%20Obavestenje%20o%20pregovarackog%20postupka.pdf"
-        },
-        {
           "naziv": "-Одлука о додели уговора(06.11.19)",
           "link": "dokumenti/arhiva/podaci/javne_nabavke/male_vrednosti/2019/Odluka.o.dodeli.ugovora.fletpanel.PDF"
-        },
-        {
-          "naziv": "-Oбавештење o закљученим уговорима(22.11.19)",
-          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/pregovaracki.postupak/2019/Obave%C5%A1tenje.o.zaklju%C4%8Denom.ugovoru.fretpanel.PDF"
-        },
-        {
-          "naziv": "Обавештење о покретању преповарачког постуpка (24.09.2019)",
-          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/pregovaracki.postupak/2019/Obave%C5%A1tenje.o.pokretanju.pregovara%C4%8Dkog.postupka.radiologija.PDF"
         },
         {
           "naziv": "Конкурсна документација (",
@@ -75,24 +59,12 @@
           "link": "dokumenti/arhiva/podaci/javne_nabavke/pregovaracki.postupak/2019/Odluka.o.dodeli.ugovora.rendgen.PDF"
         },
         {
-          "naziv": "-Oбавештење o закљученим уговорима(25.10.19)",
-          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/pregovaracki.postupak/2019/Obave%C5%A1tenje.o.zaklju%C4%8Denom.ugovoru.rendgen.PDF"
-        },
-        {
-          "naziv": "Обавештење о покретању преповарачког постучка (31.07.2019)",
-          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/pregovaracki.postupak/2019/Obave%C5%A1tenje.o.pokretanju.postupka.nexBIT.PDF"
-        },
-        {
           "naziv": "Конкурсна документација (",
           "link": "dokumenti/arhiva/podaci/javne_nabavke/pregovaracki.postupak/2019/Konkursna.dokumentacija.nexBit.doc"
         },
         {
           "naziv": "-Одлука о додели уговора(12.08.19)",
           "link": "dokumenti/arhiva/podaci/javne_nabavke/pregovaracki.postupak/2019/Odluka.o.dodeli.ugovora.bitimpex.PDF"
-        },
-        {
-          "naziv": "-Oбавештење o zaključenim ugovorima(29.08.19)",
-          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/pregovaracki.postupak/2019/Obave%C5%A1tenje.o.zaklju%C4%8Denom.ugovoru.bitimpex.PDF"
         }
       ]
     },
@@ -106,10 +78,6 @@
     {
       "_block": "fajlovi",
       "stavke": [
-        {
-          "naziv": "Обавештење о покретању преповарачког постучка (20.09.2018)",
-          "link": "https://www.reumatologija.org.rs/podaci/javne_nabavke/pregovaracki.postupak/Obave%C5%A1tenje.o.pokretanju.pregovara%C4%8Dkog.postupka.PDF"
-        },
         {
           "naziv": "Конкурсна документација (20.09.2018)",
           "link": "dokumenti/arhiva/podaci/javne_nabavke/pregovaracki.postupak/Konkursna.dokumentacija.doc"

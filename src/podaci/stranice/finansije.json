@@ -8,6 +8,10 @@
   "oznake": [],
   "blokovi": [
     {
+      "_block": "napomena",
+      "tekst": "6 докумената са старог сајта није пренето, јер више не постоје ни на старом сајту."
+    },
+    {
       "_block": "naslov",
       "tekst": "Финансијски план",
       "nivo": "2",
@@ -192,10 +196,6 @@
           "link": "dokumenti/arhiva/podaci/finasijski_izvestaj/finasijskiplan/2020/FINANASIJSKI.PLAN.2020.xls"
         },
         {
-          "naziv": "I измена финансијског плана за 2020.",
-          "link": "http://reumatologija.org.rs/podaci/finasijski_izvestaj/finasijskiplan/2020/I.IZMENA.FINANASIJSKOG.PLANA.ZA .2020..xls"
-        },
-        {
           "naziv": "III измена финансијског плана за 2020.",
           "link": "dokumenti/arhiva/podaci/finasijski_izvestaj/finasijskiplan/2020/III.IZMENA.FI..PLANA.2020..xls"
         },
@@ -248,16 +248,8 @@
           "link": "dokumenti/arhiva/2021/12/Godisnji-2020.xlsx"
         },
         {
-          "naziv": "Завршни рачун за 2019.",
-          "link": "http://reumatologija.org.rs/podaci/finasijski_izvestaj/zavrsni/završni.2019..xls"
-        },
-        {
           "naziv": "Завршни рачун за 2018.",
           "link": "dokumenti/arhiva/podaci/finasijski_izvestaj/zavrsni/zavrsni2018.xls"
-        },
-        {
-          "naziv": "Завршни рачун за 2017.",
-          "link": "http://reumatologija.org.rs/podaci/finasijski_izvestaj/zavrsni/2017/ZAVRŠNI_RAČUN_ZA_2017.GODINU.xls"
         }
       ]
     },
@@ -282,18 +274,6 @@
         {
           "naziv": "Јануар–март 2021.",
           "link": "dokumenti/arhiva/2022/01/Periodicni-izvestaj-I-III-2021..xlsx"
-        },
-        {
-          "naziv": "Јануар–септембар 2020.",
-          "link": "http://reumatologija.org.rs/podaci/finasijski_izvestaj/periodicni/2020/Devetomesečni.finansijski.izveštaj.2020.xls"
-        },
-        {
-          "naziv": "Јануар–јун 2020.",
-          "link": "http://reumatologija.org.rs/podaci/finasijski_izvestaj/periodicni/2020/Šestomesečni.finansijski.izveštaj.2020.xls"
-        },
-        {
-          "naziv": "Јануар–март 2020.",
-          "link": "http://reumatologija.org.rs/podaci/finasijski_izvestaj/periodicni/2020/Tromesečni.finansijski.izveštaj.2020.xls"
         },
         {
           "naziv": "Јануар–децембар 2019.",
@@ -322,11 +302,7 @@
     },
     {
       "_block": "tekst",
-      "sadrzaj": "<p>Дневни извештаји о стању подрачуна објављивани су од маја 2021. до фебруара 2022. Архива (око 160 Excel фајлова) налази се на <a href=\"arhiva-dnevni-finansijski-izvestaji.html\">старом сајту</a>.</p>"
-    },
-    {
-      "_block": "napomena",
-      "tekst": "Нацрт: документи су још на старом сајту Института. Пре гашења старог сајта фајлове треба пренети на нови сајт."
+      "sadrzaj": "<p>Дневни извештаји о стању подрачуна објављивани су од маја 2021. до фебруара 2022. Сви извештаји су у <a href=\"arhiva-dnevni-finansijski-izvestaji.html\">архиви дневних извештаја</a>.</p>"
     }
   ],
   "bocno": [

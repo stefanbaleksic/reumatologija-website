@@ -13,6 +13,10 @@
       "tekst": "Архива пренета са старог сајта Института. Документи су у изворном облику."
     },
     {
+      "_block": "napomena",
+      "tekst": "7 докумената са старог сајта није пренето, јер више не постоје ни на старом сајту."
+    },
+    {
       "_block": "naslov",
       "tekst": "2026",
       "nivo": "2",
@@ -681,10 +685,6 @@
         {
           "naziv": "ОДЛУКА О ПОНИШТЕЊУ ДЕЛА ОГЛАСА (Објављено дана 23.02.2022)",
           "link": "dokumenti/arhiva/2022/02/PONISTENJE-DELA-OGLASA-OD-21.01..pdf"
-        },
-        {
-          "naziv": "ОДЛУКА О ИЗБОРУ КАНДИДАТА (Објављено дана 06.01.2022)",
-          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2022/01/%D0%9E%D0%B4%D0%BB%D1%83%D0%BA%D0%B0.jpg"
         }
       ]
     },
@@ -813,10 +813,6 @@
         {
           "naziv": "ОДЛУКА О ПОНИШТЕЊУ ДЕЛА ОГЛАСА (Објављено дана 27.04.2021)",
           "link": "dokumenti/arhiva/podaci/oglas/2021/odluka.ponistenje.27.04.2021.pdf"
-        },
-        {
-          "naziv": "ОДЛУКА О ИЗБОРУ КАНДИДАТА (Објављено дана 14.05.2021)",
-          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2021/05/%D0%9E%D0%94%D0%9B%D0%A3%D0%9A%D0%90-%D0%9E-%D0%9F%D0%9E%D0%9D%D0%98%D0%A8%D0%A2%D0%95%D0%8A%D0%A3-%D0%94%D0%95%D0%9B%D0%90-%D0%9E%D0%93%D0%9B%D0%90%D0%A1%D0%90-%D0%9E%D0%B1%D1%98%D0%B0%D0%B2%D1%99%D0%B5%D0%BD%D0%BE-%D0%B4%D0%B0%D0%BD%D0%B0-27.04.2021.pdf"
         },
         {
           "naziv": "ОГЛАС ЗА ПРИЈЕМ У РАДНИ ОДНОС ( Објављено дана 23.04.2021)",
@@ -1039,10 +1035,6 @@
           "link": "dokumenti/arhiva/podaci/oglas/2020/javnioglas09.03.2020.pdf"
         },
         {
-          "naziv": "ОДЛУКА О ПОНИШТЕЊУ ОГЛАСА(Објављено дана 28.02.2020)",
-          "link": "https://www.reumatologija.org.rs/podaci/oglas/2020/PONI%C5%A0TENJE.OGLASA.09.04.2020.PDF"
-        },
-        {
           "naziv": "ОГЛАС ЗА ПРИЈЕМ У РАДНИ ОДНОС ( Објављено дана 02.03.2020) –",
           "link": "dokumenti/arhiva/podaci/oglas/2020/OGLAS.02.03.2020.PDF"
         },
@@ -1065,10 +1057,6 @@
         {
           "naziv": "ОДЛУКА О ИЗБОРУ КАНДИДАТА (Објављено дана 28.02.2020)",
           "link": "dokumenti/arhiva/podaci/oglas/2020/ODLUKA.O.IZBORU.KANDIDATA28.02.2020.PDF"
-        },
-        {
-          "naziv": "ОДЛУКА О ПОНИШТЕЊУ ОГЛАСА(Објављено дана 28.02.2020)",
-          "link": "https://www.reumatologija.org.rs/podaci/oglas/2020/ODLUKA.O.PONI%C5%A0TENJU.DELA.OGLASA28.02.20.PDF"
         },
         {
           "naziv": "ОГЛАС ЗА ПРИЈЕМ У РАДНИ ОДНОС ( Објављено дана 21.01.2020) –",
@@ -1115,10 +1103,6 @@
           "link": "dokumenti/arhiva/podaci/oglas/2019/odluka.kandidata.19.11.2019.pdf"
         },
         {
-          "naziv": "ОГЛАС ЗА ПРИЈЕМ У РАДНИ ОДНОС ( Објављено дана 14.11.2019)",
-          "link": "https://www.reumatologija.org.rs/podaci/oglas/2019/Sprema%C4%8Dica.oglas.PDF"
-        },
-        {
           "naziv": "ОДЛУКА О ИЗБОРУ КАНДИДАТА (Објављено дана 28.11.2019)",
           "link": "dokumenti/arhiva/podaci/oglas/2019/oglas.14.11.2019.pdf"
         },
@@ -1129,14 +1113,6 @@
         {
           "naziv": "ОДЛУКА О ИЗБОРУ КАНДИДАТА (Објављено дана 03.12.2019)",
           "link": "dokumenti/arhiva/podaci/oglas/2019/13.11.2019.odluka.pdf"
-        },
-        {
-          "naziv": "ОГЛАС ЗА ПРИЈЕМ У РАДНИ ОДНОС ( Објављено дана 03.10.2019)",
-          "link": "https://www.reumatologija.org.rs/podaci/oglas/2019/OGLAS.%C5%A0EFAPOTEKE.PDF"
-        },
-        {
-          "naziv": "ОДЛУКА О ИЗБОРУ КАНДИДАТА (Објављено дана 23.10.2019)",
-          "link": "https://www.reumatologija.org.rs/podaci/oglas/2019/ODLUKA.O.IZBORU-%C5%A0EF.APOTEKE.oglas.PDF"
         },
         {
           "naziv": "ОГЛАС ЗА ПРИЈЕМ У РАДНИ ОДНОС ( Објављено дана 28.08.2019)",

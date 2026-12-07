@@ -13,6 +13,10 @@
       "tekst": "Архива пренета са старог сајта Института. Документи су у изворном облику."
     },
     {
+      "_block": "napomena",
+      "tekst": "1 документ са старог сајта није пренет, јер више не постоји ни на старом сајту."
+    },
+    {
       "_block": "naslov",
       "tekst": "Остало",
       "nivo": "2",
@@ -41,10 +45,6 @@
         {
           "naziv": "Број запослених и ангажованих лица, јун 2023",
           "link": "dokumenti/arhiva/2023/06/Struktura-zaposlenih-uz-PRM-na-dan-02.06.2023.docx"
-        },
-        {
-          "naziv": "Број запослених и ангажованих лица, април 2023",
-          "link": "https://www.reumatologija.org.rs/wp-content/uploads/2023/04/Struktura-zaposlenih-uz-PRM-na-dan-04.04.2023.docx"
         },
         {
           "naziv": "Број запослених и ангажованих лица, март 2023",

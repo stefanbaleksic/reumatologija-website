@@ -13,6 +13,10 @@
       "tekst": "Архива пренета са старог сајта Института. Документи су у изворном облику."
     },
     {
+      "_block": "napomena",
+      "tekst": "Два најстарија броја (Godiste 41 supplement 2, Godiste 41 supplement 1) су превелика за сајт (25 и 58 MB) и нису пренета; Институт треба да одлучи где ће бити објављена. "
+    },
+    {
       "_block": "naslov",
       "tekst": "Acta Rheumatologica Belgradensia:",
       "nivo": "2",
@@ -65,14 +69,6 @@
         {
           "naziv": "Godiste 42 supplement 1",
           "link": "dokumenti/arhiva/podaci/acta/acta42.2012.pdf"
-        },
-        {
-          "naziv": "Godiste 41 supplement 2",
-          "link": "https://www.reumatologija.org.rs/podaci/acta/acta_41.pdf"
-        },
-        {
-          "naziv": "Godiste 41 supplement 1",
-          "link": "https://www.reumatologija.org.rs/podaci/acta/ZBORNIK_RADOVA_KONGRESA_41.pdf"
         }
       ]
     }
