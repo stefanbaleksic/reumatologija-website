@@ -552,6 +552,29 @@ def blok_baner(b, _):
             f'<h2 id="h-{i}">{bogat(b.get("naslov"))}</h2><div class="prose">{bogat(b.get("tekst"))}</div></div>{dugme}</section>')
 
 
+def imena(tekst):
+    """Иницијал и презиме се не раздвајају на крају реда („Н. Дамјанов”)."""
+    return re.sub(r"(?<!\w)(\w\.) ", "\\1\u00a0", e(tekst))
+
+
+def blok_program(b, ctx):
+    """Програм скупа или курса: време, наслов и предавачи; паузе и председавајући као посебни редови."""
+    en = (ctx or {}).get("jezik") == "en"
+    redovi = []
+    for x in b.get("stavke", []):
+        vrsta = x.get("vrsta") or ""
+        if vrsta == "sesija":
+            redovi.append(f'<li class="program-sesija">{imena(x["naslov"])}</li>')
+            continue
+        vreme = (f'<span class="program-vreme mono">{e(x["vreme"])}</span>' if x.get("vreme")
+                 else '<span class="program-vreme" aria-hidden="true"></span>')
+        oznaka = (f'<span class="badge badge-info">{"Workshop" if en else "Радионица"}</span>' if vrsta == "radionica" else "")
+        opis = f'<p>{imena(x["opis"])}</p>' if x.get("opis") else ""
+        redovi.append(f'<li class="program-red{" program-pauza" if vrsta == "pauza" else ""}">{vreme}'
+                      f'<div><strong>{e(x["naslov"])}</strong>{oznaka}{opis}</div></li>')
+    return '<ol class="program">' + "".join(redovi) + "</ol>"
+
+
 def blok_html(b, _):
     return bogat(b.get("kod"))
 
@@ -561,6 +584,7 @@ BLOKOVI = {
     "upozorenje": blok_upozorenje, "provera": blok_provera, "lista": blok_lista, "koraci": blok_koraci,
     "kartice": blok_kartice, "telefoni": blok_telefoni, "sluzbe": blok_sluzbe, "brojke": blok_brojke,
     "fajlovi": blok_fajlovi, "slucaj": blok_slucaj, "pitanja": blok_pitanja, "html": blok_html, "baner": blok_baner,
+    "program": blok_program,
 }
 
 

@@ -155,6 +155,258 @@
     },
     {
       "_block": "naslov",
+      "tekst": "Musculoskeletal ultrasound course 2026",
+      "nivo": "2",
+      "id": "msus",
+      "u_sadrzaju": "Ultrasound course"
+    },
+    {
+      "_block": "tekst",
+      "sadrzaj": "<p><em>Musculoskeletal Ultrasound in Rheumatology: Basic Course</em>, EULAR-endorsed, was held in Belgrade from 22 to 24 October 2026. Each anatomical region is introduced by a short lecture and a live demonstration, followed by a hands-on workshop with tutors. The programme in Serbian is on the page <a href=\"msus-2026-program.html\" lang=\"sr-Cyrl\">Програм курса</a>.</p>"
+    },
+    {
+      "_block": "naslov",
+      "tekst": "Thursday, 22 October 2026",
+      "nivo": "3",
+      "id": "msus-dan-1"
+    },
+    {
+      "_block": "program",
+      "stavke": [
+        {
+          "vreme": "10:00–12:00",
+          "naslov": "Registration",
+          "vrsta": "pauza"
+        },
+        {
+          "vreme": "12:00–12:15",
+          "naslov": "Introduction",
+          "opis": "B. Barać, A. Iagnocco"
+        },
+        {
+          "vreme": "12:15–13:00",
+          "naslov": "Entry test",
+          "opis": "N. Damjanov"
+        },
+        {
+          "naslov": "Chair: N. Damjanov, B. Barać",
+          "vrsta": "sesija"
+        },
+        {
+          "vreme": "13:00–13:30",
+          "naslov": "Ultrasound in rheumatology: why?",
+          "opis": "N. Damjanov"
+        },
+        {
+          "vreme": "13:30–14:00",
+          "naslov": "Sonographic pattern of musculoskeletal tissues and correlations with anatomy and histology",
+          "opis": "P. Balint"
+        },
+        {
+          "vreme": "14:00–14:45",
+          "naslov": "Ultrasound pathologies and elementary lesions in RMDs",
+          "opis": "A. Iagnocco"
+        },
+        {
+          "vreme": "14:45–15:15",
+          "naslov": "Which ultrasound equipment to use for RMDs",
+          "opis": "B. Barać"
+        },
+        {
+          "vreme": "15:15–15:45",
+          "naslov": "Coffee break",
+          "vrsta": "pauza"
+        },
+        {
+          "vreme": "15:45–17:00",
+          "naslov": "How to use and optimise the settings of the ultrasound equipment",
+          "opis": "Faculty and tutors: A. Iagnocco, P. Balint, M. Basarić, V. Skakić, S. Prodanović, M. Grujić",
+          "vrsta": "radionica"
+        },
+        {
+          "naslov": "Chair: M. Micu, N. Damjanov",
+          "vrsta": "sesija"
+        },
+        {
+          "vreme": "17:00–17:40",
+          "naslov": "Ultrasound of the hip: normal findings and basic ultrasound pathology",
+          "opis": "Lecture: M. Micu (20 min) and live demo: N. Damjanov (15 min, 2 screens)"
+        },
+        {
+          "vreme": "17:40–19:10",
+          "naslov": "How to perform an ultrasound examination of the hip (healthy subjects and patients with hip pathology)",
+          "opis": "Faculty and tutors: N. Damjanov, M. Micu, V. Vlad, G. Giokis, M. Grujić, M. Basarić",
+          "vrsta": "radionica"
+        }
+      ]
+    },
+    {
+      "_block": "naslov",
+      "tekst": "Friday, 23 October 2026",
+      "nivo": "3",
+      "id": "msus-dan-2"
+    },
+    {
+      "_block": "program",
+      "stavke": [
+        {
+          "naslov": "Chair: V. Vlad, G. Giokis",
+          "vrsta": "sesija"
+        },
+        {
+          "vreme": "08:30–09:05",
+          "naslov": "Ultrasound of the knee: normal findings and basic ultrasound pathology",
+          "opis": "Lecture: V. Vlad (20 min) and live demo: G. Giokis (15 min, 2 screens)"
+        },
+        {
+          "vreme": "09:05–10:30",
+          "naslov": "How to perform an ultrasound examination of the knee (healthy subjects and patients with knee pathology)",
+          "opis": "Faculty and tutors: V. Vlad, G. Giokis, N. Damjanov, M. Micu, V. Skakić, M. Basarić",
+          "vrsta": "radionica"
+        },
+        {
+          "vreme": "10:30–10:50",
+          "naslov": "Coffee break",
+          "vrsta": "pauza"
+        },
+        {
+          "naslov": "Chair: G. Radunović, P. Mandl",
+          "vrsta": "sesija"
+        },
+        {
+          "vreme": "10:50–11:25",
+          "naslov": "Ultrasound of the ankle and foot: normal findings and basic ultrasound pathology",
+          "opis": "Lecture: G. Radunović (20 min) and live demo: P. Mandl (15 min, 2 screens)"
+        },
+        {
+          "vreme": "11:25–12:45",
+          "naslov": "How to perform an ultrasound examination of the ankle and foot (healthy subjects and patients with ankle and foot pathology)",
+          "opis": "Faculty and tutors: P. Mandl, S. Prodanović, A. Iagnocco, P. Balint, B. Barać, M. Grujić",
+          "vrsta": "radionica"
+        },
+        {
+          "vreme": "12:45–13:45",
+          "naslov": "Lunch",
+          "vrsta": "pauza"
+        },
+        {
+          "naslov": "Chair: P. Mandl, V. Vlad",
+          "vrsta": "sesija"
+        },
+        {
+          "vreme": "13:45–14:20",
+          "naslov": "Ultrasound of the shoulder: normal findings and basic ultrasound pathology",
+          "opis": "Lecture: G. Giokis (20 min) and live demo: V. Vlad (15 min, 2 screens)"
+        },
+        {
+          "vreme": "14:20–15:50",
+          "naslov": "How to perform an ultrasound examination of the shoulder (healthy subjects and patients with shoulder pathology)",
+          "opis": "Faculty and tutors: G. Giokis, V. Vlad, P. Mandl, M. Basarić, B. Barać, M. Grujić",
+          "vrsta": "radionica"
+        },
+        {
+          "naslov": "Chair: M. Micu, M. Basarić",
+          "vrsta": "sesija"
+        },
+        {
+          "vreme": "15:50–16:25",
+          "naslov": "Ultrasound of the elbow: normal findings and basic ultrasound pathology",
+          "opis": "Lecture: P. Mandl (20 min) and live demo: M. Micu (15 min, 2 screens)"
+        },
+        {
+          "vreme": "16:25–16:50",
+          "naslov": "Coffee break",
+          "vrsta": "pauza"
+        },
+        {
+          "vreme": "16:50–18:00",
+          "naslov": "How to perform an ultrasound examination of the elbow (healthy subjects and patients with elbow pathology)",
+          "opis": "Faculty and tutors: N. Damjanov, M. Micu, P. Mandl, S. Prodanović, A. Iagnocco, M. Grujić",
+          "vrsta": "radionica"
+        },
+        {
+          "naslov": "Chair: A. Iagnocco, V. Skakić",
+          "vrsta": "sesija"
+        },
+        {
+          "vreme": "18:00–18:35",
+          "naslov": "Ultrasound of the hand and wrist: normal findings and basic ultrasound pathology",
+          "opis": "Lecture: A. Iagnocco (20 min) and live demo: P. Balint (15 min, 2 screens)"
+        },
+        {
+          "vreme": "18:35–20:00",
+          "naslov": "How to perform an ultrasound examination of the hand and wrist (healthy subjects and patients with hand and wrist pathology)",
+          "opis": "Faculty and tutors: A. Iagnocco, P. Balint, G. Giokis, V. Vlad, P. Mandl, V. Skakić",
+          "vrsta": "radionica"
+        },
+        {
+          "vreme": "20:30",
+          "naslov": "Dinner",
+          "vrsta": "pauza"
+        }
+      ]
+    },
+    {
+      "_block": "naslov",
+      "tekst": "Saturday, 24 October 2026",
+      "nivo": "3",
+      "id": "msus-dan-3"
+    },
+    {
+      "_block": "program",
+      "stavke": [
+        {
+          "naslov": "Chair: P. Balint, V. Skakić",
+          "vrsta": "sesija"
+        },
+        {
+          "vreme": "09:00–09:30",
+          "naslov": "Basic sonographic-guided procedures",
+          "opis": "N. Damjanov"
+        },
+        {
+          "vreme": "09:30–09:50",
+          "naslov": "B-mode artefacts in musculoskeletal ultrasound",
+          "opis": "V. Skakić"
+        },
+        {
+          "vreme": "09:50–10:05",
+          "naslov": "Ultrasound report",
+          "opis": "S. Prodanović"
+        },
+        {
+          "vreme": "10:05–10:30",
+          "naslov": "Coffee break",
+          "vrsta": "pauza"
+        },
+        {
+          "naslov": "Chair: P. Balint, V. Skakić",
+          "vrsta": "sesija"
+        },
+        {
+          "vreme": "10:30–11:30",
+          "naslov": "Interactive discussion on normal and pathological ultrasound images",
+          "opis": "N. Damjanov, A. Iagnocco"
+        },
+        {
+          "vreme": "11:30–13:00",
+          "naslov": "Supervised hands-on scanning of patients with different rheumatic diseases",
+          "opis": "Faculty and tutors: N. Damjanov, A. Iagnocco, P. Balint, V. Skakić, S. Prodanović, M. Micu",
+          "vrsta": "radionica"
+        },
+        {
+          "vreme": "13:00–13:45",
+          "naslov": "Exit test"
+        },
+        {
+          "vreme": "13:45–14:00",
+          "naslov": "Closing remarks",
+          "opis": "B. Barać, A. Iagnocco"
+        }
+      ]
+    },
+    {
+      "_block": "naslov",
       "tekst": "Contact",
       "nivo": "2",
       "id": "contact",

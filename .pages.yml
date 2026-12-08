@@ -289,6 +289,27 @@ components:
         fields:
           - { name: tekst, component: kratak-html }
 
+  b-program:
+    label: Програм скупа или курса (сатница)
+    fields:
+      - name: stavke
+        label: Ставке програма
+        type: object
+        list: true
+        fields:
+          - { name: vreme, label: 'Време (нпр. 09:00–09:30)', type: string }
+          - { name: naslov, label: 'Наслов (предавање, пауза или „Председавају: …”)', type: string, required: true }
+          - { name: opis, label: 'Предавачи или опис', type: string }
+          - name: vrsta
+            label: Врста
+            type: select
+            options:
+              values:
+                - { value: '', label: Предавање }
+                - { value: radionica, label: Радионица }
+                - { value: pauza, label: Пауза }
+                - { value: sesija, label: 'Председавају (наслов сесије)' }
+
   b-pitanja:
     label: Питања и одговори (отварају се кликом)
     fields:
@@ -483,6 +504,7 @@ content:
               - { name: pitanja, component: b-pitanja }
               - { name: html, component: b-html }
               - { name: baner, component: b-baner }
+              - { name: program, component: b-program }
           - name: bocno
             label: Бочна колона
             type: block

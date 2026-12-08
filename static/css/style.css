@@ -374,6 +374,18 @@ html:not(.js) .nav-toggle{display:none!important}
 .timeline li::before{content:"";position:absolute;left:-7px;top:.35rem;width:12px;height:12px;border-radius:50%;background:var(--brand-red);border:2px solid var(--bg-default)}
 .timeline .godina{display:block;font-weight:700;color:var(--text-strong)}
 .timeline p{margin:var(--sp-1) 0 0;color:var(--text-subtle);max-width:65ch}
+/* Програм курса: време лево, наслов и предавачи десно; на телефону време изнад наслова */
+.program{list-style:none;margin:0 0 var(--sp-6);padding:0;border:1px solid var(--border-default);border-radius:var(--radius-lg);overflow:hidden}
+.program > li + li{border-top:1px solid var(--border-default)}
+.program-red{display:grid;grid-template-columns:7.5rem 1fr;gap:var(--sp-1) var(--sp-4);padding:var(--sp-3) var(--sp-4);background:var(--bg-default)}
+.program-vreme{color:var(--text-strong);font-weight:600;white-space:nowrap}
+.program-red strong{color:var(--text-strong);font-weight:600}
+.program-red .badge{margin-left:var(--sp-2);vertical-align:2px}
+.program-red p{margin:var(--sp-1) 0 0;color:var(--text-subtle);max-width:65ch}
+.program-pauza{background:var(--bg-subtle)}
+.program-pauza strong{color:var(--text-subtle);font-weight:500}
+.program-sesija{padding:var(--sp-2) var(--sp-4);background:var(--bg-strong);color:var(--text-default);font-size:var(--fs-sm);font-weight:600}
+@media (max-width:40rem){.program-red{grid-template-columns:1fr}}
 .brojke{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-3);margin:0}
 .brojke div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:var(--sp-1);padding:var(--sp-4);border-radius:var(--radius-lg);background:var(--bg-subtle);border:1px solid var(--border-default)}
 .brojke dd{margin:0;font-size:var(--fs-2xl);font-weight:700;color:var(--text-accent);font-variant-numeric:tabular-nums}
