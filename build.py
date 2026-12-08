@@ -690,12 +690,168 @@ def blok_html(b, _):
     return bogat(b.get("kod"))
 
 
+
+# ------------------------------------------------------------------ биолошки и циљани лекови (src/podaci/lekovi)
+# Сваки лек је један JSON фајл; страница је lek-<slug>.html. Списак на „Биолошко лечење“ прави блок `lekovi`,
+# а везе са болестима блок `lekovi_za_bolest` (на страници „Реуматске болести од А до Ш“).
+LEK_GRUPE = {
+    "tnf": ("Инхибитори TNF-α", "Блокирају фактор некрозе тумора алфа, главну беланчевину запаљења.", "stit"),
+    "il6": ("Инхибитор интерлеукина 6", "Блокира рецептор за IL-6.", "stit"),
+    "cd20": ("Лек против Б-лимфоцита (анти-CD20)", "Уклања Б-лимфоците који стварају антитела.", "stit"),
+    "il17": ("Инхибитори интерлеукина 17", "Блокирају IL-17A, важан код спондилоартритиса и псоријазе.", "stit"),
+    "il23": ("Инхибитор интерлеукина 23", "Блокира IL-23, важан код псоријазе и псоријазног артритиса.", "stit"),
+    "jak": ("Циљани синтетски лекови: инхибитори JAK", "Таблете које коче Јанус киназе унутар ћелије. Нису биолошки лекови, али се уводе и прате на исти начин.", "lek"),
+}
+LEK_PRIMENA = {
+    "injekcija": ("Инјекција под кожу", "spric"),
+    "infuzija": ("Инфузија у дневној болници", "infuzija"),
+    "infuzija-injekcija": ("Инфузија или инјекција под кожу", "infuzija"),
+    "tableta": ("Таблета", "lek"),
+}
+BOLESTI_LEKOVA = {
+    "ra": ("Реуматоидни артритис", "reumatske-bolesti.html#reumatoidni-artritis"),
+    "as": ("Анкилозирајући спондилитис", "reumatske-bolesti.html#ankilozirajuci-spondilitis"),
+    "psa": ("Псоријазни артритис", "reumatske-bolesti.html#psorijazni-artritis"),
+    "jia": ("Јувенилни идиопатски артритис", "reumatske-bolesti.html#juvenilni-artritis"),
+    "sjia": ("Системски облик јувенилног идиопатског артритиса", "reumatske-bolesti.html#juvenilni-artritis"),
+    "still": ("Стилова болест одраслих", ""),
+}
+
+
+def ucitaj_lekove():
+    fold = os.path.join(PODACI, "lekovi")
+    if not os.path.isdir(fold):
+        return []
+    lekovi = []
+    for ime in sorted(os.listdir(fold)):
+        if ime.endswith(".json"):
+            lek_ = ucitaj("lekovi", ime)
+            lek_["slug"] = lek_.get("slug") or ime[:-5]
+            lekovi.append(lek_)
+    red = list(LEK_GRUPE)
+    return sorted(lekovi, key=lambda x: (red.index(x["grupa"]) if x.get("grupa") in red else 99, x["naziv"]))
+
+
+def lek_link(lek_):
+    return f'lek-{lek_["slug"]}.html'
+
+
+def lek_kartice(lekovi):
+    stavke = []
+    for x in lekovi:
+        primena = LEK_PRIMENA.get(x.get("primena"), ("", "lek"))
+        imena = [i.strip() for i in (x.get("zasticena") or "").split(",") if i.strip()]
+        opis = ", ".join(imena[:2]) + (" и други" if len(imena) > 2 else "")
+        stavke.append({"naslov": x["naziv"], "opis": " · ".join(t for t in (opis, primena[0]) if t),
+                       "link": lek_link(x), "ikona": primena[1]})
+    return blok_kartice({"stavke": stavke}, None)
+
+
+def blok_lekovi(b, _):
+    lekovi = ucitaj_lekove()
+    delovi = []
+    for kljuc, (naziv, opis, ik) in LEK_GRUPE.items():
+        grupa = [x for x in lekovi if x.get("grupa") == kljuc]
+        if not grupa:
+            continue
+        delovi.append(f'<section class="lek-grupa" aria-labelledby="grupa-{kljuc}">'
+                      + blok_naslov({"tekst": naziv, "nivo": "3", "id": f"grupa-{kljuc}"}, None)
+                      + f'<p class="body lek-grupa-opis">{e(opis)}</p>' + lek_kartice(grupa) + "</section>")
+    if b.get("po_bolestima", True):
+        redovi = []
+        for kljuc, (bolest, link) in BOLESTI_LEKOVA.items():
+            za = [x for x in lekovi if any(y.get("bolest") == kljuc for y in x.get("bolesti", []))]
+            if not za:
+                continue
+            ime = f'<a href="{e(link)}">{e(bolest)}</a>' if link else e(bolest)
+            redovi.append(f'<tr><th scope="row">{ime}</th><td>'
+                          + ", ".join(f'<a href="{lek_link(x)}">{e(x["naziv"])}</a>' for x in za) + "</td></tr>")
+        if redovi:
+            delovi.append(blok_naslov({"tekst": "Лекови по болестима", "nivo": "3", "id": "po-bolestima"}, None))
+            delovi.append('<div class="tabela-omot"><table class="tabela lek-tabela"><caption class="sr-only">Лекови по болестима</caption>'
+                          '<thead><tr><th scope="col">Болест</th><th scope="col">Лекови</th></tr></thead><tbody>'
+                          + "".join(redovi) + "</tbody></table></div>")
+    return "\n".join(delovi)
+
+
+def blok_lekovi_za_bolest(b, _):
+    kljuc = b.get("bolest")
+    za = [x for x in ucitaj_lekove() if any(y.get("bolest") == kljuc for y in x.get("bolesti", []))]
+    if not za:
+        return ""
+    return (f'<p class="body lekovi-za-bolest">{ikona_odeljenja("spric", "lekovi-ikona")}<span><strong>Биолошки и циљани лекови:</strong> '
+            + ", ".join(f'<a href="{lek_link(x)}">{e(x["naziv"])}</a>' for x in za)
+            + '. <a href="biolosko-lecenje.html#lekovi">О биолошком лечењу</a></span></p>')
+
+
+def stranica_lek(x, lekovi):
+    grupa = LEK_GRUPE.get(x.get("grupa"), ("", "", "lek"))
+    primena = LEK_PRIMENA.get(x.get("primena"), ("", "lek"))
+    bolesti = []
+    for y in x.get("bolesti", []):
+        naziv, link = BOLESTI_LEKOVA.get(y.get("bolest"), (y.get("bolest"), ""))
+        bolesti.append({"tekst": f'<a href="{link}">{naziv}</a>' if link else naziv})
+    podaci = [("Генеричко име", f'{e(x["naziv"])} <span lang="sr-Latn">({e(x.get("inn"))})</span>'),
+              ("Заштићена имена у Србији", f'<span lang="sr-Latn">{e(x.get("zasticena"))}</span>'),
+              ("Група", f'<a href="biolosko-lecenje.html#grupa-{e(x.get("grupa"))}">{e(grupa[0])}</a>'),
+              ("Начин примене", e(primena[0])),
+              ("На Институту", bogat((x.get("institut") or "").replace("треба потврдити.", "").rstrip(": ")
+                                     + ' <span class="badge badge-warning">треба потврдити</span>'))]
+    dl = '<dl class="lek-podaci">' + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in podaci if v) + "</dl>"
+    blokovi = [
+        {"_block": "upozorenje", "vrsta": "upozorenje", "naslov": "",
+         "tekst": "<strong>Нацрт: текст треба да прегледа лекар Института.</strong> Ово је општа информација за пацијенте, састављена из јавних извора. "
+                  "Не замењује савет вашег реуматолога ни упутство које добијате уз лек."},
+        {"_block": "html", "kod": dl},
+        {"_block": "naslov", "tekst": "Када се примењује", "nivo": "2", "id": "indikacije", "u_sadrzaju": "Када се примењује", "ikona": "nalazi"},
+        {"_block": "lista", "uvod": "Према Листи лекова Републичког фонда за здравствено осигурање (Листа Ц), за реуматолошке болести:", "stavke": bolesti},
+        {"_block": "tekst", "sadrzaj": "<p>Лек се уводи када болест остаје активна упркос уобичајеним лековима, на предлог реуматолога и уз одобрење Комисије РФЗО. "
+                                       "<a href=\"biolosko-lecenje.html#uvodjenje\">Како се уводи биолошка терапија</a>.</p>"},
+        {"_block": "naslov", "tekst": "Како делује", "nivo": "2", "id": "kako-deluje", "u_sadrzaju": "Како делује", "ikona": grupa[2]},
+        {"_block": "tekst", "sadrzaj": x.get("kako_deluje", "")},
+        {"_block": "naslov", "tekst": "Како се прима", "nivo": "2", "id": "primena", "u_sadrzaju": "Како се прима", "ikona": primena[1]},
+        {"_block": "tekst", "sadrzaj": x.get("nacin_primene", "") + "<p>Тачну дозу и размак између доза одређује ваш реуматолог.</p>"},
+        {"_block": "naslov", "tekst": "Контроле", "nivo": "2", "id": "kontrole", "u_sadrzaju": "Контроле", "ikona": "pracenje"},
+        {"_block": "tekst", "sadrzaj": x.get("kontrole", "")},
+        {"_block": "naslov", "tekst": "Честа нежељена дејства", "nivo": "2", "id": "nezeljena-dejstva", "u_sadrzaju": "Нежељена дејства", "ikona": "beleska"},
+        {"_block": "lista", "stavke": x.get("nezeljena", [])},
+        {"_block": "tekst", "sadrzaj": "<p>Списак није потпун. Сва нежељена дејства су у упутству за пацијента које се налази у паковању лека. "
+                                       "Нежељено дејство можете пријавити и сами, Агенцији за лекове и медицинска средства Србије (АЛИМС).</p>"},
+        {"_block": "naslov", "tekst": "Инфекције и вакцине", "nivo": "2", "id": "infekcije", "u_sadrzaju": "Инфекције и вакцине", "ikona": "stit"},
+        {"_block": "tekst", "sadrzaj": x.get("infekcije", "")},
+    ]
+    if x.get("napomene"):
+        blokovi += [{"_block": "naslov", "tekst": "Трудноћа и друге напомене", "nivo": "2", "id": "napomene", "u_sadrzaju": "Напомене", "ikona": "srce"},
+                    {"_block": "tekst", "sadrzaj": x["napomene"]}]
+    blokovi.append({"_block": "upozorenje", "vrsta": "hitno", "naslov": "Одмах потражите помоћ",
+                    "tekst": "ако после дозе отежано дишете, оток лица или грла, јак осип или вртоглавица: позовите 194 или идите у најближу хитну службу."})
+    isti = [y for y in lekovi if y.get("grupa") == x.get("grupa") and y["slug"] != x["slug"]]
+    bocno = [{"_block": "sadrzaj", "naslov": "На овој страници"},
+             {"_block": "okvir", "naslov": "Сажетак карактеристика лека",
+              "tekst": "Званично упутство за пацијента и сажетак карактеристика лека налазе се у регистру лекова АЛИМС. Потражите лек по заштићеном имену.",
+              "dugme_tekst": "Регистар лекова АЛИМС", "dugme_link": x.get("alims") or "https://www.alims.gov.rs/humani-lekovi/pretrazivanje-humanih-lekova/"}]
+    if isti:
+        bocno.append({"_block": "okvir", "naslov": "Други лекови из исте групе",
+                      "lista": [{"tekst": f'<a href="{lek_link(y)}">{y["naziv"]}</a>'} for y in isti],
+                      "dugme_tekst": "Сви лекови", "dugme_link": "biolosko-lecenje.html#lekovi"})
+    bocno += [{"_block": "okvir", "naslov": "Служба за биолошку терапију", "tekst": "Амбуланта 13, разговори са пацијентима од 12:00 до 14:00 часова.",
+               "telefon": "011/3600-913"},
+              {"_block": "okvir", "naslov": "Преузимање лека", "tekst": "Ко може да преузме терапију и шта треба донети.",
+               "dugme_tekst": "Преузимање биолошке терапије", "dugme_link": "bioloska-terapija.html"}]
+    s = {"naslov": x["naziv"], "nadnaslov": "Циљани синтетски лек" if x.get("grupa") == "jak" else "Биолошки лек", "putanja": "Биолошко лечење", "putanja_link": "biolosko-lecenje.html",
+         "uvod": f'{x["naziv"]} ({x.get("zasticena")}): како делује, како се прима, контроле и шта треба да знате док га примате.',
+         "opis": f'{x["naziv"]} ({x.get("zasticena")}) у лечењу реуматских болести: примена, контроле, нежељена дејства, вакцине.',
+         "oznake": [{"tekst": "Нацрт", "istaknuto": True}, {"tekst": primena[0]}],
+         "blokovi": blokovi, "bocno": bocno, "_izvor": f"src/podaci/lekovi/{x['slug']}.json"}
+    return stranica_iz_blokova(f'lek-{x["slug"]}', s)
+
+
 BLOKOVI = {
     "naslov": blok_naslov, "tekst": blok_tekst, "ukratko": blok_ukratko, "napomena": blok_napomena,
     "upozorenje": blok_upozorenje, "provera": blok_provera, "lista": blok_lista, "koraci": blok_koraci,
     "kartice": blok_kartice, "telefoni": blok_telefoni, "sluzbe": blok_sluzbe, "brojke": blok_brojke,
     "fajlovi": blok_fajlovi, "slucaj": blok_slucaj, "pitanja": blok_pitanja, "html": blok_html, "baner": blok_baner,
-    "program": blok_program,
+    "program": blok_program, "lekovi": blok_lekovi, "lekovi_za_bolest": blok_lekovi_za_bolest,
 }
 
 
@@ -762,7 +918,7 @@ def stranica_iz_blokova(ime, s):
     else:
         putanja = ""
     en = s.get("jezik") == "en"
-    izmena = datum_izmene(f"src/podaci/stranice/{ime}.json")
+    izmena = datum_izmene(s.get("_izvor") or f"src/podaci/stranice/{ime}.json")
     azurirano = (f'<p class="azurirano">{"Updated" if en else "Ажурирано"}: <time datetime="{izmena}">'
                  f'{datum_en(izmena) if en else datum_tekst(izmena)}</time></p>') if izmena else ""
     stampaj = (f'<button type="button" class="btn btn-default btn-stampa" data-stampaj hidden>{ikona("doc")}'
@@ -1347,6 +1503,11 @@ def main():
             slug = ime[:-5]
             zapisi(slug + ".html", stranica_iz_blokova(slug, ucitaj("stranice", ime)))
             strane.append(slug + ".html")
+
+    lekovi = ucitaj_lekove()
+    for x in lekovi:
+        zapisi(lek_link(x), stranica_lek(x, lekovi))
+        strane.append(lek_link(x))
 
     zapisi("pretraga.html", stranica_pretraga())
     strane.append("pretraga.html")
