@@ -59,7 +59,7 @@ def proveri_linkove():
             if href.startswith(("http:", "https:", "mailto:", "tel:")):
                 continue
             putanja, _, sidro = href.partition("#")
-            cilj = urllib.parse.unquote(putanja) or ime
+            cilj = urllib.parse.unquote(putanja).lstrip("/") or ime   # /vesti.xml: од корена сајта
             if cilj not in strane and not os.path.exists(os.path.join(DIST, cilj)):
                 greske.append(f"{ime}: мртав линк {href}")
             elif sidro and cilj in strane and sidro not in strane[cilj].idovi:

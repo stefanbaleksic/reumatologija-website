@@ -33,6 +33,9 @@ jobs:
       SAJT_ADRESA: https://reumatologija.stefanbaleksic.com
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0       # историја commit-ова: датум „Ажурирано” на страницама долази из git log-а
+          filter: blob:none    # без старих верзија фајлова (PDF-ови), само commit-ови
 
       - uses: actions/setup-python@v5
         with:
