@@ -64,6 +64,7 @@
       { "tekst": "Ручни фрижидер или термо торбу" }
     ] },
     { "_block": "okvir", "naslov": "Званични документ", "tekst": "Скенирано и потписано обавештење, 2 стране.", "dugme_tekst": "Преузми PDF (224 KB)", "dugme_link": "dokumenti/arhiva/2026/08/OBAVESTENjE-O-NACINU-PREUZIMANjA-BIOLOSKE-TERAPIJE.pdf" },
+    { "_block": "okvir", "naslov": "О биолошком лечењу", "tekst": "Како се терапија уводи и прати и који се лекови примењују.", "dugme_tekst": "Биолошко лечење и лекови", "dugme_link": "biolosko-lecenje.html" },
     { "_block": "okvir", "naslov": "Служба за биолошку терапију", "tekst": "Амбуланта 13, разговори са пацијентима од 12:00 до 14:00 часова.", "telefon": "011/3600-913" },
     { "_block": "okvir", "naslov": "Имате питање?", "tekst": "Служба за пацијенте, од 10:00 до 12:00 часова.", "telefon": "011/3600-891", "email": "info.pacijenti@reumatologija.org.rs" }
   ]

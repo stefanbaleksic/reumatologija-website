@@ -298,6 +298,26 @@ components:
         fields:
           - { name: tekst, component: kratak-html }
 
+  b-lekovi:
+    label: Списак лекова (прави се сам из „Лекови“)
+    fields:
+      - { name: po_bolestima, label: 'Прикажи и табелу „Лекови по болестима”', type: boolean, default: true }
+
+  b-lekovi-za-bolest:
+    label: Лекови за болест (линкови, праве се сами из „Лекови“)
+    fields:
+      - name: bolest
+        label: Болест
+        type: select
+        options: &bolesti-lekova
+          values:
+            - { value: ra, label: Реуматоидни артритис }
+            - { value: as, label: Анкилозирајући спондилитис }
+            - { value: psa, label: Псоријазни артритис }
+            - { value: jia, label: Јувенилни идиопатски артритис }
+            - { value: sjia, label: Системски облик ЈИА }
+            - { value: still, label: Стилова болест одраслих }
+
   b-program:
     label: Програм скупа или курса (сатница)
     fields:
@@ -518,6 +538,8 @@ content:
               - { name: html, component: b-html }
               - { name: baner, component: b-baner }
               - { name: program, component: b-program }
+              - { name: lekovi, component: b-lekovi }
+              - { name: lekovi_za_bolest, component: b-lekovi-za-bolest }
           - name: bocno
             label: Бочна колона
             type: block
@@ -803,6 +825,65 @@ content:
         path: src/podaci/stranice/interna-akta.json
         format: json
         fields: *polja-stranice
+
+  - name: lekovi
+    label: Лекови (биолошки и циљани)
+    type: collection
+    path: src/podaci/lekovi
+    format: json
+    filename: '{fields.slug}.json'
+    subfolders: false
+    view:
+      fields: [naziv, grupa, zasticena]
+      primary: naziv
+      sort: [naziv]
+      search: [naziv, zasticena]
+    fields:
+      - { name: naziv, label: 'Генеричко име (ћирилица, нпр. Адалимумаб)', type: string, required: true }
+      - { name: slug, label: 'Адреса (латиница, нпр. adalimumab → lek-adalimumab.html)', type: string, required: true }
+      - { name: inn, label: 'Међународно име (латиница, нпр. adalimumab)', type: string }
+      - name: grupa
+        label: Група
+        type: select
+        required: true
+        options:
+          values:
+            - { value: tnf, label: Инхибитори TNF-α }
+            - { value: il6, label: Инхибитор интерлеукина 6 }
+            - { value: cd20, label: Анти-CD20 }
+            - { value: il17, label: Инхибитори интерлеукина 17 }
+            - { value: il23, label: Инхибитор интерлеукина 23 }
+            - { value: jak, label: 'Циљани синтетски: инхибитори JAK' }
+      - name: primena
+        label: Начин примене
+        type: select
+        required: true
+        options:
+          values:
+            - { value: injekcija, label: Инјекција под кожу }
+            - { value: infuzija, label: Инфузија у дневној болници }
+            - { value: infuzija-injekcija, label: Инфузија или инјекција под кожу }
+            - { value: tableta, label: Таблета }
+      - { name: zasticena, label: 'Заштићена имена у Србији (одвојена зарезом)', type: string }
+      - { name: institut, label: 'Да ли се примењује на Институту (кратко)', type: text }
+      - name: bolesti
+        label: Болести (према Листи лекова РФЗО)
+        type: object
+        list: true
+        fields:
+          - { name: bolest, label: Болест, type: select, options: *bolesti-lekova }
+      - { name: kako_deluje, label: Како делује, component: bogat-tekst }
+      - { name: nacin_primene, label: Како се прима, component: bogat-tekst }
+      - { name: kontrole, label: Контроле, component: bogat-tekst }
+      - name: nezeljena
+        label: Честа нежељена дејства
+        type: object
+        list: true
+        fields:
+          - { name: tekst, label: Текст, type: string }
+      - { name: infekcije, label: Инфекције и вакцине, component: bogat-tekst }
+      - { name: napomene, label: Трудноћа и друге напомене, component: bogat-tekst }
+      - { name: alims, label: 'Линк на АЛИМС (сажетак карактеристика лека)', type: string }
 
   - name: podesavanja
     label: Подешавања

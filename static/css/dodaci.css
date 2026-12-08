@@ -36,3 +36,29 @@
   h2,h3{break-after:avoid}
   li,.card,.side-card,.alert,.baner,table{break-inside:avoid}
 }
+
+/* Биолошки и циљани лекови (build.py: blok_lekovi, stranica_lek, blok_lekovi_za_bolest) */
+.lek-grupa{display:flex;flex-direction:column;gap:var(--sp-2)}
+.lek-grupa .blok-naslov{margin:0}
+.lek-grupa-opis{margin:0 0 var(--sp-2);color:var(--text-subtle)}
+.lek-podaci{display:grid;grid-template-columns:minmax(0,1fr);margin:0 0 var(--sp-6);border:1px solid var(--border-default);border-radius:var(--radius-lg);overflow:hidden}
+.lek-podaci > div{display:grid;grid-template-columns:minmax(10rem,14rem) minmax(0,1fr);gap:var(--sp-3);padding:var(--sp-3) var(--sp-4)}
+.lek-podaci > div + div{border-top:1px solid var(--border-default)}
+.lek-podaci > div:nth-child(odd){background:var(--bg-subtle)}
+.lek-podaci dt{font-weight:600;color:var(--text-strong)}
+.lek-podaci dd{margin:0}
+.lek-podaci dd .badge{margin-left:var(--sp-1)}
+@media (max-width:560px){.lek-podaci > div{grid-template-columns:minmax(0,1fr);gap:var(--sp-1)}}
+.tabela-omot{overflow-x:auto;margin:0 0 var(--sp-6)}
+.lek-tabela{width:100%;border-collapse:collapse;font-size:var(--fs-sm, .875rem)}
+.lek-tabela th,.lek-tabela td{text-align:left;vertical-align:top;padding:var(--sp-3) var(--sp-4);border-bottom:1px solid var(--border-default)}
+.lek-tabela thead th{background:var(--bg-strong);color:var(--text-strong);font-weight:600}
+.lek-tabela tbody th{font-weight:600;color:var(--text-strong);width:40%}
+@media (max-width:560px){
+  .lek-tabela thead{display:none}
+  .lek-tabela tr{display:block;padding:var(--sp-3) 0;border-bottom:1px solid var(--border-default)}
+  .lek-tabela th,.lek-tabela td,.lek-tabela tbody th{display:block;padding:0;border:0;width:auto}
+  .lek-tabela tbody th{margin-bottom:var(--sp-1)}
+}
+.lekovi-za-bolest{display:flex;gap:var(--sp-3);align-items:flex-start;padding:var(--sp-3) var(--sp-4);border:1px solid var(--border-default);border-radius:var(--radius-lg);background:var(--bg-subtle)}
+.lekovi-za-bolest .lekovi-ikona{width:32px;height:32px;flex-shrink:0}
