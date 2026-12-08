@@ -23,7 +23,8 @@
       "tekst": "Пријем",
       "nivo": "2",
       "id": "prijem",
-      "u_sadrzaju": "Пријем"
+      "u_sadrzaju": "Пријем",
+      "ikona": "ulaz"
     },
     {
       "_block": "tekst",
@@ -40,7 +41,8 @@
       "tekst": "Шта да понесете",
       "nivo": "2",
       "id": "sta-poneti",
-      "u_sadrzaju": "Шта понети"
+      "u_sadrzaju": "Шта понети",
+      "ikona": "torba"
     },
     {
       "_block": "lista",
@@ -71,7 +73,8 @@
       "tekst": "Лекови и лечење",
       "nivo": "2",
       "id": "lekovi",
-      "u_sadrzaju": "Лекови"
+      "u_sadrzaju": "Лекови",
+      "ikona": "lek"
     },
     {
       "_block": "tekst",
@@ -82,7 +85,8 @@
       "tekst": "Дан на одељењу",
       "nivo": "2",
       "id": "dan",
-      "u_sadrzaju": "Дан на одељењу"
+      "u_sadrzaju": "Дан на одељењу",
+      "ikona": "obrok"
     },
     {
       "_block": "tekst",
@@ -93,7 +97,8 @@
       "tekst": "Посете",
       "nivo": "2",
       "id": "posete",
-      "u_sadrzaju": "Посете"
+      "u_sadrzaju": "Посете",
+      "ikona": "poseta"
     },
     {
       "_block": "upozorenje",
@@ -110,7 +115,8 @@
       "tekst": "Превоз",
       "nivo": "2",
       "id": "prevoz",
-      "u_sadrzaju": "Превоз"
+      "u_sadrzaju": "Превоз",
+      "ikona": "vozilo"
     },
     {
       "_block": "tekst",
@@ -121,7 +127,8 @@
       "tekst": "Излазак из болнице",
       "nivo": "2",
       "id": "otpust",
-      "u_sadrzaju": "Излазак из болнице"
+      "u_sadrzaju": "Излазак из болнице",
+      "ikona": "izlaz"
     },
     {
       "_block": "tekst",

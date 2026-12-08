@@ -13,7 +13,7 @@ import re
 import shutil
 import sys
 
-from ilustracije import ikona as ikona_odeljenja
+from ilustracije import IKONE as ILUSTRACIJE, ikona as ikona_odeljenja
 
 KOREN = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(KOREN, "src")
@@ -393,6 +393,8 @@ def blok_kartice(b, _):
     for i, x in enumerate(b.get("stavke", []), 1):
         znak = f'<span class="step mono" aria-hidden="true">{i}</span>' if num else ""
         slika = ikona_odeljenja(x.get("ikona") or "")
+        if znak and slika:  # број као значка у углу иконице, као код корака
+            znak, slika = "", f'<span class="korak-ikona" aria-hidden="true">{slika}<span class="step mono">{i}</span></span>'
         unutra = f'{znak}{slika}<span><strong>{e(x["naslov"])}</strong><small>{e(x.get("opis"))}</small></span>'
         if x.get("link"):
             stavke.append(f'<li><a {link_attr(x["link"])}>{unutra}</a></li>')
@@ -471,12 +473,20 @@ def blok_fajlovi(b, _):
     return '<ul class="docs">' + "".join(stavke) + "</ul>"
 
 
+def znak_slucaja(b):
+    """Редни број случаја; са иконицом број иде као значка у углу (као код корака)."""
+    if b.get("ikona") in ILUSTRACIJE:
+        return (f'<span class="korak-ikona" aria-hidden="true">{ikona_odeljenja(b["ikona"])}'
+                f'<span class="step mono">{e(b.get("broj"))}</span></span>')
+    return f'<span class="step mono" aria-hidden="true">{e(b.get("broj"))}</span>'
+
+
 def blok_slucaj(b, ctx):
     upoz = ""
     if b.get("upozorenje_naslov"):
         upoz = blok_upozorenje({"vrsta": "upozorenje", "naslov": b["upozorenje_naslov"], "tekst": b.get("upozorenje_tekst")}, ctx)
     return (f'<section class="sub-block case" id="{e(b["id"])}" aria-labelledby="h-{e(b["id"])}">'
-            f'<div class="case-head"><span class="step mono" aria-hidden="true">{e(b.get("broj"))}</span>'
+            f'<div class="case-head{" case-head-ikona" if b.get("ikona") in ILUSTRACIJE else ""}">{znak_slucaja(b)}'
             f'<h2 id="h-{e(b["id"])}">{e(b["naslov"])}</h2></div>'
             f'<div class="body prose">{bogat(b.get("uvod"))}</div>{upoz}'
             + (f'<div class="body prose">{bogat(b["pre_stavki"])}</div>' if b.get("pre_stavki") else "")
@@ -839,8 +849,8 @@ def stranica_lekari():
     for i, ((odeljenje, slug), lista) in enumerate(sorted(po_odeljenju.items(), key=lambda k: k[0][1])):
         lista.sort(key=lambda x: (not x[1], prezime(x[0])))
         stavke = "".join(
-            f'<li data-ime="{e(ime.lower())}"><span class="lekar-ime">{e(ime)}</span>'
-            + (f'<span class="lekar-funkcija">{e(f.lstrip(", "))}</span>' if f else "") + "</li>"
+            f'<li data-ime="{e(ime.lower())}">{ikona_odeljenja("lekar", "lekar-slika")}<span class="lekar-tekst"><span class="lekar-ime">{e(ime)}</span>'
+            + (f'<span class="lekar-funkcija">{e(f.lstrip(", "))}</span>' if f else "") + "</span></li>"
             for ime, f in lista)
         grupe.append(f'<section class="lekari-grupa" data-odeljenje="{e(slug)}" aria-labelledby="lg-{i}">'
                      f'<h2 id="lg-{i}"><a href="{e(slug)}.html">{e(odeljenje)}</a></h2><ul class="lekari-lista">{stavke}</ul></section>')

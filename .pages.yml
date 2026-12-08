@@ -87,6 +87,24 @@ components:
         - { value: leptir, label: 'Лептир' }
         - { value: oko, label: 'Око и кап' }
         - { value: tacke, label: 'Болне тачке' }
+        - { value: osoba, label: 'Особа са личном картом' }
+        - { value: porodica, label: 'Породица' }
+        - { value: staratelj, label: 'Старатељ (особа и штит)' }
+        - { value: hladno, label: 'Чување на хладном' }
+        - { value: zabrana, label: 'Лист са X' }
+        - { value: vaga, label: 'Вага (право)' }
+        - { value: novac, label: 'Новац' }
+        - { value: kartica, label: 'Платна картица' }
+        - { value: ulaz, label: 'Улаз' }
+        - { value: izlaz, label: 'Излаз' }
+        - { value: obrok, label: 'Оброк' }
+        - { value: vozilo, label: 'Санитетско возило' }
+        - { value: telefon, label: 'Телефон' }
+        - { value: pismo, label: 'Коверат' }
+        - { value: lupa, label: 'Лупа' }
+        - { value: zgrada, label: 'Институција' }
+        - { value: srce, label: 'Срце' }
+        - { value: lekar, label: 'Лекар' }
 
   b-naslov:
     label: Наслов одељка
@@ -248,6 +266,7 @@ components:
     fields:
       - { name: broj, label: 'Број (нпр. 1)', type: string }
       - { name: naslov, label: Наслов, type: string, required: true }
+      - { name: ikona, component: ilustracija }
       - { name: id, label: 'Сидро (латиница, нпр. slucaj-1)', type: string, required: true }
       - { name: uvod, component: bogat-tekst }
       - { name: upozorenje_naslov, label: Наслов упозорења, type: string }
