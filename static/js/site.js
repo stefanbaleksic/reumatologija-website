@@ -447,3 +447,43 @@
 
   ukljuci();
 })();
+
+/* --- Вести: филтер по врсти (Све / Обавештења / Вести / Огласи). Без JS-а се виде све вести. --- */
+(function(){
+  var grupa = document.querySelector('.vesti-filter');
+  if(!grupa) return;
+  var poruka = document.querySelector('[data-filter-poruka]');
+  var dugmad = grupa.querySelectorAll('[data-filter]');
+  grupa.hidden = false;
+  function primeni(vrsta, objavi){
+    var ukupno = 0;
+    document.querySelectorAll('.vesti-godina').forEach(function(sekcija){
+      var vidljivih = 0;
+      sekcija.querySelectorAll('.vest').forEach(function(v){
+        var da = vrsta === 'sve' || v.getAttribute('data-vrsta') === vrsta;
+        v.hidden = !da; if(da) vidljivih++;
+      });
+      sekcija.hidden = vidljivih === 0; ukupno += vidljivih;
+    });
+    dugmad.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-filter') === vrsta ? 'true' : 'false'); });
+    if(objavi && poruka){
+      var b = grupa.querySelector('[data-filter="' + vrsta + '"]');
+      poruka.textContent = (b ? b.textContent : '') + ': ' + ukupno;
+    }
+  }
+  dugmad.forEach(function(b){ b.addEventListener('click', function(){
+    var v = b.getAttribute('data-filter');
+    primeni(v, true);
+    history.replaceState(history.state, '', v === 'sve' ? location.pathname : location.pathname + '#' + v);
+  }); });
+  var pocetna = location.hash.slice(1);
+  if(grupa.querySelector('[data-filter="' + pocetna + '"]')) primeni(pocetna, false);
+})();
+
+/* --- Дугме „Одштампај упутство” (странице са stampa: true у CMS-у) --- */
+(function(){
+  document.querySelectorAll('[data-stampaj]').forEach(function(b){
+    b.hidden = false;
+    b.addEventListener('click', function(){ window.print(); });
+  });
+})();

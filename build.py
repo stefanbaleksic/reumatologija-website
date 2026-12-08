@@ -11,7 +11,9 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
+import urllib.parse
 
 from ilustracije import IKONE as ILUSTRACIJE, ikona as ikona_odeljenja
 import prikaz
@@ -25,6 +27,12 @@ DIST = os.path.join(KOREN, "dist")
 # Адреса сајта (за sitemap.xml и канонске линкове). Мења се кад сајт добије прави домен.
 ADRESA = os.environ.get("SAJT_ADRESA", "https://reumatologija.stefanbaleksic.com").rstrip("/")
 NACRT = os.environ.get("NACRT") == "1"   # пробна адреса: без индексирања
+# Google индексира само прави домен Института. Пробне адресе (reumatologija.stefanbaleksic.com, нацрт)
+# добијају noindex, да се не би у претрази појавиле поред правог сајта.
+PRAVI_DOMEN = "reumatologija.org.rs"
+INDEKSIRAJ = not NACRT and (urllib.parse.urlparse(ADRESA).hostname or "").removeprefix("www.") == PRAVI_DOMEN
+# Истакнуто обавештење без поља „Важи до” скида се са почетне после оволико дана (остаје на страници Вести)
+ISTAKNUTO_DANA = 180
 
 MESECI = ["јануар", "фебруар", "март", "април", "мај", "јун", "јул", "август",
           "септембар", "октобар", "новембар", "децембар"]
@@ -87,6 +95,11 @@ def datum_tekst(iso):
         return ""
     d = datetime.date.fromisoformat(iso)
     return f"{d.day}. {MESECI[d.month - 1]} {d.year}."
+
+
+def datum_en(iso):
+    d = datetime.date.fromisoformat(iso)
+    return d.strftime("%-d %B %Y")
 
 
 def tel_href(broj):
@@ -173,9 +186,9 @@ def _verzija(put):
 
 
 def _sajt_css():
-    """fontovi.css + style.css + linkovi.css + prikaz.css у један смањен фајл (један захтев мање који блокира приказ)."""
+    """fontovi.css + style.css + linkovi.css + prikaz.css + dodaci.css у један смањен фајл (један захтев мање који блокира приказ)."""
     t = ""
-    for ime in ("fontovi.css", "style.css", "linkovi.css", "prikaz.css"):
+    for ime in ("fontovi.css", "style.css", "linkovi.css", "prikaz.css", "dodaci.css"):
         with open(os.path.join(STATIC, "css", ime), encoding="utf-8") as f:
             t += f.read() + "\n"
     t = re.sub(r"/\*.*?\*/", "", t, flags=re.S)
@@ -302,9 +315,68 @@ def organizacija_ld():
     }
 
 
+# ------------------------------------------------------------------ документи, датум измене, штампа
+def velicina_tekst(bajtova):
+    if bajtova >= 1024 * 1024:
+        return f"{bajtova / 1024 / 1024:.1f} MB".replace(".", ",")
+    return f"{max(1, round(bajtova / 1024))} KB"
+
+
+def dok_podaci(link):
+    """Врста и величина локалног документа (dokumenti/...), нпр. ("PDF", "2,4 MB"). За спољне линкове само врста."""
+    put = urllib.parse.unquote(link.split("#")[0].split("?")[0]).lstrip("/")
+    ext = put.rsplit(".", 1)[-1].upper() if "." in put[-6:] else ""
+    ext = {"DOCX": "Word", "DOC": "Word", "XLSX": "Excel", "XLS": "Excel", "XLSM": "Excel", "PPTX": "PowerPoint", "PPT": "PowerPoint"}.get(ext, ext)
+    put = put.removeprefix("static/")
+    fajl = os.path.join(STATIC, put)
+    vel = velicina_tekst(os.path.getsize(fajl)) if put.startswith("dokumenti/") and os.path.isfile(fajl) else ""
+    return ext, vel
+
+
+DOK_LINK = re.compile(r'<a\b([^>]*?)\shref="((?:/?static/)?dokumenti/[^"]+)"([^>]*)>(.*?)</a>', re.S)
+
+
+def dokumenti_info(h):
+    """Уз сваки линк ка документу у тексту страница: врста и величина фајла, нпр. „(PDF, 2,4 MB)” (WCAG 2.4.4).
+    Линкови из блока „Документи” већ имају ознаку (data-dok) и прескачу се."""
+    def zameni(m):
+        pre, link, posle, tekst = m.groups()
+        if "data-dok" in pre + posle or re.search(r"\d\s*[KM]B\b", tekst):
+            return m.group(0)   # блок „Документи” или величина већ пише у тексту
+        ext, vel = dok_podaci(link)
+        if not ext:
+            return m.group(0)
+        info = ", ".join(x for x in (ext, vel) if x)
+        return f'<a{pre} href="{link}"{posle}>{tekst}<span class="dok-info"> ({info})</span></a>'
+    return DOK_LINK.sub(zameni, h)
+
+
+_IZMENE = {}
+
+
+def datum_izmene(putanja):
+    """Датум последње измене фајла у Git-у (свака измена у CMS-у је commit). Без Git историје: None."""
+    if putanja not in _IZMENE:
+        try:
+            r = subprocess.run(["git", "log", "-1", "--format=%cs", "--", putanja], cwd=KOREN,
+                               capture_output=True, text=True, timeout=20)
+            _IZMENE[putanja] = r.stdout.strip() or None
+        except (OSError, subprocess.SubprocessError):
+            _IZMENE[putanja] = None
+    return _IZMENE[putanja]
+
+
+def stampa_zaglavlje(adresa):
+    """Види се само при штампи: назив, адреса и телефони Института изнад садржаја, адреса странице испод."""
+    s = SAJT
+    return (f'<div class="stampa-zaglavlje"><strong>{e(s["naziv"])}</strong>'
+            f'<span>{e(s["adresa"])} · Главни шалтер {e(s["glavni_salter"])} · {e(s["pacijenti_email"])}</span>'
+            f'<span>{e(adresa)}</span></div>')
+
+
 def strana(naslov, opis, sadrzaj, aktivno, putanja_fajla, slika=None, putanja=None):
     pun_naslov = naslov if aktivno == "index.html" else f"{naslov} · {SAJT['naziv']}"
-    robots = '<meta name="robots" content="noindex">\n' if NACRT else ""
+    robots = "" if INDEKSIRAJ else '<meta name="robots" content="noindex">\n'
     kanonski = cista_adresa(putanja_fajla)
     # hreflang: ћирилица, латиница (lat/) и енглески (само почетна ↔ en)
     if putanja_fajla == "404.html":
@@ -347,16 +419,21 @@ def strana(naslov, opis, sadrzaj, aktivno, putanja_fajla, slika=None, putanja=No
 <meta name="twitter:card" content="summary_large_image">
 {ld_tekst}
 <meta name="theme-color" content="#B5010C">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="{e(SAJT["naziv"])}: вести и обавештења" href="/vesti.xml">
 <link rel="preload" href="fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/sajt.css?v={VERZIJA["css/sajt.css"]}">
 <script>{prikaz.GLAVA_SKRIPTA}</script>
 </head>
 <body>
 <div id="vrh"></div>
+{stampa_zaglavlje(kanonski)}
 {svg_defs()}{prikaz.SVG_FILTERI}
 {zaglavlje(aktivno, putanja_fajla)}
-{sadrzaj}
+{dokumenti_info(sadrzaj)}
 {donja_traka(putanja_fajla == "en.html")}
 {podnozje(putanja_fajla == "en.html")}
 {prikaz.prozor(putanja_fajla == "en.html", SAJT["pacijenti_email"])}
@@ -502,11 +579,14 @@ def blok_brojke(b, _):
 def blok_fajlovi(b, _):
     stavke = []
     for x in b.get("stavke", []):
-        ext = x["link"].rsplit(".", 1)[-1].upper() if "." in x["link"][-6:] else "ДОКУМЕНТ"
+        ext, vel = dok_podaci(x["link"])
+        ext = ext or "ДОКУМЕНТ"
+        info = ", ".join(y for y in (ext, vel) if y)
         dat = f'<small>{e(x["opis"])}</small>' if x.get("opis") else ""
-        stavke.append(f'<li class="doc">{ikona("doc")}<div><a {link_attr(x["link"])}>{e(x["naziv"])}'
-                      f'<span class="sr-only"> ({ext})</span></a>{dat}</div>'
-                      f'<span class="badge badge-neutral" aria-hidden="true">{ext}</span></li>')
+        stavke.append(f'<li class="doc">{ikona("doc")}<div><a {link_attr(x["link"])} data-dok>{e(x["naziv"])}'
+                      f'<span class="sr-only"> ({info})</span></a>{dat}</div>'
+                      f'<span class="doc-info" aria-hidden="true"><span class="badge badge-neutral">{e(ext)}</span>'
+                      + (f'<span class="doc-vel">{e(vel)}</span>' if vel else "") + '</span></li>')
     return '<ul class="docs">' + "".join(stavke) + "</ul>"
 
 
@@ -651,6 +731,12 @@ def stranica_iz_blokova(ime, s):
     else:
         putanja = ""
     en = s.get("jezik") == "en"
+    izmena = datum_izmene(f"src/podaci/stranice/{ime}.json")
+    azurirano = (f'<p class="azurirano">{"Updated" if en else "Ажурирано"}: <time datetime="{izmena}">'
+                 f'{datum_en(izmena) if en else datum_tekst(izmena)}</time></p>') if izmena else ""
+    stampaj = (f'<button type="button" class="btn btn-default btn-stampa" data-stampaj hidden>{ikona("doc")}'
+               f'{"Print" if en else "Одштампај упутство"}</button>') if s.get("stampa") else ""
+    dno = f'<div class="page-head-dno">{azurirano}{stampaj}</div>' if azurirano or stampaj else ""
     glava = f'''<div class="page-head"><div class="wrap{" page-head-grid" if foto else ""}">
   <div class="page-head-text">
     <nav aria-label="{"Breadcrumb" if en else "Путања"}" class="crumbs"><ol><li><a href="index.html"{' lang="sr-Cyrl"' if en else ""}>Почетна</a></li>{putanja}<li><span aria-current="page">{e(s["naslov"])}</span></li></ol></nav>
@@ -658,6 +744,7 @@ def stranica_iz_blokova(ime, s):
     <h1>{e(s["naslov"])}</h1>
     {f'<p class="lead">{e(s["uvod"])}</p>' if s.get("uvod") else ""}
     {f'<ul class="meta-row">{oznake}</ul>' if oznake else ""}
+    {dno}
   </div>
   {foto}
 </div></div>'''
@@ -691,6 +778,17 @@ def ucitaj_vesti():
         v["slug"] = v.get("slug") or ime[:-5]
         if v.get("datum") and v["datum"] > danas and not NACRT:
             continue   # заказана објава
+        # „Важи до”: после тог дана обавештење више није на почетној, а на страници Вести има ознаку „Истекло”.
+        # Без тог поља, истакнуто обавештење са датумом скида се са почетне после ISTAKNUTO_DANA дана.
+        if v.get("vazi_do"):
+            v["isteklo"] = v["vazi_do"] < danas
+        elif v.get("datum"):
+            v["isteklo"] = False
+            staro = (datetime.date.today() - datetime.date.fromisoformat(v["datum"])).days > ISTAKNUTO_DANA
+            if staro:
+                v["istaknuto"] = False
+        if v.get("isteklo"):
+            v["istaknuto"] = False
         vesti.append(v)
     # обавештења без датума (стална) иду на врх, остале по датуму, најновије прве
     vesti.sort(key=lambda v: (v.get("datum") == "", v.get("datum") or ""), reverse=True)
@@ -712,8 +810,30 @@ def vest_kartica(v, nivo=3):
             f'<h{nivo}><a href="vest-{e(v["slug"])}.html">{e(v["naslov"])}</a></h{nivo}><p>{e(v.get("izvod"))}</p></li>')
 
 
+VESTI_GRUPE = {"upozorenje": "obavestenja", "hitno": "obavestenja", "info": "obavestenja", "vest": "vesti", "oglas": "oglasi"}
+
+
 def stranica_vesti(vesti):
-    lista = "".join(vest_kartica(v, 2) for v in vesti)
+    """Вести по годинама (стална обавештења прва), са филтером по врсти (site.js) и RSS-ом."""
+    godine = {}
+    for v in vesti:
+        godine.setdefault(v["datum"][:4] if v.get("datum") else "", []).append(v)
+    delovi = []
+    for god, lista_v in godine.items():
+        stavke = ""
+        for v in lista_v:
+            k = vest_kartica(v, 3).replace('<li class="vest">', f'<li class="vest" data-vrsta="{VESTI_GRUPE.get(v.get("vrsta"), "obavestenja")}">', 1)
+            if v.get("isteklo"):
+                k = k.replace("</div><h3", f'<span class="vest-isteklo">Истекло {datum_tekst(v["vazi_do"])}</span></div><h3', 1)
+            stavke += k
+        naslov = f"{god}." if god else "Стална обавештења"
+        delovi.append(f'<section class="vesti-godina" aria-labelledby="g-{god or "stalno"}">'
+                      f'<h2 id="g-{god or "stalno"}">{naslov}</h2><ul class="vesti">{stavke}</ul></section>')
+    filter_ = ('<div class="vesti-filter" role="group" aria-label="Прикажи" hidden>'
+               + "".join(f'<button type="button" class="btn btn-default" data-filter="{k}" aria-pressed="{"true" if k == "sve" else "false"}">{t}</button>'
+                         for k, t in (("sve", "Све"), ("obavestenja", "Обавештења"), ("vesti", "Вести"), ("oglasi", "Огласи")))
+               + '</div><p class="sr-only" aria-live="polite" data-filter-poruka></p>')
+    lista = filter_ + "".join(delovi)
     main = f'''<main id="sadrzaj" tabindex="-1" class="subpage">
 <div class="page-head"><div class="wrap"><div class="page-head-text">
   <nav aria-label="Путања" class="crumbs"><ol><li><a href="index.html">Почетна</a></li><li><span aria-current="page">Вести и обавештења</span></li></ol></nav>
@@ -721,7 +841,17 @@ def stranica_vesti(vesti):
   <h1>Вести и обавештења</h1>
   <p class="lead">Обавештења за пацијенте, вести о раду Института и огласи. Најновије је на врху.</p>
 </div></div></div>
-<div class="wrap section-pad"><ul class="vesti">{lista}</ul></div>
+<div class="wrap doc-layout">
+  <div class="doc-main vesti-strana">{lista}</div>
+  <aside class="doc-side" aria-label="Додатне информације">
+    <section class="side-card"><h2>Пратите вести</h2>
+      <p>Нова обавештења можете пратити у апликацији за RSS (нпр. Feedly или Inoreader), без посећивања сајта.</p>
+      <a class="btn btn-default" href="/vesti.xml">{ikona("doc")}RSS вести</a></section>
+    <section class="side-card"><h2>Питања о лечењу</h2>
+      <p>Служба за пацијенте, радним данима од 10 до 12 часова.</p>
+      <p class="side-contact">{ikona("mail")}<a href="mailto:{e(SAJT["pacijenti_email"])}">{e(SAJT["pacijenti_email"])}</a></p></section>
+  </aside>
+</div>
 </main>'''
     return strana("Вести и обавештења", "Обавештења за пацијенте, вести и огласи Института за реуматологију.", main, "vesti.html", "vesti.html")
 
@@ -1082,6 +1212,64 @@ def indeks_pretrage(strane):
     zapisi("pretraga.json", json.dumps(stavke, ensure_ascii=False, separators=(",", ":")))
 
 
+# ------------------------------------------------------------------ RSS, manifest, преусмерења
+def rss_datum(iso):
+    d = datetime.datetime.fromisoformat(iso).replace(hour=8, tzinfo=datetime.timezone.utc)
+    return d.strftime("%a, %d %b %Y %H:%M:%S +0000")
+
+
+def rss(vesti):
+    """RSS 2.0 за вести и обавештења (vesti.xml), најновије прве; стална обавештења без датума нису у фиду."""
+    x = lambda t: html.escape(t or "", quote=False)
+    stavke = ""
+    for v in [v for v in vesti if v.get("datum")][:30]:
+        url = cista_adresa(f"vest-{v['slug']}.html")
+        oznaka = VRSTE.get(v.get("vrsta"), VRSTE["info"])[0]
+        stavke += (f"<item><title>{x(v['naslov'])}</title><link>{url}</link><guid isPermaLink=\"true\">{url}</guid>"
+                   f"<pubDate>{rss_datum(v['datum'])}</pubDate><category>{x(oznaka)}</category>"
+                   f"<description>{x(v.get('izvod'))}</description></item>")
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
+            f"<title>{x(SAJT['naziv'])}: вести и обавештења</title><link>{ADRESA}/vesti</link>"
+            f'<atom:link href="{ADRESA}/vesti.xml" rel="self" type="application/rss+xml"/>'
+            "<description>Обавештења за пацијенте, вести и огласи Института за реуматологију у Београду.</description>"
+            f"<language>sr</language>{stavke}</channel></rss>\n")
+
+
+def manifest():
+    """Иконица и назив кад се сајт дода на почетни екран телефона."""
+    return json.dumps({
+        "name": SAJT["naziv"], "short_name": "Реуматологија", "lang": "sr-Cyrl", "start_url": "/", "scope": "/",
+        "display": "browser", "background_color": "#FFFFFF", "theme_color": "#B5010C",
+        "icons": [{"src": "/img/ikonica-192.png", "sizes": "192x192", "type": "image/png"},
+                  {"src": "/img/ikonica-512.png", "sizes": "512x512", "type": "image/png"},
+                  {"src": "/img/ikonica-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+                  {"src": "/img/logo.svg", "sizes": "any", "type": "image/svg+xml"}],
+    }, ensure_ascii=False, indent=1) + "\n"
+
+
+def preusmerenja():
+    """Cloudflare _redirects: старе адресе WordPress сајта (src/podaci/preusmerenja.json) → нове странице,
+    да линкови са Google-а, из обележивача и са других сајтова раде и после преласка на нови сајт.
+    Ћириличне адресе се пишу у три облика: како их шаље прегледач (%D0…), како их је писао WordPress (%d0…) и декодиране."""
+    p = ucitaj("preusmerenja.json")
+    redovi = [f"{r['stara']} {r['nova']} 301" for r in p.get("sablon", [])]
+    vidjeno = set()
+    for stara, nova in p["stranice"].items():
+        cilj = "/" + nova   # нова адреса без .html, нпр. o-institutu или prijem-i-zakazivanje#posete
+        putanja = stara.strip("/")
+        if putanja == nova.split("#")[0]:
+            continue   # иста адреса на новом сајту (нпр. kontakt): преусмерење би ишло у круг
+        kodirano = urllib.parse.quote(putanja)
+        oblici = {putanja, kodirano, re.sub(r"%[0-9A-F]{2}", lambda m: m.group(0).lower(), kodirano)}
+        for o in sorted(oblici):
+            for kraj in ("/", ""):
+                izvor = f"/{o}{kraj}"
+                if izvor not in vidjeno:
+                    vidjeno.add(izvor)
+                    redovi.append(f"{izvor} {cilj} 301")
+    return "# Прави build.py из src/podaci/preusmerenja.json\n" + "\n".join(redovi) + "\n"
+
+
 # ------------------------------------------------------------------ сајт
 def zapisi(ime, sadrzaj):
     with open(os.path.join(DIST, ime), "w", encoding="utf-8") as f:
@@ -1132,12 +1320,20 @@ def main():
     indeks_pretrage(strane)
     napravi_latinicu(strane)
 
+    zapisi("vesti.xml", rss(vesti))
+    zapisi("manifest.webmanifest", manifest())
+    zapisi("_redirects", preusmerenja())
+
     import base64, hashlib
     skripta = prikaz.GLAVA_SKRIPTA
     hes = base64.b64encode(hashlib.sha256(skripta.encode()).digest()).decode()
-    zapisi("_headers", ZAGLAVLJA.replace("{hes}", hes))
-    if NACRT:
-        zapisi("robots.txt", "User-agent: *\nDisallow: /\n")
+    zaglavlja = ZAGLAVLJA.replace("{hes}", hes)
+    if not INDEKSIRAJ:   # и за PDF и друге фајлове, где нема <meta name="robots">
+        zaglavlja = zaglavlja.replace("/*\n", "/*\n  X-Robots-Tag: noindex\n", 1)
+    zapisi("_headers", zaglavlja)
+    if not INDEKSIRAJ:
+        # пузање је дозвољено да би Google видео noindex и избацио адресе које је већ индексирао
+        zapisi("robots.txt", "# Пробна адреса: странице имају noindex (прави сајт је reumatologija.org.rs)\nUser-agent: *\nAllow: /\n")
     else:
         zapisi("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {ADRESA}/sitemap.xml\n")
     url = ""

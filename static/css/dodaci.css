@@ -1,0 +1,38 @@
+/* Документи: врста и величина фајла (build.py, dok_podaci) */
+.doc-info{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex-shrink:0}
+.doc-vel{font-size:var(--fs-xs);color:var(--text-subtle);white-space:nowrap;font-variant-numeric:tabular-nums}
+.dok-info{font-size:.9em;color:var(--text-subtle);white-space:nowrap}
+
+/* Датум последње измене и дугме за штампу у заглављу странице */
+.page-head-dno{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3) var(--sp-5);margin-top:var(--sp-5)}
+.azurirano{margin:0;font-size:var(--fs-sm);color:var(--text-subtle)}
+.btn-stampa{background:var(--bg-default)}
+
+/* Вести: филтер по врсти и групе по годинама */
+.vesti-filter{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-bottom:var(--sp-5)}
+.vesti-filter .btn[aria-pressed="true"]{background:var(--text-strong);border-color:var(--text-strong);color:var(--bg-default)}
+.vesti-godina + .vesti-godina{margin-top:var(--sp-7)}
+.vesti-godina h2{font-size:var(--fs-xl);margin-bottom:var(--sp-3)}
+.vesti-godina[hidden],.vest[hidden]{display:none}
+.vest-isteklo{font-size:var(--fs-sm);color:var(--text-subtle);font-style:italic}
+
+/* Штампа: само садржај, са називом, адресом и телефоном Института на врху */
+.stampa-zaglavlje{display:none}
+@media print{
+  @page{margin:16mm 14mm}
+  html,body{background:#fff!important;color:#000!important}
+  .skip,.utility,.site-header,.site-footer,.donja-traka,.toc-mobilni,.crumbs,.doc-side,.page-head-media,
+  .btn-stampa,.vesti-filter,.prikaz-dugme,.nav-toggle{display:none!important}
+  .stampa-zaglavlje{display:flex;flex-direction:column;gap:2px;padding-bottom:6mm;margin-bottom:6mm;border-bottom:1.5pt solid #B5010C;font-size:10pt;color:#000}
+  .stampa-zaglavlje strong{font-size:13pt}
+  .stampa-zaglavlje span:last-child{color:#444}
+  .page-head{background:none!important;border:0!important}
+  .page-head .wrap{padding:0!important}
+  .page-head h1{font-size:20pt}
+  .doc-layout{display:block!important;padding:0!important}
+  .wrap{max-width:none!important;padding-inline:0!important}
+  a{color:#000!important}
+  .prose a[href^="http"]::after{content:" (" attr(href) ")";font-size:.85em;word-break:break-all}
+  h2,h3{break-after:avoid}
+  li,.card,.side-card,.alert,.baner,table{break-inside:avoid}
+}

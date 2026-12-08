@@ -441,6 +441,9 @@ content:
       - { name: istaknuto, label: Истакни на почетној (највише три), type: boolean }
       - { name: izvod, label: Кратак опис (картица и Google), type: text }
       - { name: html, label: Текст вести, component: bogat-tekst }
+      - name: vazi_do
+        label: 'Важи до (опционо): после тог дана обавештење се скида са почетне и добија ознаку „Истекло”. Без овог поља истакнуто обавештење се скида са почетне после 180 дана.'
+        type: date
       - { name: link, label: 'Дугме: линк (опционо)', type: string }
       - { name: link_tekst, label: 'Дугме: текст (нпр. Детаљно упутство)', type: string }
       - name: dokumenti
@@ -472,6 +475,7 @@ content:
             options: { values: [{ value: '', label: Српски }, { value: en, label: English }] }
           - { name: uvod, label: Увод испод наслова, type: text }
           - { name: opis, label: Опис за Google и дељење, type: text }
+          - { name: stampa, label: 'Дугме „Одштампај упутство” (за упутства која пацијенти штампају)', type: boolean }
           - name: slika
             label: 'Фотографија у заглављу (име из „Фотографије са Unsplash-а“, нпр. hodnik; празно = без слике)'
             type: string
