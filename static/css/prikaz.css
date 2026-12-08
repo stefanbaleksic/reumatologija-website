@@ -144,6 +144,10 @@ html.visok-kontrast[data-theme="dark"]{--bg-default:#000;--bg-subtle:#000;--bg-b
 @media (prefers-color-scheme:dark){html.visok-kontrast:not([data-theme="light"]){--bg-default:#000;--bg-subtle:#000;--bg-band:#000;--bg-strong:var(--gl-gray-950);--text-default:#FFFFFF;--text-subtle:var(--gl-gray-50);--text-strong:#FFFFFF;
   --text-link:#FDD4CD;--text-link-hover:#FFFFFF;--border-default:var(--gl-gray-400);--border-strong:var(--gl-gray-200);--focus-ring:#FFFFFF}}
 html.visok-kontrast main a:not(.btn){text-decoration-line:underline}
+/* банери у високом контрасту: ивица у боји иконице (тип се види и без позадине) */
+html.visok-kontrast .alert{border-width:2px}
+html.visok-kontrast .alert-info{border-color:var(--alert-info-icon)}html.visok-kontrast .alert-warning{border-color:var(--alert-warning-icon)}
+html.visok-kontrast .alert-danger{border-color:var(--alert-danger-icon)}html.visok-kontrast .alert-success{border-color:var(--alert-success-icon)}
 
 /* Истакнути линкови */
 html.istaknuti-linkovi :is(main,.site-footer,.utility) a:not(.btn){text-decoration-line:underline;text-decoration-thickness:2px;text-underline-offset:.22em;font-weight:700}
