@@ -21,6 +21,13 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 alati/napravi-mapu.py
+        env:
+          MAPA_SIROVO: osm-mapa.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: osm-mapa
+          path: osm-mapa.json
+          retention-days: 7
       - name: Сачувај мапу
         env:
           GH_TOKEN: ${{ github.token }}

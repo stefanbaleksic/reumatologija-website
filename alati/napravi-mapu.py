@@ -78,6 +78,11 @@ def tacke_elementa(el):
 
 
 def main():
+    if len(sys.argv) > 1:  # python3 alati/napravi-mapu.py osm.json: из раније сачуваних сирових података
+        with open(sys.argv[1], encoding="utf-8") as f:
+            sirovo = json.load(f)
+        globals()["overpass"] = lambda _: {"elements": sirovo["elementi"]}
+        globals()["nadji_institut"] = lambda: sirovo["institut"]
     print("Тражим Институт у OpenStreetMap-у ...", file=sys.stderr)
     inst = nadji_institut()
     prstenovi = tacke_elementa(inst)
@@ -107,6 +112,9 @@ def main():
 );
 out geom;"""
     elementi = overpass(upit)["elements"]
+    if os.environ.get("MAPA_SIROVO"):  # сирови подаци за подешавање мапе ван Actions-а
+        with open(os.environ["MAPA_SIROVO"], "w", encoding="utf-8") as f:
+            json.dump({"institut": inst, "elementi": elementi}, f)
 
     def put(tacke, zatvoren):
         if not tacke:
