@@ -507,7 +507,7 @@ def blok_sluzbe(b, ctx):
     avatar = not b.get("bez_avatara")
     kart = []
     for x in b.get("stavke", []):
-        red = [ikona_odeljenja(x.get("ikona") or "") + f'<h3>{e(x["naziv"])}</h3>']
+        red = [f'<div class="sluzba-glava">{ikona_odeljenja(x.get("ikona") or "")}<h3>{e(x["naziv"])}</h3></div>']
         dl = []
         if x.get("rukovodilac"):
             dl.append(f'<div><dt>{oz[0]}</dt><dd>{osoba_html(x["rukovodilac"], avatar)}</dd></div>')
