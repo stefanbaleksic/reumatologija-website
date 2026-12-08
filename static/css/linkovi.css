@@ -1,0 +1,85 @@
+/* Линкови у тексту: црвени (црвена из логотипа) и подвучени, са анимираном подвлаком као на сајту удружења ORS
+   (ors-website static/css/components/link-underline.css).
+
+   Подвлака је позадинска слика (linear-gradient у боји текста), па прати и линк који се прелама у више редова.
+   Анимира се само background-size/position, без промене распореда.
+
+   1. Линкови у тексту (пасуси, листе у тексту, обавештења, табеле): подвлака се види и у мировању
+      (WCAG 1.4.1: линк се не разликује само бојом). На hover/фокус линија „побегне“ удесно и поново се исцрта с лева, дебља.
+   2. Наслови вести (линк без подвлаке у мировању): на hover/фокус линија расте с лева, а кад миш оде, повлачи се удесно.
+
+   Не дира дугмад, картице, мени, иконице и линкове са класом (нпр. a.mono у именику телефона).
+   Уз „смањи покрете“ (prefers-reduced-motion или html.mirno) нема анимације, линија је одмах у крајњем стању.
+   Висок контраст, истакнути линкови, forced-colors и штампа: обична text-decoration подвлака.
+
+   Контраст (WCAG AA, мин. 4,5:1): #B5010C на белој 7,06:1, на сивој траци #E3E4E6 5,55:1;
+   у тамној теми #FC8C80 на #18171D 7,8:1. */
+
+:root{
+  --link-podvlaka-mir: 1px;
+  --link-podvlaka-aktivna: 2px;
+  --link-podvlaka-pomak: .06em;
+  --link-podvlaka-trajanje: .55s;
+  --link-podvlaka-kriva: cubic-bezier(.65, 0, .35, 1);
+}
+
+/* ---------- 1. Линкови у тексту ---------- */
+main :is(p, dd, td, th, figcaption, small, blockquote, span, b, strong, em) > a:not([class]),
+main :is(.prose, .body, .alert, .lista, .legal, .checklist) :is(ul, ol) > li > a:not([class]),
+main :is(ul.lista, ul.legal, ul.checklist) > li > a:not([class]),
+main .alert > div > a:not([class]){
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-size: 100% var(--link-podvlaka-mir);
+  background-position: 0 calc(100% - var(--link-podvlaka-pomak));
+}
+
+main :is(p, dd, td, th, figcaption, small, blockquote, span, b, strong, em) > a:not([class]):is(:hover, :focus-visible),
+main :is(.prose, .body, .alert, .lista, .legal, .checklist) :is(ul, ol) > li > a:not([class]):is(:hover, :focus-visible),
+main :is(ul.lista, ul.legal, ul.checklist) > li > a:not([class]):is(:hover, :focus-visible),
+main .alert > div > a:not([class]):is(:hover, :focus-visible){
+  text-decoration: none;
+  background-size: 100% var(--link-podvlaka-aktivna);
+  animation: link-podvlaka-iznova var(--link-podvlaka-trajanje) var(--link-podvlaka-kriva) both;
+}
+
+/* линија изађе удесно (до 45%), па уђе с лева (од 45%) */
+@keyframes link-podvlaka-iznova{
+  0%{ background-size: 100% var(--link-podvlaka-mir); background-position: 100% calc(100% - var(--link-podvlaka-pomak)); }
+  45%{ background-size: 0% var(--link-podvlaka-mir); background-position: 100% calc(100% - var(--link-podvlaka-pomak)); }
+  45.01%{ background-size: 0% var(--link-podvlaka-aktivna); background-position: 0 calc(100% - var(--link-podvlaka-pomak)); }
+  100%{ background-size: 100% var(--link-podvlaka-aktivna); background-position: 0 calc(100% - var(--link-podvlaka-pomak)); }
+}
+
+/* ---------- 2. Наслови вести: линија само на hover/фокус ---------- */
+main .vest :is(h2, h3) > a:not([class]){
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-size: 0% var(--link-podvlaka-aktivna);
+  background-position: 100% calc(100% - var(--link-podvlaka-pomak));
+  transition: background-size var(--link-podvlaka-trajanje) var(--link-podvlaka-kriva);
+}
+main .vest :is(h2, h3) > a:not([class]):is(:hover, :focus-visible){
+  text-decoration: none;
+  background-size: 100% var(--link-podvlaka-aktivna);
+  background-position: 0 calc(100% - var(--link-podvlaka-pomak));
+}
+
+/* ---------- Без покрета ---------- */
+@media (prefers-reduced-motion: reduce){
+  main a:not([class]):is(:hover, :focus-visible){ animation: none !important; }
+}
+html.mirno main a:not([class]):is(:hover, :focus-visible){ animation: none !important; }
+
+/* ---------- Режими у којима је обична подвлака боља ---------- */
+html:is(.visok-kontrast, .istaknuti-linkovi) main a:not([class]){
+  background-image: none !important; text-decoration-line: underline;
+}
+@media (forced-colors: active){
+  main a:not([class]){ background-image: none !important; text-decoration: underline; }
+}
+@media print{
+  main a:not([class]){ background-image: none !important; text-decoration: underline; }
+}

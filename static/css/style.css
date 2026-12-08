@@ -21,8 +21,8 @@
   --text-default:var(--gl-gray-900);
   --text-subtle:var(--gl-gray-600);
   --text-strong:var(--gl-gray-950);
-  --text-link:#0B5CAD;          /* blue-700 */
-  --text-link-hover:#033464;    /* blue-900 */
+  --text-link:var(--brand-red);         /* црвена из логотипа, 7,06:1 на белој */
+  --text-link-hover:var(--brand-red-hover);
   --text-accent:var(--brand-red);
   --border-default:var(--gl-gray-100);
   --border-strong:var(--gl-gray-200);
@@ -53,7 +53,7 @@
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --bg-default:var(--gl-gray-950); --bg-subtle:#1F1E24; --bg-strong:var(--gl-gray-900); --bg-band:var(--gl-gray-900);
   --text-default:var(--gl-gray-50); --text-subtle:var(--gl-gray-200); --text-strong:#FFFFFF;
-  --text-link:#63A6E9; --text-link-hover:#CBE2F9; --text-accent:#FC8C80;
+  --text-link:#FC8C80; --text-link-hover:#FDD4CD; --text-accent:#FC8C80;
   --border-default:var(--gl-gray-800); --border-strong:var(--gl-gray-700);
   --logo-ink:#FFFFFF;
   --alert-info-bg:#0D2A4A; --alert-info-border:#164A80; --alert-info-icon:#63A6E9;
@@ -69,7 +69,7 @@
 :root[data-theme="dark"]{
   --bg-default:var(--gl-gray-950); --bg-subtle:#1F1E24; --bg-strong:var(--gl-gray-900); --bg-band:var(--gl-gray-900);
   --text-default:var(--gl-gray-50); --text-subtle:var(--gl-gray-200); --text-strong:#FFFFFF;
-  --text-link:#63A6E9; --text-link-hover:#CBE2F9; --text-accent:#FC8C80;
+  --text-link:#FC8C80; --text-link-hover:#FDD4CD; --text-accent:#FC8C80;
   --border-default:var(--gl-gray-800); --border-strong:var(--gl-gray-700);
   --logo-ink:#FFFFFF;
   --alert-info-bg:#0D2A4A; --alert-info-border:#164A80; --alert-info-icon:#63A6E9;
@@ -392,7 +392,7 @@ html:not(.js) .nav-toggle{display:none!important}
 .vest:first-child{border-top:1px solid var(--border-default)}
 .vest h2,.vest h3{font-size:var(--fs-lg)}
 .vest :is(h2,h3) a{color:var(--text-strong);text-decoration:none}
-.vest :is(h2,h3) a:hover{color:var(--text-link);text-decoration:underline}
+.vest :is(h2,h3) a:hover{color:var(--text-link)}
 .vest p{margin:0;color:var(--text-subtle);font-size:var(--fs-sm)}
 .vest-meta{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-3);align-items:center;font-size:var(--fs-sm);color:var(--text-subtle)}
 .vesti-kratko .vest h2,.vest h3{font-size:var(--fs-base)}
