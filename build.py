@@ -1285,7 +1285,7 @@ def preusmerenja():
     да линкови са Google-а, из обележивача и са других сајтова раде и после преласка на нови сајт.
     Ћириличне адресе се пишу у три облика: како их шаље прегледач (%D0…), како их је писао WordPress (%d0…) и декодиране."""
     p = ucitaj("preusmerenja.json")
-    redovi = [f"{r['stara']} {r['nova']} 301" for r in p.get("sablon", [])]
+    redovi = []
     vidjeno = set()
     for stara, nova in p["stranice"].items():
         cilj = "/" + nova   # нова адреса без .html, нпр. o-institutu или prijem-i-zakazivanje#posete
@@ -1300,6 +1300,9 @@ def preusmerenja():
                 if izvor not in vidjeno:
                     vidjeno.add(izvor)
                     redovi.append(f"{izvor} {cilj} 301")
+    # правила са * (динамичка, Cloudflare их прима највише 100) морају бити после сталних адреса:
+    # чим се појави прво динамичко, Cloudflare и сва следећа рачуна као динамичка
+    redovi += [f"{r['stara']} {r['nova']} 301" for r in sorted(p.get("sablon", []), key=lambda r: "*" in r["stara"])]
     return "# Прави build.py из src/podaci/preusmerenja.json\n" + "\n".join(redovi) + "\n"
 
 
