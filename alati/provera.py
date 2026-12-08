@@ -89,11 +89,13 @@ const fs = require('fs');
   for (const s of strane.filter(x => ['index.html', 'en.html', 'kontakt.html'].includes(x))) for (const [w, tema] of [[1280, 'light'], [390, 'dark']]) {
     const p = await b.newPage({viewport: {width: w, height: 900}, colorScheme: tema});
     await p.goto('file://' + dist + '/' + s);
-    await p.click(w < 721 ? '.prikaz-dugme-podnozje' : '.utility .prikaz-dugme');
+    await p.click('.prikaz-dugme-podnozje');
     for (const [opis, klase] of [['панел', ''], ['висок контраст', 'visok-kontrast'], ['слабији вид', 'najveci-tekst visok-kontrast istaknuti-linkovi mirno'],
                                  ['дислексија', 'disleksija razmak levo mirno'], ['читање', 'rezim-citanja bez-slika mirno']]) {
       await p.evaluate(k => { const h = document.documentElement; if (k) { h.classList.add(...k.split(' ')); document.dispatchEvent(new CustomEvent('ri-velicina')); } }, klase);
       if (klase) await p.evaluate(() => document.getElementById('prikaz-prozor').close());
+      /* клик на дугме у подножју спусти страницу: враћа се на врх и чека да се заврши улазак садржаја при скролу */
+      await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(900);
       await p.addScriptTag({content: axe});
       const r = await p.evaluate(() => axe.run(document, {runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice']}));
       const sirina = await p.evaluate(() => document.documentElement.scrollWidth);

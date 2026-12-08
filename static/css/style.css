@@ -482,7 +482,9 @@ html:not(.js) .nav-toggle{display:none!important}
 .baner.s-logom .btn{justify-self:start}
 
 /* Таблет: адреса је у подножју, трака остаје у једном реду */
-@media (max-width:1100px){.utility .utility-adresa{display:none}}
+/* Трака изнад заглавља увек у једном реду: адреса (има је и подножје) се на ужем екрану сакрива, а ако ипак не стане, скраћује се */
+@media (max-width:1199px){.utility .utility-adresa{display:none}}
+@media (min-width:721px){.utility .wrap{flex-wrap:nowrap}.utility ul{flex-wrap:nowrap;white-space:nowrap}.utility .utility-adresa{min-width:0;white-space:nowrap;overflow:hidden}}
 @media (max-width:960px){.utility .u-mail{display:none}}
 /* Телефон: у горњој траци само најважније, у једном реду (имејл и адреса су у подножју и на страници Контакт) */
 @media (max-width:720px){
