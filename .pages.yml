@@ -42,10 +42,57 @@ components:
     type: text
     label: 'Текст (може <strong>, <a href="…">)'
 
+  ilustracija:
+    type: select
+    label: Иконица (исти стил као на картицама одељења)
+    options:
+      values:
+        - { value: '', label: Без иконице }
+        - { value: ambulanta, label: 'Амбуланта (слушалице)' }
+        - { value: infuzija, label: 'Инфузија' }
+        - { value: rehabilitacija, label: 'Рехабилитација (тег)' }
+        - { value: laboratorija, label: 'Лабораторија (епрувета)' }
+        - { value: radiologija, label: 'Радиологија (снимак)' }
+        - { value: krevet, label: 'Болнички кревет' }
+        - { value: deca, label: 'Деца (меда)' }
+        - { value: nauka, label: 'Наука (микроскоп)' }
+        - { value: uput, label: 'Упут' }
+        - { value: dom-zdravlja, label: 'Дом здравља' }
+        - { value: kalendar, label: 'Календар' }
+        - { value: ekran, label: 'Монитор (преглед)' }
+        - { value: sat, label: 'Сат' }
+        - { value: torba, label: 'Торба' }
+        - { value: poseta, label: 'Посете (особе)' }
+        - { value: dokumenta, label: 'Лична карта' }
+        - { value: nalazi, label: 'Налази' }
+        - { value: lek, label: 'Лек' }
+        - { value: beleska, label: 'Белешка' }
+        - { value: pitanja, label: 'Питања' }
+        - { value: spric, label: 'Шприц' }
+        - { value: pluca, label: 'Плућа' }
+        - { value: odluka, label: 'Одлука (квачица)' }
+        - { value: pracenje, label: 'Праћење (графикон)' }
+        - { value: stit, label: 'Штит' }
+        - { value: apoteka, label: 'Апотека (бочица)' }
+        - { value: kicma, label: 'Кичма' }
+        - { value: krvni-sud, label: 'Крвни суд' }
+        - { value: stopalo, label: 'Стопало' }
+        - { value: misic, label: 'Мишић' }
+        - { value: koleno, label: 'Колено' }
+        - { value: kost, label: 'Кост' }
+        - { value: ramena, label: 'Рамена' }
+        - { value: koza, label: 'Кожа' }
+        - { value: saka, label: 'Шака' }
+        - { value: prst, label: 'Прст и хладноћа' }
+        - { value: leptir, label: 'Лептир' }
+        - { value: oko, label: 'Око и кап' }
+        - { value: tacke, label: 'Болне тачке' }
+
   b-naslov:
     label: Наслов одељка
     fields:
       - { name: tekst, label: Наслов, type: string, required: true }
+      - { name: ikona, component: ilustracija }
       - name: nivo
         label: Величина
         type: select
@@ -119,6 +166,7 @@ components:
         fields:
           - { name: naslov, label: 'Наслов корака (или година)', type: string, required: true }
           - { name: tekst, component: kratak-html }
+          - { name: ikona, component: ilustracija }
 
   b-kartice:
     label: Картице (линкови)
@@ -132,20 +180,7 @@ components:
           - { name: naslov, label: Наслов, type: string, required: true }
           - { name: opis, label: Опис, type: string }
           - { name: link, label: 'Линк (нпр. kontakt.html или https://…)', type: string }
-          - name: ikona
-            label: Иконица изнад наслова
-            type: select
-            options:
-              values:
-                - { value: '', label: Без иконице }
-                - { value: ambulanta, label: Амбуланта (слушалице) }
-                - { value: infuzija, label: Инфузија }
-                - { value: rehabilitacija, label: Рехабилитација (тег) }
-                - { value: laboratorija, label: Лабораторија (епрувета) }
-                - { value: radiologija, label: Радиологија (снимак) }
-                - { value: krevet, label: Болнички кревет }
-                - { value: deca, label: Деца (меда) }
-                - { value: nauka, label: Наука (микроскоп) }
+          - { name: ikona, component: ilustracija }
 
   b-baner:
     label: Банер (истакнут позив на дну)
@@ -183,6 +218,7 @@ components:
           - { name: telefoni, label: Телефон, type: string }
           - { name: email, label: Имејл, type: string }
           - { name: napomena, component: kratak-html }
+          - { name: ikona, component: ilustracija }
 
   b-brojke:
     label: Бројке
