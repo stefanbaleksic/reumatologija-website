@@ -105,6 +105,13 @@ components:
         - { value: zgrada, label: 'Институција' }
         - { value: srce, label: 'Срце' }
         - { value: lekar, label: 'Лекар' }
+        - { value: aktovka, label: 'Актовка (управа)' }
+        - { value: sestra, label: 'Капа сестре' }
+        - { value: korpa, label: 'Корпа (набавке)' }
+        - { value: megafon, label: 'Мегафон' }
+        - { value: racun, label: 'Рачун' }
+        - { value: alat, label: 'Кључ (техника)' }
+        - { value: lokacija, label: 'Мапа' }
 
   b-naslov:
     label: Наслов одељка
