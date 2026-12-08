@@ -213,6 +213,7 @@ out geom;"""
         velicina = 21 if sirina >= 18 else 19
         potrebno = len(ime) * velicina * 0.68 + 24
         if duz < potrebno or len(p) < 2 or not ugao_ok(p):
+            print(f"  натпис {ime}: видљиво {duz:.0f} m, треба {potrebno:.0f}, право: {len(p) >= 2 and ugao_ok(p)}", file=sys.stderr)
             continue
         if p[-1][0] < p[0][0]:
             p = p[::-1]
@@ -239,6 +240,7 @@ out geom;"""
         mesta = sorted((duz * k / 20 for k in range(1, 20)), key=lambda m: abs(m - duz / 2))
         sredina = next((m for m in mesta if potrebno / 2 <= m <= duz - potrebno / 2 and slobodno(m)), None)
         if sredina is None:
+            print(f"  натпис {ime}: нема места (игла или други натпис)", file=sys.stderr)
             continue
         zauzeto.append(tacka(sredina))
         n = len(defs)
