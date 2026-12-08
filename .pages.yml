@@ -711,6 +711,12 @@ content:
         path: src/podaci/stranice/informator-o-radu.json
         format: json
         fields: *polja-stranice
+      - name: stranica-zalihe-i-oprema
+        label: Залихе лекова и медицинска опрема
+        type: file
+        path: src/podaci/stranice/zalihe-i-oprema.json
+        format: json
+        fields: *polja-stranice
       - name: stranica-privatnost
         label: Заштита података и колачићи
         type: file
@@ -763,6 +769,12 @@ content:
         label: 'Отворени поступак (архива)'
         type: file
         path: src/podaci/stranice/arhiva-otvoreni-postupak.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-arhiva-centralizovane-nabavke
+        label: 'Централизоване јавне набавке (архива)'
+        type: file
+        path: src/podaci/stranice/arhiva-centralizovane-nabavke.json
         format: json
         fields: *polja-stranice
       - name: stranica-arhiva-pregovaracki-postupak
