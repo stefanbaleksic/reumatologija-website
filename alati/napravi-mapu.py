@@ -167,7 +167,7 @@ out geom;"""
     # Натписи улица: најдужи видљиви комад сваке улице, текст увек слева надесно
     def iseci(p):
         """Најдужи низ узастопних тачака у видљивом делу (уз мали руб)."""
-        r = 14
+        r = 22
         najbolji, tekuci = [], []
         for x, y in p:
             if r <= x <= SIRINA - r and r <= y <= VISINA - r:
@@ -198,10 +198,11 @@ out geom;"""
         sirina = max(s for s, _ in komadi)
         najbolji = max((iseci(p) for _, p in komadi), key=duzina)
         kandidati.append((sirina, duzina(najbolji), ime, najbolji))
-    kandidati.sort(key=lambda k: (-k[0], -k[1]))
+    # Улица Института прва, па шире и дуже улице
+    kandidati.sort(key=lambda k: (k[2] not in ("Ресавска", "Resavska"), -k[0], -k[1]))
     for sirina, duz, ime, p in kandidati:
         velicina = 21 if sirina >= 18 else 19
-        potrebno = len(ime) * velicina * 0.56 + 20
+        potrebno = len(ime) * velicina * 0.68 + 24
         if duz < potrebno or len(p) < 2 or not ugao_ok(p):
             continue
         if p[-1][0] < p[0][0]:
