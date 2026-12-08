@@ -525,6 +525,8 @@ content:
                     list: true
                     fields:
                       - { name: tekst, component: kratak-html }
+                  - { name: mapa_link, label: Мапа (линк ка Google мапама), type: string, description: "Кад је попуњено, приказује се мапа околине Института; клик на њу отвара овај линк." }
+                  - { name: mapa_opis, label: Опис мапе за читаче екрана, type: string }
                   - { name: telefon, label: Телефон, type: string }
                   - { name: email, label: Имејл, type: string }
                   - { name: dugme_tekst, label: Текст дугмета, type: string }
