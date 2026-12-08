@@ -42,7 +42,39 @@ def e(tekst):
 
 def bogat(tekst):
     """Текст из CMS-а у коме су дозвољене основне ознаке (<strong>, <a>, <p>...)."""
-    return ors_link(str(tekst or ""))
+    return ors_link(auto_linkovi(str(tekst or "")))
+
+
+MEJL_RE = re.compile(r"(?<![\w.@+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}(?![\w@-])")
+# 011/3600-931, 011 3600 931, 064 852 2826, +381 11 3600 931 (без бројева у датумима, ценама и сл.)
+TELEFON_RE = re.compile(r"(?<![\w/.,+-])(?:\+381[ /]?\d{2}|0\d{1,2})[/ ]?\d{3,4}[- ]?\d{3,4}(?:[- ]\d{2,4})?(?![\w/-])")
+
+
+def auto_linkovi(t):
+    """Имејл адресе и телефони у тексту постају линкови (mailto:/tel:), осим ако су већ у <a> или у атрибуту."""
+    if "@" not in t and not re.search(r"\d", t):
+        return t
+    delovi = re.split(r"(<[^>]*>)", t)
+    u_linku = 0
+    for i, d in enumerate(delovi):
+        if i % 2:
+            if re.match(r"<a[\s>]", d, re.I):
+                u_linku += 1
+            elif re.match(r"</a\s*>", d, re.I):
+                u_linku = max(0, u_linku - 1)
+            continue
+        if u_linku or not d:
+            continue
+        d = MEJL_RE.sub(lambda m: f'<a href="mailto:{m.group()}">{m.group()}</a>', d)
+        d = re.sub(r"(<a [^>]*>.*?</a>)|" + TELEFON_RE.pattern,
+                   lambda m: m.group(1) or _tel_link(m.group()), d)
+        delovi[i] = d
+    return "".join(delovi)
+
+
+def _tel_link(broj):
+    href = tel_href(broj)
+    return f'<a href="{href}"><span class="nobr">{broj}</span></a>' if href else broj
 
 
 def ors_link(t):
@@ -141,9 +173,9 @@ def _verzija(put):
 
 
 def _sajt_css():
-    """fontovi.css + style.css у један смањен фајл (један захтев мање који блокира приказ)."""
+    """fontovi.css + style.css + linkovi.css + prikaz.css у један смањен фајл (један захтев мање који блокира приказ)."""
     t = ""
-    for ime in ("fontovi.css", "style.css", "prikaz.css"):
+    for ime in ("fontovi.css", "style.css", "linkovi.css", "prikaz.css"):
         with open(os.path.join(STATIC, "css", ime), encoding="utf-8") as f:
             t += f.read() + "\n"
     t = re.sub(r"/\*.*?\*/", "", t, flags=re.S)

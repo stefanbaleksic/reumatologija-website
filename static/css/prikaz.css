@@ -120,13 +120,13 @@ html.razmak main p{margin-bottom:1.2em}
 /* Поравнање лево */
 html.levo :is(main,.site-footer) *{text-align:left!important}
 
-/* Висок контраст: јачи текст, ивице и линкови (светла и тамна тема) */
-html.visok-kontrast{--text-default:var(--gl-gray-950);--text-subtle:var(--gl-gray-900);--text-strong:#000;--text-link:#033464;--text-link-hover:#000;
+/* Висок контраст: јачи текст, ивице и линкови (светла и тамна тема). Линкови тамније/светлије црвени: #8F0009 на белој 9,67:1, #FDD4CD на црној 15,5:1 */
+html.visok-kontrast{--text-default:var(--gl-gray-950);--text-subtle:var(--gl-gray-900);--text-strong:#000;--text-link:#8F0009;--text-link-hover:#000;
   --border-default:var(--gl-gray-700);--border-strong:var(--gl-gray-900);--bg-subtle:#FFFFFF;--bg-band:#FFFFFF;--bg-strong:var(--gl-gray-50);--focus-ring:#033464}
 html.visok-kontrast[data-theme="dark"]{--bg-default:#000;--bg-subtle:#000;--bg-band:#000;--bg-strong:var(--gl-gray-950);--text-default:#FFFFFF;--text-subtle:var(--gl-gray-50);--text-strong:#FFFFFF;
-  --text-link:#CBE2F9;--text-link-hover:#FFFFFF;--border-default:var(--gl-gray-400);--border-strong:var(--gl-gray-200);--focus-ring:#FFFFFF}
+  --text-link:#FDD4CD;--text-link-hover:#FFFFFF;--border-default:var(--gl-gray-400);--border-strong:var(--gl-gray-200);--focus-ring:#FFFFFF}
 @media (prefers-color-scheme:dark){html.visok-kontrast:not([data-theme="light"]){--bg-default:#000;--bg-subtle:#000;--bg-band:#000;--bg-strong:var(--gl-gray-950);--text-default:#FFFFFF;--text-subtle:var(--gl-gray-50);--text-strong:#FFFFFF;
-  --text-link:#CBE2F9;--text-link-hover:#FFFFFF;--border-default:var(--gl-gray-400);--border-strong:var(--gl-gray-200);--focus-ring:#FFFFFF}}
+  --text-link:#FDD4CD;--text-link-hover:#FFFFFF;--border-default:var(--gl-gray-400);--border-strong:var(--gl-gray-200);--focus-ring:#FFFFFF}}
 html.visok-kontrast main a:not(.btn){text-decoration-line:underline}
 
 /* Истакнути линкови */
