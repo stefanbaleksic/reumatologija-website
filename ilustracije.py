@@ -280,6 +280,12 @@ IKONE["novine"] = (f'<path d="M10 8h30a2 2 0 0 1 2 2v28a4 4 0 0 1-4 4H10a4 4 0 0
 NAZIVI["novine"] = "Новине"
 
 
+# интерна акта: фасцикла са параграфом
+IKONE["fascikla"] = (f'<path d="M5 12a2 2 0 0 1 2-2h11l4 4h19a2 2 0 0 1 2 2v22a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z" {W}/><path d="M5 19h38" {K}/>'
+                     f'<path d="M27 24.5a3 3 0 1 0-4.5 2.6l3 1.6a3 3 0 1 1-4.5 2.6M24 27.6a2.6 2.6 0 0 0 0 4.6" fill="none" stroke="{R}" stroke-width="2.2" stroke-linecap="round"/>')
+NAZIVI["fascikla"] = "Фасцикла (акта)"
+
+
 def ikona(ime, klasa="odeljenje-ikona"):
     """Иконица за картицу, корак, службу или наслов (украсна, читач екрана је прескаче јер наслов већ каже све)."""
     if ime not in IKONE:

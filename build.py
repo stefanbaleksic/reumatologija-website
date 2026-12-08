@@ -753,7 +753,7 @@ def pocetna(vesti):
     ostale = [v for v in vesti if not v.get("istaknuto")][:3]
     telefoni = blok_telefoni({"stavke": p["telefoni"]}, None)
     javnost = "".join(
-        f'<li><a {link_attr(j["link"])}>{ikona("doc")}<span><strong>{e(j["naslov"])}</strong><small>{e(j["opis"])}</small></span>{ikona("chevron-right", "icon chev")}</a></li>'
+        f'<li><a {link_attr(j["link"])}>{ikona_odeljenja(j.get("ikona") or "", "odeljenje-ikona javnost-ikona") or ikona("doc")}<span><strong>{e(j["naslov"])}</strong><small>{e(j["opis"])}</small></span>{ikona("chevron-right", "icon chev")}</a></li>'
         for j in p["javnost"])
     main = f'''<main id="sadrzaj" tabindex="-1">
 <section class="hero" aria-labelledby="hero-naslov"><div class="wrap">

@@ -240,6 +240,8 @@ section.block + section.block{border-top:1px solid var(--border-default)}
 .grid-links strong{display:block;font-weight:600;color:var(--text-strong)}
 .grid-links small{display:block;font-size:var(--fs-sm);color:var(--text-subtle)}
 .grid-links .chev{margin-left:auto}
+.grid-links a:has(.javnost-ikona){gap:var(--sp-4)}
+.javnost-ikona{width:2.75rem;height:2.75rem}
 
 /* Footer */
 .site-footer{background:var(--bg-strong);border-top:1px solid var(--border-default);font-size:var(--fs-sm);color:var(--text-subtle)}
