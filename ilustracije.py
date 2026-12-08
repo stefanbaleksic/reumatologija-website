@@ -244,6 +244,36 @@ NAZIVI.update({
 })
 
 
+# ---- трећа серија: контакт (управа и немедицинске службе)
+IKONE.update({
+    # кабинет директора: актовка
+    "aktovka": (f'<path d="M18 14v-3a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3" {K}/><rect x="5" y="14" width="38" height="26" rx="3" {W}/>'
+                f'<path d="M5 25h38" {K}/><rect x="20" y="22" width="8" height="6" rx="1.5" {RF}/>'),
+    # главна сестра: капа са крстом
+    "sestra": (f'<path d="M8 30V16c5-5 11-7 16-7s11 2 16 7v14z" {W}/><path d="M8 30h32v6H8z" {W}/>'
+               f'<path d="M22 14h4v4h4v4h-4v4h-4v-4h-4v-4h4z" {RF}/>'),
+    # јавне набавке: корпа
+    "korpa": (f'<path d="M3 8h6l5 22h24l4-15H12" {W}/><path d="M14 30l-2 5h28" {K}/>'
+              f'<circle cx="17" cy="40" r="3" {W}/><circle cx="35" cy="40" r="3" {W}/><path d="M18 21h18" {KR}/>'),
+    # односи с јавношћу: мегафон
+    "megafon": (f'<path d="M6 19h8l20-10v30L14 29H6z" {W}/><path d="M14 19v10" {K}/><path d="M12 29l3 11h5l-2-10" {K}/>'
+                f'<path d="M39 18a8 8 0 0 1 0 12" {KR}/><path d="M42 13a14 14 0 0 1 0 22" {KR}/>'),
+    # фактурисање: рачун
+    "racun": (f'<path d="M11 5h26v38l-4.3-3-4.4 3-4.3-3-4.4 3-4.3-3-4.3 3z" {W}/><path d="M16 13h16M16 19h16M16 25h9" {K}/>'
+              f'<path d="M26 32h6" fill="none" stroke="{R}" stroke-width="3" stroke-linecap="round"/>'),
+    # техничка служба: кључ
+    "alat": (f'<path d="M30 6a9 9 0 0 0-8.5 12L7 32.5a4 4 0 0 0 5.7 5.7L27.3 23.6A9 9 0 0 0 39.5 14l-5.3 5.3-5-1-1-5L33.5 8A9 9 0 0 0 30 6z" {W}/>'
+             f'<circle cx="10.5" cy="35" r="2.2" {RF}/><path d="M33 33h8M37 29v8" {KR}/>'),
+    # како до нас: ознака на мапи
+    "lokacija": (f'<path d="M6 14l11-5 14 5 11-5v27l-11 5-14-5-11 5z" {W}/><path d="M17 9v27M31 14v27" {K}/>'
+                 f'<path d="M24 31s-7-7-7-12a7 7 0 0 1 14 0c0 5-7 12-7 12z" fill="{R}" stroke="{C}" stroke-width="2" stroke-linejoin="round"/>'
+                 f'<circle cx="24" cy="19" r="2.4" fill="{B}"/>'),
+})
+
+NAZIVI.update({"aktovka": "Актовка (управа)", "sestra": "Капа сестре", "korpa": "Корпа (набавке)", "megafon": "Мегафон",
+               "racun": "Рачун", "alat": "Кључ (техника)", "lokacija": "Мапа"})
+
+
 def ikona(ime, klasa="odeljenje-ikona"):
     """Иконица за картицу, корак, службу или наслов (украсна, читач екрана је прескаче јер наслов већ каже све)."""
     if ime not in IKONE:
