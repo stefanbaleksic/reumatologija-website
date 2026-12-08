@@ -1,0 +1,184 @@
+/* Панел „Приказ и приступачност” и режими које укључује (по узору на нови ОРС сајт: ors-website
+   static/css/patterns/display-panel.css, components/toggle-switch.css, components/segmented-control.css, modes/*.css),
+   прилагођено токенима Института (Pajamas сива, црвена из логотипа). Опције су класе на <html> (види js/site.js). */
+
+/* ---------- Дугме „Приказ” (горња трака и подножје) ---------- */
+html:not(.js) .prikaz-dugme,html:not(.js) .izlaz-citanja{display:none!important}
+.prikaz-dugme{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:2rem;padding:var(--sp-1) var(--sp-3) var(--sp-1) var(--sp-2);
+  font:500 var(--fs-sm)/1.25 var(--font-sans);color:var(--text-default);background:var(--bg-default);border:1px solid var(--border-strong);border-radius:var(--radius-base);cursor:pointer;white-space:nowrap}
+.prikaz-dugme:hover{background:var(--bg-strong);color:var(--text-strong)}
+.prikaz-dugme[aria-expanded="true"]{border-color:var(--brand-red);box-shadow:inset 0 0 0 1px var(--brand-red)}
+.prikaz-dugme .ikona-pristupacnost{width:1.25rem;height:1.25rem;fill:none}
+.utility .u-prikaz{gap:var(--sp-2)}
+.footer-bottom .wrap{align-items:center}
+.prikaz-dugme-podnozje{min-height:2.5rem}
+
+/* ---------- Прозор: цела висина, уз десну ивицу; страница иза само благо затамњена ---------- */
+.prikaz-prozor{position:fixed;inset:0 0 0 auto;margin:0;height:100dvh;max-height:100dvh;width:min(400px,100vw);max-width:100vw;padding:0;border:0;
+  border-left:1px solid var(--border-default);border-radius:0;background:var(--bg-default);color:var(--text-default);box-shadow:var(--shadow-md);overflow:hidden;font-size:var(--fs-base)}
+.prikaz-prozor[open]{display:block}
+.prikaz-prozor::backdrop{background:rgba(5,5,6,.24)}
+html:not(.mirno) .prikaz-prozor[open]{animation:pr-ulaz .26s cubic-bezier(.2,0,0,1) both}
+html:not(.mirno) .prikaz-prozor.is-closing{animation:pr-izlaz .18s cubic-bezier(.3,0,1,1) both}
+@keyframes pr-ulaz{from{transform:translateX(100%)}to{transform:none}}
+@keyframes pr-izlaz{from{transform:none}to{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){html:not(.pokreti) .prikaz-prozor{animation:none!important}}
+
+.pr-okvir{display:flex;flex-direction:column;height:100%}
+.pr-zaglavlje{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);padding:var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-5);border-bottom:1px solid var(--border-default)}
+.pr-zaglavlje h2{font-size:var(--fs-lg);line-height:1.4}
+.pr-zatvori{display:grid;place-items:center;width:2.75rem;height:2.75rem;border:0;border-radius:var(--radius-base);background:none;color:var(--text-default);cursor:pointer}
+.pr-zatvori:hover{background:var(--bg-strong)}
+.pr-telo{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:var(--sp-1) var(--sp-5) var(--sp-5)}
+.pr-grupa{display:grid;gap:var(--sp-2);padding:var(--sp-4) 0 var(--sp-1)}
+.pr-grupa+.pr-grupa{border-top:1px solid var(--border-default)}
+.pr-grupa h3{font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.06em;color:var(--text-subtle);font-weight:600;margin-bottom:2px}
+.pr-oznaka{font-weight:600;font-size:var(--fs-sm)}
+.pr-oznaka-tiho{font-weight:400;color:var(--text-subtle)}
+.pr-podnozje{padding:var(--sp-3) var(--sp-5) calc(var(--sp-3) + env(safe-area-inset-bottom,0px));border-top:1px solid var(--border-default)}
+.pr-podnozje .btn{width:100%}
+.pr-linkovi{margin-top:var(--sp-3);text-align:center;font-size:var(--fs-sm)}
+.pr-prijava{font-weight:600}
+@media (max-width:543.98px){.prikaz-prozor{border-left:0}.pr-telo,.pr-zaglavlje,.pr-podnozje{padding-left:var(--sp-4);padding-right:var(--sp-4)}}
+
+/* Прекидачи (Pajamas GlToggle: цео ред је дугме са aria-pressed) */
+.pr-prekidac{display:grid;grid-template-columns:1fr auto;column-gap:var(--sp-4);align-items:center;width:100%;min-height:3.5rem;padding:var(--sp-2) var(--sp-3);text-align:left;
+  font:inherit;color:var(--text-default);background:var(--bg-default);border:1px solid var(--border-default);border-radius:var(--radius-base);cursor:pointer}
+.pr-prekidac:hover{background:var(--bg-subtle);border-color:var(--border-strong)}
+.pr-prekidac .pr-ime{grid-column:1;font-weight:600;font-size:var(--fs-sm);line-height:1.35}
+.pr-prekidac .pr-opis,.pr-opis-mala{grid-column:1;display:block;font-size:var(--fs-xs);line-height:1.4;color:var(--text-subtle)}
+.pr-prekidac::after{content:"";grid-column:2;grid-row:1/span 3;width:2.5rem;height:1.5rem;border-radius:999px;
+  background:radial-gradient(circle .5rem at .75rem 50%,#fff 96%,transparent) no-repeat,var(--gl-gray-500)}
+.pr-prekidac[aria-pressed="true"]{border-color:var(--brand-red);box-shadow:inset 0 0 0 1px var(--brand-red)}
+.pr-prekidac[aria-pressed="true"]::after{background:radial-gradient(circle .5rem at 1.75rem 50%,#fff 96%,transparent) no-repeat,var(--brand-red)}
+.disleksija-primer{font-family:"OpenDyslexic",sans-serif;font-size:var(--fs-sm);color:var(--text-default)}
+
+/* Величина текста: три корака (Pajamas GlSegmentedControl) */
+.pr-segment{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:3px;margin-bottom:var(--sp-1);background:var(--bg-strong);border:1px solid var(--border-default);border-radius:var(--radius-base)}
+.pr-segment button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:3.5rem;padding:var(--sp-1);font:inherit;line-height:1.2;color:var(--text-default);background:none;border:1px solid transparent;border-radius:var(--radius-base);cursor:pointer}
+.pr-segment button:hover{background:var(--bg-default)}
+.pr-segment button[aria-pressed="true"]{background:var(--bg-default);border-color:var(--border-strong);box-shadow:var(--shadow-sm);font-weight:600}
+.pr-a{font-weight:700;font-size:1rem}
+.pr-a1{font-size:1.2rem}
+.pr-a2{font-size:1.4rem}
+.pr-a-ime{font-size:var(--fs-xs);color:var(--text-subtle)}
+.pr-segment button[aria-pressed="true"] .pr-a-ime{color:var(--text-default)}
+
+/* Режими вида: узорак боја показује шта филтер ради */
+.pr-vid{display:grid;gap:6px}
+.pr-vid button{display:grid;grid-template-columns:1.75rem 1fr;column-gap:var(--sp-3);align-items:center;width:100%;min-height:3rem;padding:var(--sp-2) var(--sp-3);text-align:left;font:inherit;cursor:pointer;
+  color:var(--text-default);background:var(--bg-default);border:1px solid var(--border-default);border-radius:var(--radius-base)}
+.pr-vid button:hover{background:var(--bg-subtle)}
+.pr-vid button[aria-pressed="true"]{border-color:var(--brand-red);box-shadow:inset 0 0 0 1px var(--brand-red)}
+.pr-vid .pr-vid-uzorak{grid-row:span 2;width:1.75rem;height:1.75rem;border-radius:50%;border:1px solid var(--border-strong);
+  background:conic-gradient(#B5010C 0 25%,#108548 0 50%,#1F75CB 0 75%,#E9BE74 0)}
+.pr-vid [data-vid="sivo"] .pr-vid-uzorak{filter:grayscale(1)}
+.pr-vid [data-vid="prigusene"] .pr-vid-uzorak{filter:saturate(.45) brightness(.96)}
+.pr-vid [data-vid="tople"] .pr-vid-uzorak{filter:sepia(.35) saturate(.9)}
+.pr-vid [data-vid="jace"] .pr-vid-uzorak{filter:saturate(1.6) contrast(1.12)}
+.pr-vid [data-vid="crveno-zelena"] .pr-vid-uzorak{filter:url(#vid-crveno-zelena)}
+.pr-vid [data-vid="plavo-zuta"] .pr-vid-uzorak{filter:url(#vid-plavo-zuta)}
+.pr-vid .pr-ime{font-weight:600;font-size:var(--fs-sm)}
+.pr-vid .pr-opis{grid-column:2;font-size:var(--fs-xs);color:var(--text-subtle)}
+
+@media (forced-colors:active){
+  .pr-prekidac::after{border:1px solid ButtonText}
+  .pr-prekidac[aria-pressed="true"]::after{background:Highlight}
+  .pr-segment button[aria-pressed="true"],.pr-vid button[aria-pressed="true"],.pr-prekidac[aria-pressed="true"]{outline:2px solid Highlight}
+}
+
+/* ---------- Режими ---------- */
+/* Величина текста: сви размери на сајту су у rem, па расту заједно */
+html.veci-tekst{font-size:118.75%}
+html.najveci-tekst{font-size:137.5%}
+
+/* Већи текст на ширем екрану: мени као на таблету (класу uski-meni поставља js/site.js) */
+html.uski-meni .site-header .nav-toggle{display:inline-flex}
+html.uski-meni .nav{position:absolute;left:0;right:0;top:100%;background:var(--bg-default);border-bottom:1px solid var(--border-default);box-shadow:var(--shadow-md);padding:var(--sp-2) max(16px,env(safe-area-inset-right,0px)) var(--sp-4) max(16px,env(safe-area-inset-left,0px));max-height:calc(100dvh - 4.5rem);overflow-y:auto}
+html.uski-meni .nav[hidden]{display:none!important}
+html.uski-meni .nav>ul{flex-direction:column;align-items:stretch}
+html.uski-meni .nav-link{width:100%;justify-content:space-between;padding:var(--sp-3);font-size:var(--fs-base)}
+html.uski-meni .dropdown{position:static;box-shadow:none;border:0;border-left:2px solid var(--border-default);border-radius:0;margin:0 0 var(--sp-2) var(--sp-3);min-width:0}
+html:is(.veci-tekst,.najveci-tekst,.rezim-citanja,.razmak,.disleksija) .utility ul{flex-wrap:wrap}
+@media (max-width:720px){
+  .utility .prikaz-dugme span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .utility .prikaz-dugme{min-height:2.75rem;min-width:2.75rem;justify-content:center;padding:var(--sp-1)}
+  .utility .izlaz-citanja{min-height:2.75rem}
+}
+
+/* Фонт за дислексију (OpenDyslexic, SIL OFL 1.1, fonts/OFL-OpenDyslexic.txt). Нема ћириличних слова: ћирилица остаје у Inter-у. */
+@font-face{font-family:"OpenDyslexic";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/opendyslexic-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"OpenDyslexic";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/opendyslexic-latin-700-normal.woff2) format("woff2")}
+html.disleksija{--font-sans:"OpenDyslexic","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+html.disleksija body{line-height:1.8;word-spacing:.08em}
+html.disleksija :is(h1,h2,h3,h4){letter-spacing:0;line-height:1.3}
+
+/* Већи размак (WCAG 1.4.12: редови 1,5+, пасуси 2×, слова 0,12 и речи 0,16 величине слова) */
+html.razmak :is(main,.site-footer) :is(p,li,dd,dt,td,th,blockquote,figcaption,label,h1,h2,h3,h4,summary){line-height:1.9!important;letter-spacing:.06em!important;word-spacing:.16em!important}
+html.razmak main p{margin-bottom:1.2em}
+
+/* Поравнање лево */
+html.levo :is(main,.site-footer) *{text-align:left!important}
+
+/* Висок контраст: јачи текст, ивице и линкови (светла и тамна тема). Линкови тамније/светлије црвени: #8F0009 на белој 9,67:1, #FDD4CD на црној 15,5:1 */
+html.visok-kontrast{--text-default:var(--gl-gray-950);--text-subtle:var(--gl-gray-900);--text-strong:#000;--text-link:#8F0009;--text-link-hover:#000;
+  --border-default:var(--gl-gray-700);--border-strong:var(--gl-gray-900);--bg-subtle:#FFFFFF;--bg-band:#FFFFFF;--bg-strong:var(--gl-gray-50);--focus-ring:#033464}
+html.visok-kontrast[data-theme="dark"]{--bg-default:#000;--bg-subtle:#000;--bg-band:#000;--bg-strong:var(--gl-gray-950);--text-default:#FFFFFF;--text-subtle:var(--gl-gray-50);--text-strong:#FFFFFF;
+  --text-link:#FDD4CD;--text-link-hover:#FFFFFF;--border-default:var(--gl-gray-400);--border-strong:var(--gl-gray-200);--focus-ring:#FFFFFF}
+@media (prefers-color-scheme:dark){html.visok-kontrast:not([data-theme="light"]){--bg-default:#000;--bg-subtle:#000;--bg-band:#000;--bg-strong:var(--gl-gray-950);--text-default:#FFFFFF;--text-subtle:var(--gl-gray-50);--text-strong:#FFFFFF;
+  --text-link:#FDD4CD;--text-link-hover:#FFFFFF;--border-default:var(--gl-gray-400);--border-strong:var(--gl-gray-200);--focus-ring:#FFFFFF}}
+html.visok-kontrast main a:not(.btn){text-decoration-line:underline}
+
+/* Истакнути линкови */
+html.istaknuti-linkovi :is(main,.site-footer,.utility) a:not(.btn){text-decoration-line:underline;text-decoration-thickness:2px;text-underline-offset:.22em;font-weight:700}
+html.istaknuti-linkovi main a:not(.btn):hover{background:var(--alert-info-bg)}
+
+/* Режими вида: један филтер боја за целу страницу */
+.vid-filteri{position:absolute;width:0;height:0;overflow:hidden}
+html.vid-sivo{filter:grayscale(1)}
+html.vid-prigusene{filter:saturate(.45) brightness(.96)}
+html.vid-tople{filter:sepia(.35) saturate(.9)}
+html.vid-jace{filter:saturate(1.6) contrast(1.12)}
+html.vid-crveno-zelena{filter:url(#vid-crveno-zelena)}
+html.vid-plavo-zuta{filter:url(#vid-plavo-zuta)}
+
+/* Смањи покрете (као системско „reduce motion”); класа pokreti поништава системско подешавање */
+html.mirno{scroll-behavior:auto!important}
+html.mirno *,html.mirno *::before,html.mirno *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+html.mirno .scroll-reveal{opacity:1!important;translate:none!important}
+
+/* Већи курсор и јачи фокус */
+html.veliki-kursor,html.veliki-kursor body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M5 3v31l8.5-8 5.5 12 5.5-2.5-5.5-12H30z' fill='%23111' stroke='%23fff' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 5 3,auto}
+html.veliki-kursor :is(a,button,summary,label,select,[role="button"],input[type="checkbox"],input[type="radio"]){cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M14 4.5c1.7 0 3 1.3 3 3V17l1.4-.3c1.4-.2 2.6.6 3 1.8l.2.6 1.5-.3c1.4-.2 2.7.6 3 1.9l.1.4 1.3-.2c1.6-.2 3 .9 3.2 2.5l.3 6.1c.1 3.5-2 6.7-5.3 7.8l-1.8.5c-3.3 1-6.9-.3-8.8-3.2L8.5 26c-.9-1.4-.5-3.2.9-4.1 1.2-.8 2.8-.6 3.6.5V7.5c0-1.7-.7-3 1-3z' fill='%23fff' stroke='%23111' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E") 14 4,pointer}
+html.veliki-kursor :is(input:not([type="checkbox"]):not([type="radio"]),textarea){cursor:text}
+html.veliki-kursor :focus-visible{outline:4px solid var(--focus-ring)!important;outline-offset:3px!important;box-shadow:0 0 0 9px var(--bg-default)!important}
+
+/* Режим читања: остаје само текст (мени, бочна колона и доња трака се сакривају) */
+html:not(.rezim-citanja) .izlaz-citanja{display:none!important}
+html.rezim-citanja .izlaz-citanja{min-height:2rem;padding:var(--sp-1) var(--sp-3)}
+html.rezim-citanja :is(.nav,.nav-toggle,.nav-cta,.doc-side,.toc-mobilni,.donja-traka,.site-footer .wrap>nav,.page-head-media,.u-trazi){display:none!important}
+html.rezim-citanja .doc-layout{display:block;max-width:46rem;margin-inline:auto}
+html.rezim-citanja .page-head .wrap{max-width:46rem;grid-template-columns:1fr}
+html.rezim-citanja .doc-main{font-size:1.12em;line-height:1.8}
+
+/* Лењир за читање: светла трака, остатак екрана благо затамњен */
+.lenjir{position:fixed;left:0;right:0;top:0;height:3.2em;z-index:2147483000;pointer-events:none;border-block:2px solid var(--brand-red);box-shadow:0 0 0 100vmax rgba(5,5,6,.35);will-change:transform}
+
+/* Сакриј слике (логотип и иконице остају) */
+html.bez-slika main :is(img,picture,video,iframe,figure:has(img),.hero-foto,.page-head-media){display:none!important}
+html.bez-slika .hero-foto+.contact-card{margin:0}
+html.bez-slika .page-head-grid{grid-template-columns:1fr}
+
+@media print{.prikaz-dugme,.prikaz-prozor,.lenjir,.izlaz-citanja{display:none!important}}
+
+/* Већи текст на уском телефону: дугме „Мени” само са иконицом (натпис остаје читачу екрана), да заглавље стане у екран */
+@media (max-width:480px){
+  html:is(.veci-tekst,.najveci-tekst,.disleksija) .site-header .nav-toggle span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  html:is(.veci-tekst,.najveci-tekst,.disleksija) .site-header .nav-toggle{min-width:2.75rem;padding-inline:var(--sp-2)}
+  html:is(.veci-tekst,.najveci-tekst,.disleksija) .brand{min-width:0}
+}
+
+/* Већи текст, фонт за дислексију и већи размак: дуге речи и адресе се преламају, да ништа не излази из екрана (WCAG 1.4.10) */
+html:is(.veci-tekst,.najveci-tekst,.disleksija,.razmak) :is(main,.site-footer){overflow-wrap:anywhere}
+html:is(.veci-tekst,.najveci-tekst,.disleksija,.razmak) .alert>div{min-width:0}
+html:is(.veci-tekst,.najveci-tekst,.disleksija,.razmak) .crumbs :is(li,span,a){white-space:normal}

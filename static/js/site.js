@@ -1,10 +1,181 @@
+/* --- Панел „Приказ и приступачност” (исте опције као на новом ОРС сајту, ors-website static/js/site.js).
+   Опције су класе на <html>; избор се памти у localStorage (кључеви ri-*), не шаље се никоме.
+   Скрипта у <head> (prikaz.py, GLAVA_SKRIPTA) их примењује пре првог приказа. --- */
+(function(){
+  var html = document.documentElement;
+  var prozor = document.getElementById('prikaz-prozor');
+  var dugmad = document.querySelectorAll('.prikaz-dugme');
+  function procitaj(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function sacuvaj(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+  function obrisi(k){ try { localStorage.removeItem(k); } catch(e){} }
+  var OPCIJE = {
+    disleksija: ['disleksija', 'ri-disleksija'], kontrast: ['visok-kontrast', 'ri-kontrast'],
+    razmak: ['razmak', 'ri-razmak'], levo: ['levo', 'ri-levo'], linkovi: ['istaknuti-linkovi', 'ri-linkovi'],
+    mirno: ['mirno', 'ri-mirno'], kursor: ['veliki-kursor', 'ri-kursor'],
+    lenjir: ['lenjir-ukljucen', 'ri-lenjir'], slike: ['bez-slika', 'ri-slike'], citanje: ['rezim-citanja', 'ri-citanje']
+  };
+  var VIDOVI = ['sivo', 'prigusene', 'tople', 'jace', 'crveno-zelena', 'plavo-zuta'];
+  var PROFILI = {
+    vid: { velicina: 2, opcije: ['kontrast', 'linkovi', 'kursor'] },
+    disleksija: { opcije: ['disleksija', 'razmak', 'levo', 'lenjir'] },
+    migrena: { opcije: ['mirno', 'slike'], vid: 'prigusene' }
+  };
+  var mqTema = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  var mqPokret = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var lenjirEl = null;
+
+  function oznaci(sel, da){ if(!prozor) return; var b = prozor.querySelector(sel); if(b) b.setAttribute('aria-pressed', da ? 'true' : 'false'); }
+  function postaviOpciju(ime, da, pamti){
+    html.classList.toggle(OPCIJE[ime][0], da);
+    oznaci('[data-opcija="' + ime + '"]', da);
+    if(pamti) sacuvaj(OPCIJE[ime][1], da ? '1' : '0');
+    if(ime === 'lenjir') lenjir(da);
+    if(ime === 'disleksija') document.dispatchEvent(new CustomEvent('ri-velicina'));
+    if(ime === 'mirno'){
+      if(pamti) html.classList.toggle('pokreti', !da);
+      document.dispatchEvent(new CustomEvent('ri-pokreti'));
+    }
+  }
+  function postaviVid(v, pamti){
+    if(VIDOVI.indexOf(v) < 0) v = '';
+    VIDOVI.forEach(function(x){ html.classList.toggle('vid-' + x, x === v); });
+    if(prozor) prozor.querySelectorAll('[data-vid]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-vid') === v ? 'true' : 'false'); });
+    if(pamti){ if(v) sacuvaj('ri-vid', v); else obrisi('ri-vid'); }
+  }
+  function trenutnaVelicina(){ return html.classList.contains('najveci-tekst') ? 2 : html.classList.contains('veci-tekst') ? 1 : 0; }
+  function postaviVelicinu(n, pamti){
+    html.classList.toggle('veci-tekst', n === 1); html.classList.toggle('najveci-tekst', n === 2);
+    if(prozor) prozor.querySelectorAll('[data-velicina]').forEach(function(b){ b.setAttribute('aria-pressed', +b.getAttribute('data-velicina') === n ? 'true' : 'false'); });
+    if(pamti) sacuvaj('ri-velicina', String(n));
+    document.dispatchEvent(new CustomEvent('ri-velicina'));
+  }
+  /* Тамни режим: прати систем док посетилац не изабере сам (data-theme у style.css) */
+  function tamna(){ var t = html.getAttribute('data-theme'); return t === 'dark' || (t !== 'light' && !!(mqTema && mqTema.matches)); }
+  function postaviTemu(da, pamti){
+    if(pamti){ html.setAttribute('data-theme', da ? 'dark' : 'light'); sacuvaj('ri-tema', da ? 'tamna' : 'svetla'); }
+    oznaci('[data-opcija="tema"]', tamna());
+    var tc = document.querySelector('meta[name="theme-color"]');
+    if(tc) tc.setAttribute('content', tamna() ? '#18171D' : '#B5010C');
+  }
+  /* Лењир за читање: трака прати миш, прст или фокус тастатуре */
+  function pomeri(y){ if(lenjirEl) lenjirEl.style.transform = 'translateY(' + Math.round(y - lenjirEl.offsetHeight / 2) + 'px)'; }
+  function naPokret(e){ pomeri(e.clientY); }
+  function naFokus(e){ var r = e.target.getBoundingClientRect && e.target.getBoundingClientRect(); if(r && !(prozor && prozor.contains(e.target))) pomeri(r.top + Math.min(r.height, 60) / 2); }
+  function lenjir(da){
+    if(da && !lenjirEl){
+      lenjirEl = document.createElement('div'); lenjirEl.className = 'lenjir'; lenjirEl.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(lenjirEl); pomeri(window.innerHeight / 3);
+      document.addEventListener('pointermove', naPokret, { passive: true });
+      document.addEventListener('pointerdown', naPokret, { passive: true });
+      document.addEventListener('focusin', naFokus);
+    } else if(!da && lenjirEl){
+      lenjirEl.remove(); lenjirEl = null;
+      document.removeEventListener('pointermove', naPokret); document.removeEventListener('pointerdown', naPokret); document.removeEventListener('focusin', naFokus);
+    }
+  }
+  function profilUkljucen(ime){
+    var p = PROFILI[ime];
+    if(p.velicina && trenutnaVelicina() !== p.velicina) return false;
+    if(p.vid && !html.classList.contains('vid-' + p.vid)) return false;
+    return p.opcije.every(function(o){ return html.classList.contains(OPCIJE[o][0]); });
+  }
+  function osveziProfile(){
+    if(prozor) prozor.querySelectorAll('[data-profil]').forEach(function(b){ b.setAttribute('aria-pressed', profilUkljucen(b.getAttribute('data-profil')) ? 'true' : 'false'); });
+  }
+  function postaviProfil(ime, da){
+    var p = PROFILI[ime];
+    p.opcije.forEach(function(o){ postaviOpciju(o, da, true); });
+    if(p.velicina) postaviVelicinu(da ? p.velicina : 0, true);
+    if(p.vid) postaviVid(da ? p.vid : '', true);
+  }
+
+  /* Почетно стање (класе је већ поставила скрипта у <head>; овде се усклађују дугмад и лењир) */
+  Object.keys(OPCIJE).forEach(function(ime){ postaviOpciju(ime, html.classList.contains(OPCIJE[ime][0]), false); });
+  postaviVid(procitaj('ri-vid') || '', false);
+  postaviVelicinu(trenutnaVelicina(), false);
+  postaviTemu(tamna(), false);
+  if(mqTema && mqTema.addEventListener) mqTema.addEventListener('change', function(){ postaviTemu(tamna(), false); });
+  /* системско „смањи покрете” важи док посетилац сам не изабере */
+  if(mqPokret && mqPokret.addEventListener) mqPokret.addEventListener('change', function(e){ if(procitaj('ri-mirno') === null){ postaviOpciju('mirno', e.matches, false); osveziProfile(); } });
+  osveziProfile();
+
+  /* Пријава проблема: имејл са адресом странице (без образаца и спољних сервиса) */
+  document.querySelectorAll('[data-prijava-problem]').forEach(function(a){
+    var en = !!a.closest('[lang="en"]'), lat = html.lang === 'sr-Latn';
+    var adresa = a.getAttribute('href').replace(/^mailto:/, '').split('?')[0];
+    var tema = en ? 'Accessibility problem on the Institute website' : lat ? 'Problem sa pristupačnošću sajta' : 'Проблем са приступачношћу сајта';
+    var telo = (en ? 'Page: ' : lat ? 'Stranica: ' : 'Страница: ') + location.href + '\n\n' +
+               (en ? 'What I cannot read or use:' : lat ? 'Šta ne mogu da pročitam ili koristim:' : 'Шта не могу да прочитам или користим:') + '\n';
+    a.href = 'mailto:' + adresa + '?subject=' + encodeURIComponent(tema) + '&body=' + encodeURIComponent(telo);
+  });
+
+  /* Излаз из режима читања (дугме у горњој траци) */
+  document.querySelectorAll('[data-citanje-izlaz]').forEach(function(b){
+    b.addEventListener('click', function(){
+      postaviOpciju('citanje', false, true); osveziProfile();
+      var g = document.getElementById('sadrzaj'); if(g) g.focus();
+    });
+  });
+
+  /* Прозор: <dialog> са showModal() држи фокус унутра, Esc затвара, фокус се враћа на дугме које га је отворило */
+  if(!prozor || !prozor.showModal){ dugmad.forEach(function(d){ d.hidden = true; }); return; }
+  var otvorio = dugmad[0], status = prozor.querySelector('.pr-status'), poruka = prozor.querySelector('.pr-poruka');
+  function javi(t){ if(!status || !t) return; status.textContent = ''; setTimeout(function(){ status.textContent = t; }, 50); }
+  dugmad.forEach(function(d){
+    d.addEventListener('click', function(){
+      otvorio = d; prozor.showModal(); d.setAttribute('aria-expanded', 'true');
+      var prvi = prozor.querySelector('.pr-segment [aria-pressed="true"]'); if(prvi) prvi.focus();
+    });
+  });
+  prozor.addEventListener('close', function(){
+    prozor.classList.remove('is-closing'); otvorio.setAttribute('aria-expanded', 'false'); if(status) status.textContent = '';
+    if(otvorio.offsetParent !== null) otvorio.focus();
+  });
+  function zatvori(){
+    if(!prozor.open || prozor.classList.contains('is-closing')) return;
+    if(html.classList.contains('mirno')){ prozor.close(); return; }
+    prozor.classList.add('is-closing');
+    var gotovo = false, kraj = function(){ if(gotovo) return; gotovo = true; prozor.removeEventListener('animationend', naKraj); prozor.close(); };
+    var naKraj = function(e){ if(e.target === prozor) kraj(); };
+    prozor.addEventListener('animationend', naKraj);
+    setTimeout(kraj, 400);
+  }
+  prozor.addEventListener('cancel', function(e){ if(!html.classList.contains('mirno')){ e.preventDefault(); zatvori(); } });
+  prozor.addEventListener('click', function(e){
+    if(e.target === prozor){ zatvori(); return; }
+    var b = e.target.closest('button'); if(!b) return;
+    if(b.hasAttribute('data-profil')){
+      var da = b.getAttribute('aria-pressed') !== 'true'; postaviProfil(b.getAttribute('data-profil'), da);
+      var pp = prozor.querySelector('.pr-poruka-profil');
+      javi(da ? b.getAttribute('data-poruka') : (pp ? pp.textContent : ''));
+    }
+    else if(b.hasAttribute('data-zatvori')) zatvori();
+    else if(b.hasAttribute('data-velicina')) postaviVelicinu(+b.getAttribute('data-velicina'), true);
+    else if(b.hasAttribute('data-vid')) postaviVid(b.getAttribute('data-vid'), true);
+    else if(b.getAttribute('data-opcija') === 'tema') postaviTemu(!tamna(), true);
+    else if(b.hasAttribute('data-opcija')){ var ime = b.getAttribute('data-opcija'); postaviOpciju(ime, b.getAttribute('aria-pressed') !== 'true', true); }
+    else if(b.classList.contains('pr-vrati')){
+      Object.keys(OPCIJE).forEach(function(ime){ obrisi(OPCIJE[ime][1]); postaviOpciju(ime, ime === 'mirno' && !!(mqPokret && mqPokret.matches), false); });
+      html.classList.remove('pokreti');
+      obrisi('ri-velicina'); obrisi('ri-tema'); html.removeAttribute('data-theme');
+      postaviVelicinu(0, false); postaviTemu(tamna(), false); postaviVid('', true);
+      if(poruka) javi(poruka.textContent);
+    }
+    osveziProfile();
+  });
+})();
+
 // Мени: дугме за мобилни приказ и падајући подменији (тастатура, Escape, клик ван менија).
 (function(){
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('glavna-navigacija');
   var mq = window.matchMedia('(max-width: 960px)');
-  function sync(){ nav.hidden = mq.matches && toggle.getAttribute('aria-expanded') !== 'true'; }
+  /* Уз већи текст из панела Приказ мени прелази у дугме „Мени” раније (960 px × размера текста), да заглавље не излази из екрана */
+  var html = document.documentElement;
+  function uzak(){ var r = (parseFloat(getComputedStyle(html).fontSize) / 16 || 1) * (html.classList.contains('disleksija') ? 1.35 : 1); return mq.matches || window.innerWidth / r <= 960; }
+  function sync(){ html.classList.toggle('uski-meni', uzak() && !mq.matches); nav.hidden = uzak() && toggle.getAttribute('aria-expanded') !== 'true'; }
   sync(); mq.addEventListener ? mq.addEventListener('change', sync) : mq.addListener(sync);
+  window.addEventListener('resize', sync); document.addEventListener('ri-velicina', sync);
   toggle.addEventListener('click', function(){
     var open = toggle.getAttribute('aria-expanded') === 'true';
     toggle.setAttribute('aria-expanded', String(!open));
@@ -24,7 +195,7 @@
       document.getElementById(b.getAttribute('aria-controls')).hidden = open;
     });
   });
-  document.addEventListener('click', function(e){ if(!mq.matches && !e.target.closest('.nav-item')) closeAll(); });
+  document.addEventListener('click', function(e){ if(!uzak() && !e.target.closest('.nav-item')) closeAll(); });
   document.addEventListener('keydown', function(e){
     if(e.key !== 'Escape') return;
     var openBtn = buttons.find(function(b){ return b.getAttribute('aria-expanded') === 'true'; });
@@ -141,7 +312,8 @@
 (function(){
   var html = document.documentElement, glavni = document.getElementById('sadrzaj');
   var mqMirno = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-  function mirno(){ return !mqMirno || mqMirno.matches; }
+  /* „Смањи покрете”: системско подешавање или избор у панелу Приказ (класа mirno на <html>) */
+  function mirno(){ return !mqMirno || html.classList.contains('mirno'); }
   if(!glavni || mirno() || !window.IntersectionObserver) return;
   var SEL = '.task, .vest, .case, .contact-card, .event, .sluzba, .step, .side-card, .udr-kartica, .lekari-grupa, .date-tile, ' +
             '.brojke > *, .koraci > li, details.pitanje, blockquote, figure, p, li, h2, h3';
@@ -179,7 +351,7 @@
   izabrani.forEach(function(el){ io.observe(el); });
   /* „Смањи покрете” укључен усред читања: све одмах видљиво */
   function promena(){ if(mirno()) izabrani.forEach(function(el){ io.unobserve(el); ocisti(el); }); }
-  mqMirno.addEventListener ? mqMirno.addEventListener('change', promena) : mqMirno.addListener(promena);
+  document.addEventListener('ri-pokreti', promena);
 })();
 
 /* Глатки скрол (Lenis, self-hostован у static/js/vendor/; CSP дозвољава само 'self').
@@ -196,7 +368,7 @@
   var lenis = null, ucitava = false;
   /* Овде Lenis не преузима точкић: дијалози, листе и све са data-lenis-prevent */
   var NATIVNO = 'dialog, [data-lenis-prevent], [role="dialog"], [role="listbox"]';
-  function treba(){ return mq.matches && !(mqMirno && mqMirno.matches); }
+  function treba(){ return mq.matches && !html.classList.contains('mirno'); }
   function zakljucan(){ return !!document.querySelector('dialog[open]:modal'); }
   function ukljuci(){
     if(lenis || !treba()) return;
@@ -249,6 +421,7 @@
     if(lenis){ if(zakljucan()) lenis.stop(); else lenis.start(); }
   }
   [mq, mqMirno].forEach(function(m){ if(m) m.addEventListener ? m.addEventListener('change', osvezi) : m.addListener(osvezi); });
+  document.addEventListener('ri-pokreti', osvezi);
   /* Модални <dialog>: страница иза не сме да клизи */
   new MutationObserver(function(m){
     for(var i = 0; i < m.length; i++) if(m[i].target.tagName === 'DIALOG'){ osvezi(); return; }

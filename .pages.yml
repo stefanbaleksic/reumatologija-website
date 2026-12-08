@@ -105,6 +105,15 @@ components:
         - { value: zgrada, label: 'Институција' }
         - { value: srce, label: 'Срце' }
         - { value: lekar, label: 'Лекар' }
+        - { value: aktovka, label: 'Актовка (управа)' }
+        - { value: sestra, label: 'Капа сестре' }
+        - { value: korpa, label: 'Корпа (набавке)' }
+        - { value: megafon, label: 'Мегафон' }
+        - { value: racun, label: 'Рачун' }
+        - { value: alat, label: 'Кључ (техника)' }
+        - { value: lokacija, label: 'Мапа' }
+        - { value: novine, label: 'Новине' }
+        - { value: fascikla, label: 'Фасцикла (акта)' }
 
   b-naslov:
     label: Наслов одељка
@@ -354,6 +363,7 @@ content:
           - { name: naslov, label: Наслов, type: string, required: true }
           - { name: opis, label: Опис, type: string }
           - { name: link, label: Линк, type: string, required: true }
+          - { name: ikona, component: ilustracija }
       - name: udruzenje
         label: Удружење пацијената (ORS)
         type: object

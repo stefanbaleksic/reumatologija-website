@@ -59,32 +59,38 @@
     {
       "naslov": "Финансијски извештаји",
       "opis": "Дневни, периодични, завршни рачун, план",
-      "link": "finansije.html"
+      "link": "finansije.html",
+      "ikona": "novac"
     },
     {
       "naslov": "Јавне набавке",
       "opis": "Поступци и план јавних набавки",
-      "link": "javne-nabavke.html"
+      "link": "javne-nabavke.html",
+      "ikona": "korpa"
     },
     {
       "naslov": "Одлуке и огласи",
       "opis": "Сви објављени огласи и одлуке",
-      "link": "oglasi.html"
+      "link": "oglasi.html",
+      "ikona": "odluka"
     },
     {
       "naslov": "Интерна акта",
       "opis": "Систематизација послова, узбуњивање",
-      "link": "interna-akta.html"
+      "link": "interna-akta.html",
+      "ikona": "fascikla"
     },
     {
       "naslov": "О Институту",
       "opis": "Делатност, историјат и управа",
-      "link": "o-institutu.html"
+      "link": "o-institutu.html",
+      "ikona": "dom-zdravlja"
     },
     {
       "naslov": "Заштита права пацијената",
       "opis": "Саветник и заштитник права осигураних лица",
-      "link": "prava-pacijenata.html"
+      "link": "prava-pacijenata.html",
+      "ikona": "vaga"
     }
   ],
   "udruzenje": {

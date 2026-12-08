@@ -68,14 +68,18 @@ main .vest :is(h2, h3) > a:not([class]):is(:hover, :focus-visible){
 }
 
 /* ---------- Без покрета ---------- */
+/* Системско „смањи покрете“, осим ако је у панелу „Приказ“ укључено „Покрети“ (класа pokreti).
+   html.mirno (опција „Смањи покрете“ у панелу) већ гаси све анимације у prikaz.css. */
 @media (prefers-reduced-motion: reduce){
-  main a:not([class]):is(:hover, :focus-visible){ animation: none !important; }
+  html:not(.pokreti) main a:not([class]):is(:hover, :focus-visible){ animation: none !important; }
 }
-html.mirno main a:not([class]):is(:hover, :focus-visible){ animation: none !important; }
 
-/* ---------- Режими у којима је обична подвлака боља ---------- */
-html:is(.visok-kontrast, .istaknuti-linkovi) main a:not([class]){
-  background-image: none !important; text-decoration-line: underline;
+/* ---------- Режими из панела „Приказ“ у којима је обична подвлака боља ---------- */
+/* Дебљину и размак подвлаке за „Истакнуте линкове“ даје prikaz.css; овде се само гаси анимирана линија,
+   и у мировању и на hover/фокус. */
+html:is(.visok-kontrast, .istaknuti-linkovi) main a:not([class]),
+html:is(.visok-kontrast, .istaknuti-linkovi) main a:not([class]):is(:hover, :focus-visible){
+  background-image: none !important; animation: none !important; text-decoration-line: underline !important;
 }
 @media (forced-colors: active){
   main a:not([class]){ background-image: none !important; text-decoration: underline; }
