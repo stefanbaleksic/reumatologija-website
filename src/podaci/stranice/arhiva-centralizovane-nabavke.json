@@ -280,6 +280,10 @@
       "u_sadrzaju": "Лекови са Листе Ц"
     },
     {
+      "_block": "napomena",
+      "tekst": "Обавештење о закљученом уговору са PFIZER-ом од 07.04.2020. није пренето: недоступно је и на старом сајту."
+    },
+    {
       "_block": "fajlovi",
       "stavke": [
         {
@@ -373,10 +377,6 @@
         {
           "naziv": "Обавештење о закљученом уговору – PHOENIX PHARMA – Cosentyx (28.04.2020)",
           "link": "dokumenti/arhiva/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_c_liste/2020/Phoenix.Pharma-Cosentyx.2020.PDF"
-        },
-        {
-          "naziv": "Обавештење о закљученом уговору – PFIZER – Xeljenaz i Enbrel (07.04.2020)",
-          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_c_liste/2020/Obaveštenje.o.zaključenom.ugovoru-PFIZER.07.04.20.PDF"
         }
       ]
     },
