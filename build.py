@@ -14,6 +14,7 @@ import shutil
 import sys
 
 from ilustracije import IKONE as ILUSTRACIJE, ikona as ikona_odeljenja
+import prikaz
 
 KOREN = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(KOREN, "src")
@@ -142,7 +143,7 @@ def _verzija(put):
 def _sajt_css():
     """fontovi.css + style.css у један смањен фајл (један захтев мање који блокира приказ)."""
     t = ""
-    for ime in ("fontovi.css", "style.css"):
+    for ime in ("fontovi.css", "style.css", "prikaz.css"):
         with open(os.path.join(STATIC, "css", ime), encoding="utf-8") as f:
             t += f.read() + "\n"
     t = re.sub(r"/\*.*?\*/", "", t, flags=re.S)
@@ -177,6 +178,7 @@ def zaglavlje(aktivno, putanja_fajla="index.html"):
             f'aria-expanded="false" aria-controls="dd-{i}">{e(grupa["naziv"])}{ikona("chevron-down")}</button>'
             f'<ul class="dropdown" id="dd-{i}">{pod}</ul></li>')
     tel = s["glavni_salter"]
+    en = putanja_fajla == "en.html"
     return f'''<a class="skip" href="#sadrzaj">Пређи на садржај</a>
 <aside class="utility" aria-label="Брзи контакт"><div class="wrap">
   <ul>
@@ -185,6 +187,7 @@ def zaglavlje(aktivno, putanja_fajla="index.html"):
     <li class="u-trazi"><a href="pretraga.html">{ikona("search")}<span class="u-tekst">Претрага</span></a></li>
     <li><a class="pismo-link" data-notr href="lat/{e(putanja_fajla)}" lang="sr-Latn" hreflang="sr-Latn">Latinica</a></li>
     <li><a href="en.html" lang="en" hreflang="en">English</a></li>
+    <li class="u-prikaz">{prikaz.dugme(en, kratko=True)}{prikaz.izlaz_citanja(en)}</li>
   </ul>
   <p class="utility-adresa">{ikona("location")}{e(s["adresa"])}</p>
 </div></aside>
@@ -199,7 +202,7 @@ def zaglavlje(aktivno, putanja_fajla="index.html"):
 </div></header>'''
 
 
-def podnozje():
+def podnozje(en=False):
     s = SAJT
     kolone = "".join(
         f'<nav aria-labelledby="f-{i}"><details class="f-grupa" open><summary><h2 id="f-{i}">{e(k["naslov"])}</h2>{ikona("chevron-down")}</summary><ul>'
@@ -222,6 +225,7 @@ def podnozje():
 </div>
 <div class="footer-bottom"><div class="wrap">
   <span>© {godina} {e(s["naziv"])}</span>
+  {prikaz.dugme(en, klasa="prikaz-dugme-podnozje")}
   <a href="#vrh">Назад на врх</a>
 </div></div>
 </footer>'''
@@ -314,15 +318,16 @@ def strana(naslov, opis, sadrzaj, aktivno, putanja_fajla, slika=None, putanja=No
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/sajt.css?v={VERZIJA["css/sajt.css"]}">
-<script>document.documentElement.classList.add('js')</script>
+<script>{prikaz.GLAVA_SKRIPTA}</script>
 </head>
 <body>
 <div id="vrh"></div>
-{svg_defs()}
+{svg_defs()}{prikaz.SVG_FILTERI}
 {zaglavlje(aktivno, putanja_fajla)}
 {sadrzaj}
 {donja_traka(putanja_fajla == "en.html")}
-{podnozje()}
+{podnozje(putanja_fajla == "en.html")}
+{prikaz.prozor(putanja_fajla == "en.html", SAJT["pacijenti_email"])}
 <script src="js/site.js?v={VERZIJA["js/site.js"]}" defer></script>
 </body>
 </html>
@@ -906,7 +911,7 @@ def u_latinicu(tekst):
     return "".join(out)
 
 
-ATR_TEKST = re.compile(r'(\s(?:alt|aria-label|title|content|placeholder|data-ime)=")([^"]*)(")')
+ATR_TEKST = re.compile(r'(\s(?:alt|aria-label|title|content|placeholder|data-ime|data-poruka)=")([^"]*)(")')
 ATR_PUTANJA = re.compile(r'(\s(?:href|src|srcset)=")((?:css|js|img|fonts|dokumenti)/)')
 NE_PRESLOVLJAVAJ = re.compile(r'<(\w+)\b[^>]*(?:\slang="(?:en|la)"|\sdata-notr)[^>]*>')
 SAMOZATVARAJUCI = {"img", "br", "input", "meta", "link", "source", "use", "hr", "path", "circle", "rect"}
@@ -1054,7 +1059,7 @@ def main():
     napravi_latinicu(strane)
 
     import base64, hashlib
-    skripta = "document.documentElement.classList.add('js')"
+    skripta = prikaz.GLAVA_SKRIPTA
     hes = base64.b64encode(hashlib.sha256(skripta.encode()).digest()).decode()
     zapisi("_headers", ZAGLAVLJA.replace("{hes}", hes))
     if NACRT:
