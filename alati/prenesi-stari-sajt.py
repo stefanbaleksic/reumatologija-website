@@ -251,6 +251,10 @@ def main():
         for u in re.findall(r'https?://(?:www\.)?reumatologija\.org\.rs/[^"\s<>\\]+', t):
             if je_fajl(u):
                 linkovi.add(u)
+        # цела вредност поља "link" (и са размаком у имену фајла, нпр. "Phoenix Pharma.11.08.2020.PDF")
+        for u in re.findall(r'"link": "(https?://(?:www\.)?reumatologija\.org\.rs/[^"]+)"', t):
+            if je_fajl(u):
+                linkovi.add(u)
     print(f"Документи за пренос: {len(linkovi)}")
     ukupno, greske = 0, []
 

@@ -192,7 +192,7 @@
         },
         {
           "naziv": "Обавештење о закљученом уговору – Phoenix Pharma d.o.o, Београд (21.08.2020)",
-          "link": "dokumenti/arhiva/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_b_i_d_liste/2020/Phoenix.Pharma.21.08.2020.PDF."
+          "link": "dokumenti/arhiva/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_b_i_d_liste/2020/Phoenix.Pharma.21.08.2020.PDF"
         },
         {
           "naziv": "Обавештење о закљученом уговору – Medikunion d.o.o, Београд (14.08.2020)",
@@ -228,7 +228,7 @@
         },
         {
           "naziv": "Обавештење о закљученом уговору – Farmalogist d.o.o, Београд (10.08.2020)",
-          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_b_i_d_liste/2020/Farmalogist.10.08.2020.PD"
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_b_i_d_liste/2020/Farmalogist.10.08.2020.PDF"
         },
         {
           "naziv": "Обавештење о закљученом уговору – Phoenix Pharma d.o.o, Београд (10.08.2020)",
@@ -376,7 +376,7 @@
         },
         {
           "naziv": "Обавештење о закљученом уговору – PFIZER – Xeljenaz i Enbrel (07.04.2020)",
-          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_c_liste/2020/Obaveštenje.o.zaključenom.ugovoru-PFIZER.07.04.20.PDF."
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_c_liste/2020/Obaveštenje.o.zaključenom.ugovoru-PFIZER.07.04.20.PDF"
         }
       ]
     },
@@ -440,6 +440,10 @@
       "u_sadrzaju": "Реагенси, изузев за трансфузије"
     },
     {
+      "_block": "napomena",
+      "tekst": "Два обавештења за LABTEH од 24.08.2020. (ZIP архиве) нису пренета: недоступна су и на старом сајту."
+    },
+    {
       "_block": "fajlovi",
       "stavke": [
         {
@@ -465,14 +469,6 @@
         {
           "naziv": "Обавештење о закљученом уговору – EROMEDICINA (21.09.2020)",
           "link": "dokumenti/arhiva/podaci/javne_nabavke/centralizovane_javne_nabavke/reagensi/2020/EUROMEDICINA-avgust.21.09.2020.PDF"
-        },
-        {
-          "naziv": "Обавештење о закљученом уговору – LABTEH (24.08.2020)",
-          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/reagensi/2020/Labteh1.PDF.zip"
-        },
-        {
-          "naziv": "Обавештење о закљученом уговору – LABTEH (24.08.2020)",
-          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/reagensi/2020/Labteh2.PDF.zip"
         },
         {
           "naziv": "Обавештење о закљученом уговору – LABTEH (24.08.2020)",
@@ -516,13 +512,8 @@
       "u_sadrzaju": "Електрична енергија"
     },
     {
-      "_block": "fajlovi",
-      "stavke": [
-        {
-          "naziv": "Обавештење о закљученом уговору (06.10.2020)",
-          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/Obaveštenje.o.zaključenom.ugovoru-EPS.PDF"
-        }
-      ]
+      "_block": "napomena",
+      "tekst": "Обавештење о закљученом уговору са ЕПС-ом (06.10.2020) није пренето: недоступно је и на старом сајту."
     },
     {
       "_block": "naslov",
