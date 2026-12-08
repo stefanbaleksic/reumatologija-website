@@ -25,13 +25,14 @@ POCETAK = (44.8005, 20.4655)
 SIRINA, VISINA = 520, 400          # видљиви део мапе у метрима (у бочном оквиру широком ~270 px)
 SERVERI = ["https://overpass-api.de/api/interpreter",
            "https://overpass.kumi.systems/api/interpreter",
-           "https://overpass.private.coffee/api/interpreter"]
+           "https://overpass.private.coffee/api/interpreter",
+           "https://maps.mail.ru/osm/tools/overpass/api/interpreter"]
 
 
 def overpass(upit):
     podaci = urllib.parse.urlencode({"data": upit}).encode()
     greska = None
-    for pokusaj in range(2):
+    for pokusaj in range(5):  # јавни Overpass сервери су често заузети
         for server in SERVERI:
             try:
                 zahtev = urllib.request.Request(server, data=podaci, headers={"User-Agent": "reumatologija-sajt-mapa/1.0"})
@@ -40,7 +41,7 @@ def overpass(upit):
             except Exception as ex:  # следећи сервер
                 greska = ex
                 print(f"  {server}: {ex}", file=sys.stderr)
-        time.sleep(10)
+        time.sleep(20 * (pokusaj + 1))
     raise SystemExit(f"Overpass није доступан: {greska}")
 
 
