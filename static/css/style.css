@@ -435,6 +435,16 @@ html:not(.js) .nav-toggle{display:none!important}
 .sluzba dt{font-size:var(--fs-xs);font-weight:600;color:var(--text-subtle);text-transform:uppercase;letter-spacing:.06em}
 .sluzba dd{margin:0;color:var(--text-default);word-break:break-word}
 .sluzba p{margin:0;font-size:var(--fs-sm);color:var(--text-subtle)}
+/* Особе у картицама служби: аватар и крупније име (као на страници Наши лекари) */
+.sluzba dl{gap:var(--sp-3)}
+.sluzba dt{margin-bottom:var(--sp-1)}
+.osoba{display:flex;align-items:center;gap:var(--sp-3)}
+.osoba .lekar-slika{width:2.5rem;height:2.5rem}
+.osoba-tekst{display:flex;flex-direction:column;min-width:0}
+.osoba-ime{font-size:var(--fs-base);font-weight:600;color:var(--text-strong)}
+.osoba-funkcija{font-size:var(--fs-sm);color:var(--text-subtle)}
+.kontakt-red{display:flex;align-items:flex-start;gap:var(--sp-2)}
+.kontakt-red .icon{flex:none;margin-top:.15rem;color:var(--text-subtle)}
 .toc ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}
 .side-card p{margin:0}
 .side-card h2{margin:0}

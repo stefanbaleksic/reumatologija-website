@@ -235,6 +235,7 @@ components:
   b-sluzbe:
     label: Службе и одељења (картице)
     fields:
+      - { name: bez_avatara, label: 'Без аватара (кад „Руководи“ није особа, нпр. адреса)', type: boolean }
       - name: stavke
         label: Службе
         type: object
