@@ -27,6 +27,7 @@ NACRT=1 python3 build.py             # пробна верзија: noindex, в�
 | `src/podaci/vesti/*.json` | вести и обавештења, свака у свом фајлу (`vest-<slug>.html`) |
 | `src/podaci/slike.json` | фотографије са Unsplash-а (ID, аутор, опис) |
 | `src/ikone.txt` | иконице (SVG, по једна у реду) |
+| `prikaz.py` | панел „Приказ и приступачност” (исте опције као на ОРС сајту) |
 | `static/` | CSS, JS, логотип (SVG), преузете фотографије, документи |
 | `alati/` | провера сајта и преузимање фотографија |
 | `objava/wrangler.jsonc` | Cloudflare Worker за објаву |

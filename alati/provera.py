@@ -85,6 +85,24 @@ const fs = require('fs');
     for (const v of r.violations) out.push(`${s} (${w}px, ${tema}): ${v.id} – ${v.help} [${v.nodes.length}] ${v.nodes.slice(0, 2).map(n => n.target.join(' ')).join(' | ')}`);
     await p.close();
   }
+  /* Панел „Приказ и приступачност”: отворен, па режими који мењају боје и величину (prikaz.py, css/prikaz.css) */
+  for (const s of strane.filter(x => ['index.html', 'en.html', 'kontakt.html'].includes(x))) for (const [w, tema] of [[1280, 'light'], [390, 'dark']]) {
+    const p = await b.newPage({viewport: {width: w, height: 900}, colorScheme: tema});
+    await p.goto('file://' + dist + '/' + s);
+    await p.click(w < 721 ? '.prikaz-dugme-podnozje' : '.utility .prikaz-dugme');
+    for (const [opis, klase] of [['панел', ''], ['висок контраст', 'visok-kontrast'], ['слабији вид', 'najveci-tekst visok-kontrast istaknuti-linkovi mirno'],
+                                 ['дислексија', 'disleksija razmak levo mirno'], ['читање', 'rezim-citanja bez-slika mirno']]) {
+      await p.evaluate(k => { const h = document.documentElement; if (k) { h.classList.add(...k.split(' ')); document.dispatchEvent(new CustomEvent('ri-velicina')); } }, klase);
+      if (klase) await p.evaluate(() => document.getElementById('prikaz-prozor').close());
+      await p.addScriptTag({content: axe});
+      const r = await p.evaluate(() => axe.run(document, {runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice']}));
+      const sirina = await p.evaluate(() => document.documentElement.scrollWidth);
+      if (sirina > w) out.push(`${s} (${w}px, ${opis}): страница је шира од екрана (${sirina}px)`);
+      for (const v of r.violations) out.push(`${s} (${w}px, ${tema}, ${opis}): ${v.id} – ${v.help} [${v.nodes.length}] ${v.nodes.slice(0, 2).map(n => n.target.join(' ')).join(' | ')}`);
+      if (klase) await p.evaluate(k => document.documentElement.classList.remove(...k.split(' ')), klase);
+    }
+    await p.close();
+  }
   await b.close();
   console.log(JSON.stringify(out));
 })();
