@@ -112,6 +112,8 @@ components:
         - { value: racun, label: 'Рачун' }
         - { value: alat, label: 'Кључ (техника)' }
         - { value: lokacija, label: 'Мапа' }
+        - { value: novine, label: 'Новине' }
+        - { value: fascikla, label: 'Фасцикла (акта)' }
 
   b-naslov:
     label: Наслов одељка
@@ -361,6 +363,7 @@ content:
           - { name: naslov, label: Наслов, type: string, required: true }
           - { name: opis, label: Опис, type: string }
           - { name: link, label: Линк, type: string, required: true }
+          - { name: ikona, component: ilustracija }
       - name: udruzenje
         label: Удружење пацијената (ORS)
         type: object
