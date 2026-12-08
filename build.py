@@ -379,20 +379,40 @@ def blok_tekst(b, _):
     return f'<div class="body prose">{bogat(b.get("sadrzaj"))}</div>'
 
 
-def blok_ukratko(b, _):
-    return f'<p class="ukratko">{bogat(b.get("tekst"))}</p>'
+def blok_ukratko(b, ctx):
+    """Стари блок „Укратко“ (сиви оквир). Сивих банера више нема: приказује се као плави инфо банер."""
+    return blok_upozorenje({"vrsta": "info", "naslov": b.get("naslov"), "tekst": b.get("tekst")}, ctx)
 
 
 def blok_napomena(b, _):
     return f'<p class="signature">{bogat(b.get("tekst"))}</p>'
 
 
+# ------------------------------------------------------------------ банери (Pajamas GlAlert)
+# ПРАВИЛО ЗА ЦЕО САЈТ: постоје само четири типа банера, сваки са својом иконицом и истом величином слова.
+#   info       плаво   (информација)                         иконица info
+#   upozorenje жуто    (упозорење)                           иконица warning
+#   hitno      црвено  (грешка, хитно, критично)             иконица error
+#   uspeh      зелено  (успешно, најава, ново обавештење)    иконица check-circle
+# Сивих банера нема. Сви банери на сајту праве се функцијом baner(); CMS поље „Тип“ нуди само ова четири.
+TIPOVI_BANERA = {
+    "info": ("alert-info", "info", "Информација"),
+    "upozorenje": ("alert-warning", "warning", "Упозорење"),
+    "hitno": ("alert-danger", "error", "Хитно"),
+    "uspeh": ("alert-success", "check-circle", "Обавештење"),
+}
+
+
+def baner(tip, naslov="", telo="", nivo=3, tag="div"):
+    """Један банер. `telo` је већ готов HTML (пасуси, мета подаци, линк)."""
+    klasa, ik, uloga = TIPOVI_BANERA.get(tip) or TIPOVI_BANERA["info"]
+    h = f'<h{nivo} class="alert-naslov">{e(naslov)}</h{nivo}>' if naslov else ""
+    return (f'<{tag} class="alert {klasa}">{ikona(ik, "icon alert-icon")}<div class="alert-telo">'
+            f'<span class="sr-only">{uloga}: </span>{h}{telo}</div></{tag}>')
+
+
 def blok_upozorenje(b, _):
-    upoz = b.get("vrsta") == "upozorenje"
-    klasa, ik, uloga = ("alert-warning", "warning", "Упозорење") if upoz else ("alert-info", "info", "Информација")
-    naslov = f'<h3>{e(b["naslov"])}</h3>' if b.get("naslov") else ""
-    return (f'<div class="alert {klasa}">{ikona(ik, "icon alert-icon")}<div><span class="sr-only">{uloga}: </span>'
-            f'{naslov}<p>{bogat(b.get("tekst"))}</p></div></div>')
+    return baner(b.get("vrsta"), b.get("naslov"), f'<p>{bogat(b.get("tekst"))}</p>')
 
 
 def blok_provera(b, _):
@@ -532,7 +552,7 @@ def znak_slucaja(b):
 def blok_slucaj(b, ctx):
     upoz = ""
     if b.get("upozorenje_naslov"):
-        upoz = blok_upozorenje({"vrsta": "upozorenje", "naslov": b["upozorenje_naslov"], "tekst": b.get("upozorenje_tekst")}, ctx)
+        upoz = blok_upozorenje({"vrsta": b.get("upozorenje_vrsta") or "upozorenje", "naslov": b["upozorenje_naslov"], "tekst": b.get("upozorenje_tekst")}, ctx)
     return (f'<section class="sub-block case" id="{e(b["id"])}" aria-labelledby="h-{e(b["id"])}">'
             f'<div class="case-head{" case-head-ikona" if b.get("ikona") in ILUSTRACIJE else ""}">{znak_slucaja(b)}'
             f'<h2 id="h-{e(b["id"])}">{e(b["naslov"])}</h2></div>'
@@ -708,16 +728,18 @@ def ucitaj_vesti():
     return vesti
 
 
+# врста вести: ознака, боја ознаке и тип банера кад је вест истакнута на почетној (исте боје као банери)
 VRSTE = {
-    "upozorenje": ("Важно обавештење", "badge-danger"),
-    "info": ("Обавештење", "badge-info"),
-    "vest": ("Вест", "badge-success"),
-    "oglas": ("Оглас", "badge-neutral"),
+    "hitno": ("Хитно обавештење", "badge-danger", "hitno"),
+    "upozorenje": ("Важно обавештење", "badge-warning", "upozorenje"),
+    "info": ("Обавештење", "badge-info", "info"),
+    "vest": ("Вест", "badge-success", "uspeh"),
+    "oglas": ("Оглас", "badge-info", "info"),
 }
 
 
 def vest_kartica(v, nivo=3):
-    oznaka, klasa = VRSTE.get(v.get("vrsta"), VRSTE["info"])
+    oznaka, klasa, _ = VRSTE.get(v.get("vrsta"), VRSTE["info"])
     dat = f'<time datetime="{e(v["datum"])}">{datum_tekst(v["datum"])}</time>' if v.get("datum") else "<span>Стално обавештење</span>"
     return (f'<li class="vest"><div class="vest-meta"><span class="badge {klasa}">{oznaka}</span>{dat}</div>'
             f'<h{nivo}><a href="vest-{e(v["slug"])}.html">{e(v["naslov"])}</a></h{nivo}><p>{e(v.get("izvod"))}</p></li>')
@@ -738,7 +760,7 @@ def stranica_vesti(vesti):
 
 
 def stranica_vest(v):
-    oznaka, klasa = VRSTE.get(v.get("vrsta"), VRSTE["info"])
+    oznaka, klasa, _ = VRSTE.get(v.get("vrsta"), VRSTE["info"])
     dat = f'<li><time datetime="{e(v["datum"])}">{datum_tekst(v["datum"])}</time></li>' if v.get("datum") else ""
     link = f'<p><a class="btn btn-default" {link_attr(v["link"])}>{e(v.get("link_tekst") or "Опширније")}{ikona("chevron-right")}</a></p>' if v.get("link") else ""
     dok = blok_fajlovi({"stavke": v["dokumenti"]}, None) if v.get("dokumenti") else ""
@@ -833,13 +855,13 @@ def pocetna(vesti):
     istaknute = [v for v in vesti if v.get("istaknuto")][:3]
     alerti = []
     for v in istaknute:
-        upoz = v.get("vrsta") == "upozorenje"
-        meta = f'Важи од {datum_tekst(v["datum"])}' if upoz and v.get("datum") else (datum_tekst(v["datum"]) if v.get("datum") else "Стално обавештење")
+        tip = VRSTE.get(v.get("vrsta"), VRSTE["info"])[2]
+        meta = (f'Важи од {datum_tekst(v["datum"])}' if tip in ("upozorenje", "hitno") and v.get("datum")
+                else (datum_tekst(v["datum"]) if v.get("datum") else "Стално обавештење"))
         link = v.get("link") or f'vest-{v["slug"]}.html'
-        alerti.append(
-            f'<article class="alert {"alert-warning" if upoz else "alert-info"}">{ikona("warning" if upoz else "info", "icon alert-icon")}'
-            f'<div><h3>{e(v["naslov"])}</h3><span class="meta">{e(meta)}</span><p>{e(v.get("izvod"))}</p>'
-            f'<a {link_attr(link)}>{e(v.get("link_tekst") or "Опширније")}<span class="sr-only">: {e(v["naslov"])}</span></a></div></article>')
+        alerti.append(baner(tip, v["naslov"], f'<span class="meta">{e(meta)}</span><p>{e(v.get("izvod"))}</p>'
+                            f'<a {link_attr(link)}>{e(v.get("link_tekst") or "Опширније")}<span class="sr-only">: {e(v["naslov"])}</span></a>',
+                            tag="article"))
     ostale = [v for v in vesti if not v.get("istaknuto")][:3]
     telefoni = blok_telefoni({"stavke": p["telefoni"]}, None)
     javnost = "".join(

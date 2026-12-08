@@ -31,6 +31,8 @@
 
   --alert-info-bg:#E9F3FC; --alert-info-border:#CBE2F9; --alert-info-icon:#1068BF;
   --alert-warning-bg:#FDF1DD; --alert-warning-border:#F5D9A8; --alert-warning-icon:#9E5400;
+  --alert-danger-bg:#FCF1EF; --alert-danger-border:#FDD4CD; --alert-danger-icon:#C91C00;
+  --alert-success-bg:#ECF4EE; --alert-success-border:#C3E6CD; --alert-success-icon:#108548;
   --badge-neutral-bg:var(--gl-gray-50); --badge-neutral-fg:var(--gl-gray-700);
   --badge-success-bg:#C3E6CD; --badge-success-fg:#24663B;
   --badge-danger-bg:#FDD4CD; --badge-danger-fg:#AE1800;
@@ -58,6 +60,8 @@
   --logo-ink:#FFFFFF;
   --alert-info-bg:#0D2A4A; --alert-info-border:#164A80; --alert-info-icon:#63A6E9;
   --alert-warning-bg:#3B2405; --alert-warning-border:#6E4209; --alert-warning-icon:#E9A133;
+  --alert-danger-bg:#4D1308; --alert-danger-border:#8D1300; --alert-danger-icon:#F57F6C;
+  --alert-success-bg:#0A2E18; --alert-success-border:#0D532A; --alert-success-icon:#52B87A;
   --badge-neutral-bg:var(--gl-gray-800); --badge-neutral-fg:var(--gl-gray-100);
   --badge-success-bg:#0D532A; --badge-success-fg:#91D4A8;
   --badge-danger-bg:#660E00; --badge-danger-fg:#FCB5AA;
@@ -74,6 +78,8 @@
   --logo-ink:#FFFFFF;
   --alert-info-bg:#0D2A4A; --alert-info-border:#164A80; --alert-info-icon:#63A6E9;
   --alert-warning-bg:#3B2405; --alert-warning-border:#6E4209; --alert-warning-icon:#E9A133;
+  --alert-danger-bg:#4D1308; --alert-danger-border:#8D1300; --alert-danger-icon:#F57F6C;
+  --alert-success-bg:#0A2E18; --alert-success-border:#0D532A; --alert-success-icon:#52B87A;
   --badge-neutral-bg:var(--gl-gray-800); --badge-neutral-fg:var(--gl-gray-100);
   --badge-success-bg:#0D532A; --badge-success-fg:#91D4A8;
   --badge-danger-bg:#660E00; --badge-danger-fg:#FCB5AA;
@@ -183,18 +189,27 @@ section.block + section.block{border-top:1px solid var(--border-default)}
 .section-head:has(h2.s-ikonom){align-items:center}
 .section-head a{font-size:var(--fs-sm);font-weight:500;display:inline-flex;align-items:center;gap:var(--sp-1)}
 
-/* Alerts (Pajamas GlAlert) */
+/* Банери (Pajamas GlAlert). Само четири типа: info (плаво), warning (жуто), danger (црвено: грешка, хитно,
+   критично), success (зелено: успех, најава). Сивих банера нема. Сваки има иконицу свог типа и исту величину
+   слова: наслов --fs-base, текст --fs-sm. Контраст (WCAG AA): текст ≥ 11:1, иконице ≥ 4:1 у обе теме. */
 .alerts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-4)}
-.alert{display:flex;gap:var(--sp-3);padding:var(--sp-4);border-radius:var(--radius-base);border:1px solid;min-width:0}
+.alert{display:flex;gap:var(--sp-3);padding:var(--sp-4);border-radius:var(--radius-base);border:1px solid;min-width:0;max-width:none}
 .alert-info{background:var(--alert-info-bg);border-color:var(--alert-info-border)}
 .alert-info .alert-icon{color:var(--alert-info-icon)}
 .alert-warning{background:var(--alert-warning-bg);border-color:var(--alert-warning-border)}
 .alert-warning .alert-icon{color:var(--alert-warning-icon)}
-.alert-icon{margin-top:.2rem}
-.alert h3{font-size:var(--fs-base);margin-bottom:var(--sp-1)}
-.alert p{font-size:var(--fs-sm);color:var(--text-default)}
+.alert-danger{background:var(--alert-danger-bg);border-color:var(--alert-danger-border)}
+.alert-danger .alert-icon{color:var(--alert-danger-icon)}
+.alert-success{background:var(--alert-success-bg);border-color:var(--alert-success-border)}
+.alert-success .alert-icon{color:var(--alert-success-icon)}
+.alert-icon{flex:none;margin-top:.2rem}
+.alert-telo{min-width:0;font-size:var(--fs-sm);line-height:1.5;color:var(--text-default)}
+.alert .alert-naslov{font-size:var(--fs-base);line-height:1.5;margin:0 0 var(--sp-1);color:var(--text-strong)}
+.alert-telo :is(p, li){font-size:var(--fs-sm);color:var(--text-default)}
+.alert-telo p + p{margin-top:var(--sp-2)}
 .alert .meta{display:block;font-size:var(--fs-xs);color:var(--text-subtle);margin-bottom:var(--sp-2);font-weight:500}
 .alert a{display:inline-block;margin-top:var(--sp-3);font-size:var(--fs-sm);font-weight:600}
+.alert p a{display:inline;margin-top:0}
 
 /* Two-column area */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-7)}
@@ -391,7 +406,6 @@ html:not(.js) .nav-toggle{display:none!important}
 .doc-main>.case{margin-top:var(--sp-3)}
 .prose{display:flex;flex-direction:column;gap:var(--sp-3)}
 .prose p{margin:0}
-.ukratko{margin:0;padding:var(--sp-4) var(--sp-5);background:var(--bg-band);border-radius:var(--radius-lg);font-size:var(--fs-lg);color:var(--text-strong);max-width:65ch}
 .lista{margin:0;padding-left:1.25rem;display:flex;flex-direction:column;gap:var(--sp-2);max-width:70ch}
 .who .kartica{display:flex;gap:var(--sp-3);align-items:flex-start;height:100%;padding:var(--sp-4);border:1px solid var(--border-default);border-radius:var(--radius-lg)}
 .who-ikone a,.who-ikone .kartica{flex-direction:column;gap:var(--sp-3)}
@@ -599,7 +613,7 @@ a.mono,.mono a,.nobr{white-space:nowrap}
   .alerts{gap:var(--sp-2)}
   .alerts .alert{padding:var(--sp-3)}
   .alerts .alert p{display:none}
-  .alerts .alert h3{font-size:var(--fs-sm);margin-bottom:0}
+  .alerts .alert .alert-naslov{margin-bottom:0}
   .alerts .alert .meta{margin-bottom:0}
   .alerts .alert a{margin-top:var(--sp-1)}
 

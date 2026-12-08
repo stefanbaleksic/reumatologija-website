@@ -136,27 +136,25 @@ components:
     fields:
       - { name: sadrzaj, component: bogat-tekst }
 
-  b-ukratko:
-    label: Укратко (истакнут текст на врху)
-    fields:
-      - { name: tekst, component: kratak-html }
-
   b-napomena:
     label: Напомена (ситнији текст)
     fields:
       - { name: tekst, component: kratak-html }
 
   b-upozorenje:
-    label: Обавештење у оквиру
+    label: Банер (обавештење у оквиру)
     fields:
       - name: vrsta
-        label: Врста
+        label: Тип
+        description: 'Само четири типа банера, сваки са својом иконицом. Сивих банера нема.'
         type: select
         default: info
         options:
           values:
             - { value: info, label: Информација (плаво) }
-            - { value: upozorenje, label: Упозорење (црвено) }
+            - { value: upozorenje, label: Упозорење (жуто) }
+            - { value: hitno, label: 'Грешка, хитно, критично (црвено)' }
+            - { value: uspeh, label: 'Успех, најава (зелено)' }
       - { name: naslov, label: Наслов, type: string }
       - { name: tekst, component: kratak-html }
 
@@ -280,8 +278,18 @@ components:
       - { name: ikona, component: ilustracija }
       - { name: id, label: 'Сидро (латиница, нпр. slucaj-1)', type: string, required: true }
       - { name: uvod, component: bogat-tekst }
-      - { name: upozorenje_naslov, label: Наслов упозорења, type: string }
-      - { name: upozorenje_tekst, label: 'Текст упозорења', component: kratak-html }
+      - { name: upozorenje_naslov, label: 'Наслов банера (празно = без банера)', type: string }
+      - name: upozorenje_vrsta
+        label: Тип банера
+        type: select
+        default: upozorenje
+        options:
+          values:
+            - { value: info, label: Информација (плаво) }
+            - { value: upozorenje, label: Упозорење (жуто) }
+            - { value: hitno, label: 'Грешка, хитно, критично (црвено)' }
+            - { value: uspeh, label: 'Успех, најава (зелено)' }
+      - { name: upozorenje_tekst, label: 'Текст банера', component: kratak-html }
       - { name: pre_stavki, label: Текст пре списка, component: bogat-tekst }
       - name: stavke
         label: Ставке са квачицама
@@ -435,10 +443,11 @@ content:
         default: info
         options:
           values:
-            - { value: upozorenje, label: Важно обавештење (црвено) }
+            - { value: hitno, label: 'Хитно обавештење (црвено)' }
+            - { value: upozorenje, label: Важно обавештење (жуто) }
             - { value: info, label: Обавештење (плаво) }
-            - { value: vest, label: Вест (зелено) }
-            - { value: oglas, label: Оглас (сиво) }
+            - { value: vest, label: 'Вест, најава (зелено)' }
+            - { value: oglas, label: 'Оглас (на почетној плаво)' }
       - { name: istaknuto, label: Истакни на почетној (највише три), type: boolean }
       - { name: izvod, label: Кратак опис (картица и Google), type: text }
       - { name: html, label: Текст вести, component: bogat-tekst }
@@ -490,7 +499,6 @@ content:
             blocks:
               - { name: naslov, component: b-naslov }
               - { name: tekst, component: b-tekst }
-              - { name: ukratko, component: b-ukratko }
               - { name: napomena, component: b-napomena }
               - { name: upozorenje, component: b-upozorenje }
               - { name: provera, component: b-provera }
