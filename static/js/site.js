@@ -119,3 +119,15 @@
     trazi();
   });
 })();
+
+/* Подножје: на телефону су групе линкова затворене (отварају се додиром), на већем екрану увек отворене */
+(function(){
+  var grupe = Array.prototype.slice.call(document.querySelectorAll('.f-grupa'));
+  if(!grupe.length) return;
+  var mq = window.matchMedia('(max-width: 720px)');
+  function sync(){ grupe.forEach(function(g){ g.open = !mq.matches; }); }
+  sync(); mq.addEventListener ? mq.addEventListener('change', sync) : mq.addListener(sync);
+  grupe.forEach(function(g){
+    g.querySelector('summary').addEventListener('click', function(e){ if(!mq.matches) e.preventDefault(); });
+  });
+})();

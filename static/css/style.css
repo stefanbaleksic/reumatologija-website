@@ -471,3 +471,98 @@ html:not(.js) .nav-toggle{display:none!important}
   .utility a{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:2.75rem}
 }
 @media (max-width:420px){.utility .u-trazi .u-tekst{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+
+/* ---------- Телефон: визуелни део садржаја ---------- */
+/* Бројеви телефона се не преламају усред броја */
+a.mono,.mono a,.nobr{white-space:nowrap}
+
+/* Подножје: групе линкова (<details>); на већем екрану изгледају као наслов колоне */
+.f-grupa summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);cursor:default}
+.f-grupa summary::-webkit-details-marker{display:none}
+.f-grupa summary .icon{display:none}
+.f-grupa summary h2{margin-bottom:var(--sp-3)}
+.f-grupa li a{display:inline-block;min-height:1.5rem;line-height:1.5rem}
+
+/* Садржај странице као блок који се отвара (само телефон и таблет) */
+.toc-mobilni{display:none}
+
+/* Доња трака са дугмадима (само телефон) */
+.donja-traka{display:none}
+
+@media (max-width:960px){
+  .doc-side .toc{display:none}
+  .toc-mobilni{display:block;border:1px solid var(--border-default);border-radius:var(--radius-base);background:var(--bg-subtle)}
+  .toc-mobilni summary{list-style:none;display:flex;align-items:center;gap:var(--sp-2);min-height:2.75rem;padding:var(--sp-2) var(--sp-4);font-weight:600;color:var(--text-strong);cursor:pointer}
+  .toc-mobilni summary::-webkit-details-marker{display:none}
+  .toc-mobilni summary .icon{order:2;margin-left:auto;transition:transform .15s}
+  .toc-mobilni[open] summary .icon{transform:rotate(180deg)}
+  .toc-mobilni[open] summary{border-bottom:1px solid var(--border-default)}
+  .toc-mobilni ul{list-style:none;margin:0;padding:var(--sp-2) var(--sp-4) var(--sp-3);display:flex;flex-direction:column}
+  .toc-mobilni a{display:block;padding:var(--sp-2) 0}
+}
+
+@media (max-width:720px){
+  /* Почетна: прво наслов и пречице, па нижа фотографија, па контакт картица */
+  .hero-foto{order:0;aspect-ratio:16/9}
+  .hero .lead{font-size:var(--fs-base);margin-top:var(--sp-3)}
+  .tasks{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2);margin-top:var(--sp-5)}
+  .task{flex-direction:column;gap:var(--sp-2);padding:var(--sp-3)}
+  .task>span:last-child>span{display:none}
+  .task strong{font-size:var(--fs-sm);line-height:1.3}
+
+  /* Обавештења: танка трака (иконица, наслов, датум, линк); цео текст је на страници обавештења */
+  .alerts{gap:var(--sp-2)}
+  .alerts .alert{padding:var(--sp-3)}
+  .alerts .alert p{display:none}
+  .alerts .alert h3{font-size:var(--fs-sm);margin-bottom:0}
+  .alerts .alert .meta{margin-bottom:0}
+  .alerts .alert a{margin-top:var(--sp-1)}
+
+  /* Удружење пацијената: кратко, једно дугме */
+  .udr-kartica{padding:var(--sp-4);gap:var(--sp-4)}
+  .udr-tekst .prose p:not(:first-child),.udr-tekst h3,.udr-tekst .mini-check{display:none}
+  .udr-tekst .btn{margin-top:var(--sp-4);width:100%}
+  .udr-helper{padding:var(--sp-4);box-shadow:none;border:1px solid var(--border-default)}
+  .udr-helper .note{display:none}
+
+  /* Одељења: мрежа у две колоне, иконица и назив, без описа */
+  .who.who-ikone{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
+  .who-ikone a,.who-ikone .kartica{gap:var(--sp-2);padding:var(--sp-3)}
+  .who-ikone .odeljenje-ikona{width:2.25rem;height:2.25rem}
+  .who-ikone small{display:none}
+  .who-ikone strong{font-size:var(--fs-sm);line-height:1.3;hyphens:auto}
+
+  /* Заглавље странице: ниже, путања у једном реду */
+  .page-head .wrap{padding-block:var(--sp-4) var(--sp-5)}
+  .page-head h1{font-size:var(--fs-2xl)}
+  .page-head .lead{font-size:var(--fs-base);margin-top:var(--sp-3)}
+  .page-head .meta-row{margin-top:var(--sp-3)}
+  .page-head-grid{gap:var(--sp-4)}
+  .page-head-media{aspect-ratio:21/9}
+  .crumbs ol{flex-wrap:nowrap;white-space:nowrap;margin-bottom:var(--sp-3)}
+  .crumbs li{min-width:0;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
+  .crumbs li:first-child{flex:none}
+  .crumbs li:last-child{flex-shrink:1.5}
+
+  /* Бочни оквири на дну: компактнији; подсетник који понавља текст се не приказује */
+  .doc-layout{gap:var(--sp-6);padding-block:var(--sp-5) var(--sp-7)}
+  .side-card{padding:var(--sp-4)}
+  .side-podsetnik{display:none}
+
+  /* Подножје као хармоника */
+  .site-footer .wrap{gap:0;padding-block:var(--sp-5) var(--sp-3)}
+  .site-footer .wrap>div:first-child{padding-bottom:var(--sp-4)}
+  .f-grupa{border-top:1px solid var(--border-default)}
+  .f-grupa summary{cursor:pointer;min-height:3rem}
+  .f-grupa summary h2{margin:0}
+  .f-grupa summary .icon{display:block;transition:transform .15s}
+  .f-grupa[open] summary .icon{transform:rotate(180deg)}
+  .f-grupa ul{padding-bottom:var(--sp-4)}
+  .f-grupa li a{padding-block:var(--sp-1)}
+
+  /* Доња трака: позив и пријем, увек на дохват палца */
+  .donja-traka{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:var(--sp-2);position:fixed;left:0;right:0;bottom:0;z-index:30;padding:var(--sp-2) max(16px,env(safe-area-inset-right,0px)) calc(var(--sp-2) + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:var(--bg-default);border-top:1px solid var(--border-default);box-shadow:0 -2px 8px rgba(5,5,6,.08)}
+  .donja-traka .btn{min-height:2.75rem}
+  body{padding-bottom:calc(3.75rem + env(safe-area-inset-bottom,0px))}
+}
+@media print{.donja-traka,.toc-mobilni{display:none!important}}

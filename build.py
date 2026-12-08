@@ -202,9 +202,9 @@ def zaglavlje(aktivno, putanja_fajla="index.html"):
 def podnozje():
     s = SAJT
     kolone = "".join(
-        f'<nav aria-labelledby="f-{i}"><h2 id="f-{i}">{e(k["naslov"])}</h2><ul>'
+        f'<nav aria-labelledby="f-{i}"><details class="f-grupa" open><summary><h2 id="f-{i}">{e(k["naslov"])}</h2>{ikona("chevron-down")}</summary><ul>'
         + "".join(f'<li><a {link_attr(x["link"])}>{e(x["naziv"])}</a></li>' for x in k["stavke"])
-        + "</ul></nav>" for i, k in enumerate(s["podnozje"]))
+        + "</ul></details></nav>" for i, k in enumerate(s["podnozje"]))
     godina = datetime.date.today().year
     return f'''<footer class="site-footer"><div class="wrap">
   <div>
@@ -225,6 +225,17 @@ def podnozje():
   <a href="#vrh">Назад на врх</a>
 </div></div>
 </footer>'''
+
+
+def donja_traka(en=False):
+    """Телефон: два велика дугмета при дну екрана (позив главном шалтеру и пријем и заказивање)."""
+    s = SAJT
+    tel, dugme = s["glavni_salter"], s["istaknuto_dugme"]
+    poziv, oznaka = ("Call", "Call the main desk") if en else ("Позовите", "Позовите главни шалтер")
+    jezik = ' lang="sr-Cyrl"' if en else ""
+    return (f'<nav class="donja-traka" aria-label="{"Quick actions" if en else "Брзе радње"}">'
+            f'<a class="btn btn-default" href="{tel_href(tel)}" aria-label="{oznaka}, {e(tel)}">{ikona("phone")}{poziv}</a>'
+            f'<a class="btn btn-confirm" {link_attr(dugme["link"])}{jezik}>{e(dugme["tekst"])}</a></nav>')
 
 
 def cista_adresa(putanja_fajla, pismo=""):
@@ -310,6 +321,7 @@ def strana(naslov, opis, sadrzaj, aktivno, putanja_fajla, slika=None, putanja=No
 {svg_defs()}
 {zaglavlje(aktivno, putanja_fajla)}
 {sadrzaj}
+{donja_traka(putanja_fajla == "en.html")}
 {podnozje()}
 <script src="js/site.js?v={VERZIJA["js/site.js"]}" defer></script>
 </body>
@@ -381,6 +393,11 @@ def blok_kartice(b, _):
     return f'<ul class="{klase}">' + "".join(stavke) + "</ul>"
 
 
+def nobr(tekst):
+    """Кратки бројеви у тексту поред телефона (нпр. „3600-842”) се не преламају."""
+    return re.sub(r"(\d+(?:[-/]\d+)+)", r'<span class="nobr">\1</span>', e(tekst))
+
+
 def broj_html(broj):
     """Телефон као линк (ако личи на број), у моно фонту."""
     delovi = re.split(r"(\s·\s)", broj)
@@ -392,7 +409,7 @@ def broj_html(broj):
         m = re.search(r"(0\d{1,3}[/ ]?\d{3,4}[- ]?\d{2,4}(?:[- ]\d{2,4})?|06\d[ /]?\d{2,3}[ -]\d{2,3}[ -]\d{2,4})", d)
         if m and not re.search(r"\d:\d", d):
             pre, br, posle = d[:m.start()], m.group(1), d[m.end():]
-            out.append(f'{e(pre)}<a class="mono" href="{tel_href(br)}">{e(br)}</a>{e(posle)}')
+            out.append(f'{nobr(pre)}<a class="mono" href="{tel_href(br)}">{e(br)}</a>{nobr(posle)}')
         else:
             out.append(f'<span class="mono">{e(d)}</span>')
     return "".join(out)
@@ -506,13 +523,21 @@ def okvir_bocno(b, sadrzaj_stavke):
         delovi.append(f'<p class="side-contact">{ikona("mail")}<a href="mailto:{e(b["email"])}">{e(b["email"])}</a></p>')
     if b.get("dugme_link"):
         delovi.append(f'<a class="btn btn-default" {link_attr(b["dugme_link"])}>{ikona("doc")}{e(b.get("dugme_tekst") or "Отвори")}</a>')
-    return '<section class="side-card">' + "".join(delovi) + "</section>"
+    # Подсетник само са списком понавља оно што је већ у тексту: на телефону се не приказује
+    podsetnik = b.get("lista") and not any(b.get(k) for k in ("telefon", "email", "dugme_link"))
+    return f'<section class="side-card{" side-podsetnik" if podsetnik else ""}">' + "".join(delovi) + "</section>"
 
 
 def stranica_iz_blokova(ime, s):
     sadrzaj_stavke = [(b["id"], b["u_sadrzaju"]) for b in s["blokovi"] if b["_block"] == "naslov" and b.get("id") and b.get("u_sadrzaju")]
     telo = "\n".join(BLOKOVI[b["_block"]](b, s) for b in s["blokovi"] if b["_block"] in BLOKOVI)
     bocno = "\n".join(okvir_bocno(b, sadrzaj_stavke) for b in s.get("bocno", []))
+    toc = next((b for b in s.get("bocno", []) if b["_block"] == "sadrzaj"), None)
+    if toc and sadrzaj_stavke:
+        li = "".join(f'<li><a href="#{e(i)}">{e(t)}</a></li>' for i, t in sadrzaj_stavke)
+        naslov_toc = e(toc.get("naslov") or ("On this page" if s.get("jezik") == "en" else "На овој страници"))
+        telo = (f'<details class="toc-mobilni"><summary>{ikona("chevron-down")}{naslov_toc}</summary>'
+                f'<nav aria-label="{naslov_toc}"><ul>{li}</ul></nav></details>\n' + telo)
     oznake = "".join(
         (f'<li><span class="badge badge-info">{e(o["tekst"])}</span></li>' if o.get("istaknuto") else f'<li>{e(o["tekst"])}</li>')
         for o in s.get("oznake", []))
