@@ -1,0 +1,34 @@
+# Статичка мапа на страници Контакт: прави се из OpenStreetMap-а овде (облак у коме ради Claude
+# не дохвата OSM) и чува у static/img/mapa-instituta.svg. Покреће се ручно или кад се измени скрипта.
+name: Mapa
+
+on:
+  push:
+    paths: ["alati/napravi-mapu.py", ".github/workflows/mapa.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  mapa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 alati/napravi-mapu.py
+      - name: Сачувај мапу
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add static/img/mapa-instituta.svg
+          if git diff --cached --quiet; then echo "Мапа није промењена."; exit 0; fi
+          git config user.name "Reumatologija CMS"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "Мапа околине Института (OpenStreetMap)"
+          git push
+          gh workflow run objava.yml --ref "${GITHUB_REF_NAME}" || true
