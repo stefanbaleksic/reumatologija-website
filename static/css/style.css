@@ -318,6 +318,44 @@ section.block + section.block{border-top:1px solid var(--border-default)}
 .side-card h2{font-size:var(--fs-base)}
 .side-card p{color:var(--text-subtle)}
 .side-card .btn{align-self:flex-start}
+/* Мапа у бочном оквиру (Контакт): статички SVG из OpenStreetMap-а, боје Института и комплементарна зелена */
+.mapa{margin:0;display:flex;flex-direction:column;gap:var(--sp-2);
+  --m-tlo:#F1F1F3; --m-zgrada:#E3E4E6; --m-zgrada-ivica:#D3D4D8; --m-zelenilo:#D6EBE2; --m-voda:#CFE3EF;
+  --m-ulica:#FFFFFF; --m-ivica:#D6D7DB; --m-glavna:#FBE4E5; --m-glavna-ivica:#E9B9BD; --m-staza:#C9CACE;
+  --m-natpis:#535158; --m-oreol:#FFFFFF; --m-institut:#B5010C; --m-igla:#B5010C; --m-igla-ivica:#FFFFFF}
+.mapa-link{position:relative;display:block;border:1px solid var(--border-default);border-radius:var(--radius-lg);overflow:hidden;color:var(--text-default);text-decoration:none;background:var(--m-tlo)}
+.mapa-link:focus-visible{border-radius:var(--radius-lg)}
+.mapa-svg{display:block;width:100%;height:auto}
+.mapa-poziv{position:absolute;left:var(--sp-2);bottom:var(--sp-2);display:inline-flex;align-items:center;gap:var(--sp-1);padding:var(--sp-1) var(--sp-2);
+  border-radius:var(--radius-base);background:var(--bg-default);box-shadow:var(--shadow-sm);font-size:var(--fs-xs);font-weight:600;color:var(--text-default)}
+.mapa-poziv .icon{width:.75rem;height:.75rem}
+.mapa-link:hover .mapa-poziv{color:var(--text-link-hover);text-decoration:underline}
+.mapa-link:hover{border-color:var(--border-strong)}
+.side-card .mapa-izvor{margin:0;font-size:var(--fs-xs);color:var(--text-subtle)}
+.mapa-izvor a{color:inherit}
+.m-tlo{fill:var(--m-tlo)}
+.m-zelenilo{fill:var(--m-zelenilo)}
+.m-voda{fill:var(--m-voda)}
+.m-zgrada{fill:var(--m-zgrada);stroke:var(--m-zgrada-ivica);stroke-width:.6}
+.m-institut{fill:var(--m-institut)}
+.m-ivica,.m-ulica,.m-glavna,.m-pesacka,.m-sporedna,.m-staza,.m-sine{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.m-ivica{stroke:var(--m-ivica)}
+.m-ivica.m-glavna{stroke:var(--m-glavna-ivica)}
+.m-ulica,.m-pesacka,.m-sporedna{stroke:var(--m-ulica)}
+.m-glavna{stroke:var(--m-glavna)}
+.m-staza{stroke:var(--m-staza);stroke-dasharray:3 4}
+.m-sine{stroke:var(--m-staza);stroke-width:1.5}
+.m-natpis{fill:var(--m-natpis);stroke:var(--m-oreol);stroke-width:5px;paint-order:stroke;stroke-linejoin:round;font-family:var(--font-sans);font-weight:600;letter-spacing:.02em}
+.m-igla path{fill:var(--m-igla);stroke:var(--m-igla-ivica);stroke-width:3}
+.m-igla-tacka{fill:var(--m-igla-ivica)}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .mapa{
+  --m-tlo:#1F1E24; --m-zgrada:#323138; --m-zgrada-ivica:#3C3B42; --m-zelenilo:#1D3A31; --m-voda:#17324A;
+  --m-ulica:#3E3D45; --m-ivica:#16151A; --m-glavna:#5C2A2F; --m-glavna-ivica:#2B1416; --m-staza:#4A4950;
+  --m-natpis:#DCDCDE; --m-oreol:#1F1E24; --m-institut:#E5484D; --m-igla:#E5484D; --m-igla-ivica:#1F1E24}}
+:root[data-theme="dark"] .mapa{
+  --m-tlo:#1F1E24; --m-zgrada:#323138; --m-zgrada-ivica:#3C3B42; --m-zelenilo:#1D3A31; --m-voda:#17324A;
+  --m-ulica:#3E3D45; --m-ivica:#16151A; --m-glavna:#5C2A2F; --m-glavna-ivica:#2B1416; --m-staza:#4A4950;
+  --m-natpis:#DCDCDE; --m-oreol:#1F1E24; --m-institut:#E5484D; --m-igla:#E5484D; --m-igla-ivica:#1F1E24}
 .side-size{font-weight:400;color:var(--text-subtle)}
 .side-contact{display:flex;align-items:center;gap:var(--sp-2);word-break:break-word}
 .mini-check{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}

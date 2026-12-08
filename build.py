@@ -527,6 +527,22 @@ BLOKOVI = {
 }
 
 
+def mapa_html(b):
+    """Статичка мапа (alati/napravi-mapu.py) као линк ка Google мапама. Мапа је уграђена у страницу,
+    без плочица са туђих сервера: Google добија податке тек кад посетилац сам кликне на линк."""
+    put = os.path.join(STATIC, "img", "mapa-instituta.svg")
+    if not os.path.exists(put):
+        return f'<p><a {link_attr(b["mapa_link"])}>Отвори у Google мапама</a></p>'
+    with open(put, encoding="utf-8") as f:
+        svg = f.read().strip()
+    opis = b.get("mapa_opis") or "Мапа околине Института"
+    svg = svg.replace('aria-hidden="true"', f'role="img" aria-label="{e(opis)}"', 1)
+    return (f'<figure class="mapa"><a class="mapa-link" {link_attr(b["mapa_link"])}>{svg}'
+            f'<span class="mapa-poziv">Отвори у Google мапама{ikona("external-link")}</span></a>'
+            '<figcaption class="mapa-izvor">Подаци: © <a href="https://www.openstreetmap.org/copyright" rel="noopener">'
+            'сарадници OpenStreetMap-а</a></figcaption></figure>')
+
+
 def okvir_bocno(b, sadrzaj_stavke):
     if b["_block"] == "sadrzaj":
         if not sadrzaj_stavke:
@@ -541,6 +557,8 @@ def okvir_bocno(b, sadrzaj_stavke):
         delovi.append(f'<p>{bogat(b["tekst"])}</p>')
     if b.get("lista"):
         delovi.append('<ul class="mini-check">' + "".join(f'<li>{bogat(x["tekst"])}</li>' for x in b["lista"]) + "</ul>")
+    if b.get("mapa_link"):
+        delovi.append(mapa_html(b))
     if b.get("telefon"):
         delovi.append(f'<p class="side-contact">{ikona("phone")}{broj_html(b["telefon"])}</p>')
     if b.get("email"):

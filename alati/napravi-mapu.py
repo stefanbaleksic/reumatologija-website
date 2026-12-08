@@ -22,7 +22,7 @@ IZLAZ = os.path.join(KOREN, "static", "img", "mapa-instituta.svg")
 
 # Приближно средиште (Ресавска 69); тачна зграда се тражи у OSM-у по имену или адреси
 POCETAK = (44.8005, 20.4655)
-SIRINA, VISINA = 760, 560          # видљиви део мапе у метрима (односно 4:3 уз мало ваздуха)
+SIRINA, VISINA = 520, 400          # видљиви део мапе у метрима (у бочном оквиру широком ~270 px)
 SERVERI = ["https://overpass-api.de/api/interpreter",
            "https://overpass.kumi.systems/api/interpreter",
            "https://overpass.private.coffee/api/interpreter"]
@@ -111,7 +111,7 @@ out geom;"""
         if not tacke:
             return ""
         p = [xy(*t) for t in tacke]
-        d = "M" + " ".join(f"{x:.1f} {y:.1f}" for x, y in p)
+        d = "M" + " ".join(f"{x:.0f} {y:.0f}" for x, y in p)
         return d + ("Z" if zatvoren else "")
 
     VRSTE = {  # класа и ширина улице у метрима (на мапи)
@@ -167,7 +167,7 @@ out geom;"""
     # Натписи улица: најдужи видљиви комад сваке улице, текст увек слева надесно
     def iseci(p):
         """Најдужи низ узастопних тачака у видљивом делу (уз мали руб)."""
-        r = 24
+        r = 14
         najbolji, tekuci = [], []
         for x, y in p:
             if r <= x <= SIRINA - r and r <= y <= VISINA - r:
@@ -200,8 +200,8 @@ out geom;"""
         kandidati.append((sirina, duzina(najbolji), ime, najbolji))
     kandidati.sort(key=lambda k: (-k[0], -k[1]))
     for sirina, duz, ime, p in kandidati:
-        velicina = 13 if sirina >= 18 else 11.5
-        potrebno = len(ime) * velicina * 0.58 + 30
+        velicina = 21 if sirina >= 18 else 19
+        potrebno = len(ime) * velicina * 0.56 + 20
         if duz < potrebno or len(p) < 2 or not ugao_ok(p):
             continue
         if p[-1][0] < p[0][0]:
@@ -215,7 +215,7 @@ out geom;"""
                 sx, sy = p[i][0] + f * (p[i + 1][0] - p[i][0]), p[i][1] + f * (p[i + 1][1] - p[i][1])
                 break
             predjeno += s
-        if any(math.dist((sx, sy), z) < 90 for z in zauzeto) or math.dist((sx, sy), (ix, iy)) < 70:
+        if any(math.dist((sx, sy), z) < 110 for z in zauzeto) or math.dist((sx, sy), (ix, iy)) < 60:
             continue
         zauzeto.append((sx, sy))
         n = len(defs)
@@ -234,7 +234,7 @@ out geom;"""
     trake = "".join(grupa(k[0], v, k[1]) for k, v in redosled)
 
     # Ознака: игла изнад зграде
-    igla = (f'<g class="m-igla" transform="translate({ix:.1f} {iy:.1f})">'
+    igla = (f'<g class="m-igla" transform="translate({ix:.1f} {iy:.1f}) scale(1.5)">'
             '<path d="M0 0C-4-12-20-22-20-38a20 20 0 1 1 40 0C20-22 4-12 0 0Z"/>'
             '<circle class="m-igla-tacka" cx="0" cy="-38" r="7.5"/></g>')
 
