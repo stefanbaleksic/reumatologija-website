@@ -537,10 +537,10 @@ def mapa_html(b):
         svg = f.read().strip()
     opis = b.get("mapa_opis") or "Мапа околине Института"
     svg = svg.replace('aria-hidden="true"', f'role="img" aria-label="{e(opis)}"', 1)
-    return (f'<figure class="mapa"><a class="mapa-link" {link_attr(b["mapa_link"])}>{svg}'
+    return (f'<div class="mapa"><a class="mapa-link" {link_attr(b["mapa_link"])}>{svg}'
             f'<span class="mapa-poziv">Отвори у Google мапама{ikona("external-link")}</span></a>'
-            '<figcaption class="mapa-izvor">Подаци: © <a href="https://www.openstreetmap.org/copyright" rel="noopener">'
-            'сарадници OpenStreetMap-а</a></figcaption></figure>')
+            '<p class="mapa-izvor">Подаци: © <a href="https://www.openstreetmap.org/copyright" rel="noopener">'
+            'сарадници OpenStreetMap-а</a></p></div>')
 
 
 def okvir_bocno(b, sadrzaj_stavke):

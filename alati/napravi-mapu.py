@@ -208,22 +208,35 @@ out geom;"""
             continue
         if p[-1][0] < p[0][0]:
             p = p[::-1]
-        # средина путање
-        pola, predjeno, sx, sy = duz / 2, 0, p[0][0], p[0][1]
-        for i in range(len(p) - 1):
-            s = math.dist(p[i], p[i + 1])
-            if predjeno + s >= pola:
-                f = (pola - predjeno) / s
-                sx, sy = p[i][0] + f * (p[i + 1][0] - p[i][0]), p[i][1] + f * (p[i + 1][1] - p[i][1])
-                break
-            predjeno += s
-        if any(math.dist((sx, sy), z) < 110 for z in zauzeto) or math.dist((sx, sy), (ix, iy)) < 60:
+        def tacka(na):
+            """Тачка на растојању na од почетка путање."""
+            predjeno = 0
+            for i in range(len(p) - 1):
+                s = math.dist(p[i], p[i + 1])
+                if predjeno + s >= na:
+                    f = (na - predjeno) / s
+                    return p[i][0] + f * (p[i + 1][0] - p[i][0]), p[i][1] + f * (p[i + 1][1] - p[i][1])
+                predjeno += s
+            return p[-1]
+
+        def slobodno(sredina):
+            # Цео натпис мора да буде далеко од игле (глава игле је изнад зграде)
+            for k in range(11):
+                x, y = tacka(sredina - potrebno / 2 + potrebno * k / 10)
+                if ix - 48 < x < ix + 48 and iy - 112 < y < iy + 22:
+                    return False
+            return not any(math.dist(tacka(sredina), z) < 110 for z in zauzeto)
+
+        # Средина натписа: што ближе половини видљивог дела улице, а да не прекрије иглу
+        mesta = sorted((duz * k / 20 for k in range(1, 20)), key=lambda m: abs(m - duz / 2))
+        sredina = next((m for m in mesta if potrebno / 2 <= m <= duz - potrebno / 2 and slobodno(m)), None)
+        if sredina is None:
             continue
-        zauzeto.append((sx, sy))
+        zauzeto.append(tacka(sredina))
         n = len(defs)
         defs.append(f'<path id="mu{n}" d="M' + " ".join(f"{x:.1f} {y:.1f}" for x, y in p) + '"/>')
         natpisi.append(f'<text class="m-natpis" font-size="{velicina}" dy="{velicina * 0.35:.1f}">'
-                       f'<textPath href="#mu{n}" startOffset="50%" text-anchor="middle">{esc(ime)}</textPath></text>')
+                       f'<textPath href="#mu{n}" startOffset="{sredina:.0f}" text-anchor="middle">{esc(ime)}</textPath></text>')
 
     def grupa(klasa, putanje, sirina=None):
         if not putanje:
