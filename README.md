@@ -29,6 +29,7 @@ NACRT=1 python3 build.py             # пробна верзија: noindex, в�
 | `src/podaci/slike.json` | фотографије са Unsplash-а (ID, аутор, опис) |
 | `src/podaci/preusmerenja.json` | старе адресе WordPress сајта → нове странице (build.py прави `dist/_redirects`) |
 | `src/ikone.txt` | иконице (SVG, по једна у реду) |
+| `agenti.py` | фајлови за AI агенте, праве се сами из страница: `<страница>.md`, `llms.txt`, `llms-full.txt`, `.well-known/ard.json` (ARD манифест) и упутство за агенте у `.well-known/agent-skills/` |
 | `prikaz.py` | панел „Приказ и приступачност” (исте опције као на ОРС сајту) |
 | `static/` | CSS, JS, логотип (SVG), преузете фотографије, документи |
 | `alati/` | провера сајта и преузимање фотографија |

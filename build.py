@@ -17,6 +17,7 @@ import urllib.parse
 
 from ilustracije import IKONE as ILUSTRACIJE, ikona as ikona_odeljenja
 import prikaz
+import agenti
 
 KOREN = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(KOREN, "src")
@@ -237,9 +238,9 @@ def zaglavlje(aktivno, putanja_fajla="index.html"):
   <p class="utility-adresa">{ikona("location")}{e(s["adresa"])}</p>
 </div></aside>
 <header class="site-header"><div class="wrap">
-  <a class="brand" href="index.html" aria-label="{e(s["naziv"])}, почетна страница">
+  <a class="brand" href="index.html">
     <svg viewBox="0 0 1064 1121" aria-hidden="true" focusable="false"><use href="#logo"/></svg>
-    <span class="brand-name"><strong>{e(s["naziv"])}</strong><span>{e(s["mesto"])}</span></span>
+    <span class="brand-name"><strong>{e(s["naziv"])}</strong> <span>{e(s["mesto"])}</span></span><span class="sr-only">, почетна страница</span>
   </a>
   <button class="btn btn-default nav-toggle" type="button" aria-controls="glavna-navigacija" aria-expanded="false">{ikona("menu")}<span>Мени</span></button>
   <nav class="nav" id="glavna-navigacija" aria-label="Главна навигација"><ul>{"".join(stavke)}</ul></nav>
@@ -256,9 +257,9 @@ def podnozje(en=False):
     godina = datetime.date.today().year
     return f'''<footer class="site-footer"><div class="wrap">
   <div>
-    <a class="brand" href="index.html" aria-label="{e(s["naziv"])}, почетна страница">
+    <a class="brand" href="index.html">
       <svg viewBox="0 0 1064 1121" aria-hidden="true" focusable="false"><use href="#logo"/></svg>
-      <span class="brand-name"><strong>{e(s["naziv"])}</strong><span>{e(s["mesto"])}</span></span>
+      <span class="brand-name"><strong>{e(s["naziv"])}</strong> <span>{e(s["mesto"])}</span></span><span class="sr-only">, почетна страница</span>
     </a>
     <address>
       <span>{e(s["adresa"])}</span>
@@ -399,6 +400,10 @@ def strana(naslov, opis, sadrzaj, aktivno, putanja_fajla, slika=None, putanja=No
          "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [
              {"@type": "ListItem", "position": i + 1, "name": n, "item": u}
              for i, (n, u) in enumerate([("Почетна", ADRESA + "/")] + (putanja or []) + [(naslov, kanonski)])]}}]
+    # Markdown верзија странице и llms.txt за AI агенте (agenti.py, предлог https://llmstxt.org)
+    agent_linkovi = "" if putanja_fajla in ("404.html", "pretraga.html") else (
+        f'<link rel="alternate" type="text/markdown" href="/{agenti.md_ime(putanja_fajla)}">'
+        '<link rel="describedby" type="text/plain" href="/llms.txt">\n')
     ld_tekst = "" if putanja_fajla == "404.html" else ld_json({"@context": "https://schema.org", "@graph": ld})
     return f'''<!doctype html>
 <html lang="sr-Cyrl">
@@ -423,7 +428,7 @@ def strana(naslov, opis, sadrzaj, aktivno, putanja_fajla, slika=None, putanja=No
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="alternate" type="application/rss+xml" title="{e(SAJT["naziv"])}: вести и обавештења" href="/vesti.xml">
+{agent_linkovi}<link rel="alternate" type="application/rss+xml" title="{e(SAJT["naziv"])}: вести и обавештења" href="/vesti.xml">
 <link rel="preload" href="fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/sajt.css?v={VERZIJA["css/sajt.css"]}">
 <script>{prikaz.GLAVA_SKRIPTA}</script>
@@ -1257,9 +1262,10 @@ def stranica_lekari():
         grupe.append(f'<section class="lekari-grupa" data-odeljenje="{e(slug)}" aria-labelledby="lg-{i}">'
                      f'<h2 id="lg-{i}"><a href="{e(slug)}.html">{e(odeljenje)}</a></h2><ul class="lekari-lista">{stavke}</ul></section>')
         opcije.append(f'<option value="{e(slug)}">{e(odeljenje)}</option>')
-    filter_html = (f'<form class="lekari-filter" role="search" aria-label="Претрага лекара">'
-                   f'<div class="lekari-polje"><label for="lekar-ime">Име или презиме</label><input id="lekar-ime" type="search" autocomplete="off"></div>'
-                   f'<div class="lekari-polje"><label for="lekar-odeljenje">Одељење</label><select id="lekar-odeljenje">{"".join(opcije)}</select></div>'
+    filter_html = (f'<form class="lekari-filter" role="search" aria-label="Претрага лекара" action="lekari.html" method="get" '
+                   f'toolname="pretraziLekare" tooldescription="Проналази лекаре Института за реуматологију по имену или презимену и по одељењу. Враћа одељења са списком лекара и њиховим функцијама.">'
+                   f'<div class="lekari-polje"><label for="lekar-ime">Име или презиме</label><input id="lekar-ime" name="ime" type="search" autocomplete="off" toolparamdescription="Име или презиме лекара (ћирилица или латиница, може и део имена). Празно: сви лекари."></div>'
+                   f'<div class="lekari-polje"><label for="lekar-odeljenje">Одељење</label><select id="lekar-odeljenje" name="odeljenje" toolparamdescription="Одељење или служба. Празно: сва одељења.">{"".join(opcije)}</select></div>'
                    f'<p class="lekari-broj" aria-live="polite"></p></form>')
     s = {"naslov": "Наши лекари", "nadnaslov": "Институт", "putanja": "Одељења и службе", "putanja_link": "odeljenja-i-sluzbe.html",
          "uvod": f"Лекари Института по одељењима, са руководиоцима одељења и служби. Укупно {len(lekari)} лекара.",
@@ -1371,9 +1377,11 @@ def napravi_latinicu(strane):
 
 # ------------------------------------------------------------------ претрага (статички индекс, без спољних сервиса)
 def stranica_pretraga():
-    forma = ('<form class="pretraga-forma" role="search" action="pretraga.html" method="get">'
+    forma = ('<form class="pretraga-forma" role="search" action="pretraga.html" method="get" toolname="pretraziSajt" '
+             'tooldescription="Претражује све странице сајта Института за реуматологију (пријем, одељења, лекари, лекови, контакт, вести, документи). Враћа до 10 страница са насловом, адресом и описом." toolautosubmit>'
              '<label for="pretraga-upit">Шта тражите?</label>'
-             '<div class="pretraga-red"><input id="pretraga-upit" name="q" type="search" autocomplete="off" '
+             '<div class="pretraga-red"><input id="pretraga-upit" name="q" type="search" autocomplete="off" required '
+             'toolparamdescription="Реч или појам за претрагу, ћирилицом или латиницом (нпр. биолошка терапија, упут, Радуновић)." '
              'placeholder="нпр. биолошка терапија, упут, Радуновић"><button class="btn btn-confirm" type="submit">Тражи</button></div></form>'
              '<p class="pretraga-status" aria-live="polite"></p><ol class="pretraga-rezultati"></ol>'
              '<noscript><p>Претрага ради уз укључен JavaScript. Без њега користите мени или <a href="index.html">почетну страницу</a>.</p></noscript>')
@@ -1483,6 +1491,19 @@ ZAGLAVLJA = """/*
   Cache-Control: public, max-age=604800
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  Access-Control-Allow-Origin: *
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8
+  Access-Control-Allow-Origin: *
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+/.well-known/*
+  Access-Control-Allow-Origin: *
+/pretraga.json
+  Access-Control-Allow-Origin: *
 """
 
 
@@ -1516,6 +1537,9 @@ def main():
     strane.append("pretraga.html")
     indeks_pretrage(strane)
     napravi_latinicu(strane)
+    # фајлови за AI агенте: Markdown странице, llms.txt, llms-full.txt, ARD манифест (agenti.py)
+    agenti.napravi(DIST, SAJT, ADRESA, strane, probna=not INDEKSIRAJ,
+                   izmena=datum_izmene("src/podaci"))
 
     zapisi("vesti.xml", rss(vesti))
     zapisi("manifest.webmanifest", manifest())
@@ -1527,6 +1551,8 @@ def main():
     zaglavlja = ZAGLAVLJA.replace("{hes}", hes)
     if not INDEKSIRAJ:   # и за PDF и друге фајлове, где нема <meta name="robots">
         zaglavlja = zaglavlja.replace("/*\n", "/*\n  X-Robots-Tag: noindex\n", 1)
+    if INDEKSIRAJ:   # Markdown копије страница су за агенте; у претрази треба да буду HTML странице
+        zaglavlja += "/*.md\n  X-Robots-Tag: noindex\n"
     zapisi("_headers", zaglavlja)
     if not INDEKSIRAJ:
         # пузање је дозвољено да би Google видео noindex и избацио адресе које је већ индексирао

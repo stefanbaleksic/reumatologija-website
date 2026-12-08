@@ -231,7 +231,20 @@
   }
   ime.addEventListener('input', primeni);
   odeljenje.addEventListener('change', primeni);
-  forma.addEventListener('submit', function(e){ e.preventDefault(); });
+  /* ?ime=…&odeljenje=… у адреси (линк или AI агент) */
+  var par = new URLSearchParams(location.search);
+  if(par.get('ime')) ime.value = par.get('ime');
+  if(par.get('odeljenje')) odeljenje.value = par.get('odeljenje');
+  forma.addEventListener('submit', function(e){
+    e.preventDefault();
+    primeni();
+    /* WebMCP: агент добија списак лекара који одговарају филтеру */
+    if(e.agentInvoked && e.respondWith) e.respondWith(Promise.resolve(grupe.filter(function(g){ return !g.hidden; }).map(function(g){
+      return {odeljenje: g.querySelector('h2').textContent.trim(), adresa: g.querySelector('h2 a').href,
+              lekari: Array.prototype.slice.call(g.querySelectorAll('li:not([hidden]) .lekar-tekst')).map(function(t){
+                var f = t.querySelector('.lekar-funkcija'); return t.querySelector('.lekar-ime').textContent.trim() + (f ? ', ' + f.textContent.trim() : ''); })};
+    })));
+  });
   primeni();
 })();
 
@@ -271,6 +284,7 @@
       if(sve) rez.push({s: s, p: poeni});
     });
     rez.sort(function(a, b){ return b.p - a.p; });
+    poslednji = rez.slice(0, 10).map(function(r){ return {naslov: r.s.t, adresa: new URL(r.s.u, location.href).href, opis: r.s.o}; });
     status.textContent = prikazi(rez.length ? 'Пронађено страница: ' + rez.length : 'Нема резултата за „' + q + '”. Покушајте другом речју.');
     rez.slice(0, 30).forEach(function(r){
       var li = document.createElement('li'), a = document.createElement('a'), p = document.createElement('p');
@@ -279,6 +293,7 @@
       li.appendChild(a); li.appendChild(p); lista.appendChild(li);
     });
   }
+  var poslednji = [];
   var q0 = new URLSearchParams(location.search).get('q');
   if(q0) polje.value = q0;
   fetch(put).then(function(r){ return r.json(); }).then(function(j){ indeks = j; trazi(); })
@@ -288,6 +303,8 @@
     if(!indeks) return;
     history.replaceState(null, '', '?q=' + encodeURIComponent(polje.value.trim()));
     trazi();
+    /* WebMCP: кад формулар попуни AI агент (toolname у HTML-у), агент добија резултате као податке */
+    if(e.agentInvoked && e.respondWith) e.respondWith(Promise.resolve({upit: polje.value.trim(), rezultati: poslednji}));
   });
 })();
 
