@@ -131,3 +131,146 @@
     g.querySelector('summary').addEventListener('click', function(e){ if(!mq.matches) e.preventDefault(); });
   });
 })();
+
+/* --- Скрол као на новом ОРС сајту (stefanbaleksic/ors-website, static/js/site.js), исти параметри. --- */
+
+/* Улазак садржаја при скролу (style.css, .scroll-reveal): пасуси, картице, ставке листе.
+   Обележавају се САМО елементи који су при учитавању испод видљивог дела екрана (оно што је одмах видљиво,
+   укључујући LCP, никад се не сакрива). Кад уђу у екран, израњају један за другим (60 ms, највише 6), једном.
+   Елемент унутар картице која већ улази не анимира се посебно. Уз „Смањи покрете” не ради ништа. */
+(function(){
+  var html = document.documentElement, glavni = document.getElementById('sadrzaj');
+  var mqMirno = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function mirno(){ return !mqMirno || mqMirno.matches; }
+  if(!glavni || mirno() || !window.IntersectionObserver) return;
+  var SEL = '.task, .vest, .case, .contact-card, .event, .sluzba, .step, .side-card, .udr-kartica, .lekari-grupa, .date-tile, ' +
+            '.brojke > *, .koraci > li, details.pitanje, blockquote, figure, p, li, h2, h3';
+  var BEZ = 'nav, dialog, form, table, details:not([open]), .page-head, .hero, .hero-strana, .crumbs, .toc, .toc-mobilni, ' +
+            '.doc-side, .alerts, .sr-only, .skip, [data-bez-ulaza]';
+  var MAX = 800, POMAK = 60, NAJVISE = 6;
+  var vis = window.innerHeight, izabrani = [], skup = new Set();
+  var kandidati = glavni.querySelectorAll(SEL);
+  for(var i = 0; i < kandidati.length && izabrani.length < MAX; i++){
+    var el = kandidati[i];
+    if(el.matches('.sr-only, [data-bez-ulaza]') || (el.parentElement && el.parentElement.closest(BEZ))) continue;
+    var pretek = false;
+    for(var p = el.parentElement; p && p !== glavni; p = p.parentElement){ if(skup.has(p)){ pretek = true; break; } }
+    if(pretek) continue;
+    skup.add(el);   /* и елемент у екрану улази у скуп, да се његова деца не би анимирала посебно */
+    var r = el.getBoundingClientRect();
+    if(!r.height || r.top < vis) continue;
+    izabrani.push(el);
+  }
+  if(!izabrani.length) return;
+  izabrani.forEach(function(el){ el.classList.add('scroll-reveal'); });
+  function ocisti(el){ el.classList.remove('scroll-reveal', 'is-revealed'); el.style.removeProperty('--scroll-reveal-delay'); }
+  var io = new IntersectionObserver(function(stavke){
+    var n = 0;
+    stavke.forEach(function(s){
+      if(!s.isIntersecting) return;
+      var el = s.target; io.unobserve(el);
+      if(mirno()){ ocisti(el); return; }
+      var kasni = Math.min(n++, NAJVISE) * POMAK;
+      el.style.setProperty('--scroll-reveal-delay', kasni + 'ms');
+      el.classList.add('is-revealed');
+      setTimeout(function(){ ocisti(el); }, kasni + 700);
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  izabrani.forEach(function(el){ io.observe(el); });
+  /* „Смањи покрете” укључен усред читања: све одмах видљиво */
+  function promena(){ if(mirno()) izabrani.forEach(function(el){ io.unobserve(el); ocisti(el); }); }
+  mqMirno.addEventListener ? mqMirno.addEventListener('change', promena) : mqMirno.addListener(promena);
+})();
+
+/* Глатки скрол (Lenis, self-hostован у static/js/vendor/; CSP дозвољава само 'self').
+   Укључује се само на уређају са мишем или тачпедом (hover + fine pointer) и без „Смањи покрете”.
+   На телефону/таблету нативни скрол. Lenis глатко води само точкић миша; тастатура, фокус (Tab), skip link,
+   sticky заглавље и IntersectionObserver раде на правом скролу документа. Панели који се сами скролују скролују се нативно. */
+(function(){
+  var html = document.documentElement;
+  var mq = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)') : null;
+  var mqMirno = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var skripta = document.querySelector('script[src*="js/site.js"]');
+  if(!mq || !skripta || !window.requestAnimationFrame || !('IntersectionObserver' in window)) return;
+  var putanja = skripta.src.replace(/site\.js.*$/, 'vendor/lenis-1.3.30.min.js');
+  var lenis = null, ucitava = false;
+  /* Овде Lenis не преузима точкић: дијалози, листе и све са data-lenis-prevent */
+  var NATIVNO = 'dialog, [data-lenis-prevent], [role="dialog"], [role="listbox"]';
+  function treba(){ return mq.matches && !(mqMirno && mqMirno.matches); }
+  function zakljucan(){ return !!document.querySelector('dialog[open]:modal'); }
+  function ukljuci(){
+    if(lenis || !treba()) return;
+    if(!window.Lenis){
+      if(ucitava) return; ucitava = true;
+      var s = document.createElement('script'); s.src = putanja; s.async = true;
+      s.onload = function(){ ucitava = false; ukljuci(); };
+      s.onerror = function(){ ucitava = false; };
+      document.head.appendChild(s); return;
+    }
+    lenis = new window.Lenis({
+      autoRaf: false, /* петљу води vozac() испод, са уједначеним кораком времена */
+      lerp: 0.12, wheelMultiplier: 1,
+      respectReducedMotion: false, /* одлуку доноси treba() */
+      allowNestedScroll: true, stopInertiaOnNavigate: true,
+      prevent: function(el){ return el.matches && el.matches(NATIVNO); },
+      /* Бочни скрол (широке табеле, Shift + точкић) остаје прегледачу */
+      virtualScroll: function(d){ var e = d.event; return !(e && (e.shiftKey || (e.type === 'wheel' && Math.abs(e.deltaX) > Math.abs(e.deltaY)))); }
+    });
+    vozac(lenis);
+    if(zakljucan()) lenis.stop();
+  }
+  /* Петља анимације: корак времена се заокружује на цео број фрејмова (медијана последњих 40 размака),
+     па је померај равномеран и на 120 Hz екранима; испод пола пиксела до циља анимација се одмах завршава. */
+  function vozac(l){
+    var period = 1000 / 60, poslednje = null, vreme = 0, id = null, mirnih = 0, uzorci = [];
+    function frejm(t){
+      if(l !== lenis){ id = null; return; }
+      if(poslednje === null){ poslednje = t; vreme = t; l.time = vreme - period; }
+      var razmak = t - poslednje; poslednje = t;
+      if(razmak > 0 && razmak < 50){
+        uzorci.push(razmak); if(uzorci.length > 40) uzorci.shift();
+        var s = uzorci.slice().sort(function(a, b){ return a - b; }); period = s[s.length >> 1];
+      }
+      vreme += Math.max(1, Math.round(razmak / period)) * period;
+      l.raf(vreme);
+      if(l.animate.isRunning && Math.abs(l.animate.to - l.animate.value) < 0.5){ vreme += 1000; l.raf(vreme); }
+      mirnih = l.isScrolling === 'smooth' ? 0 : mirnih + 1;
+      if(mirnih < 10) id = requestAnimationFrame(frejm); else { id = null; poslednje = null; }
+    }
+    function kreni(){ if(id === null) id = requestAnimationFrame(frejm); }
+    l.on('virtual-scroll', kreni);
+    var scrollTo = l.scrollTo.bind(l);
+    l.scrollTo = function(cilj, opcije){ scrollTo(cilj, opcije); kreni(); };
+  }
+  function iskljuci(){ if(lenis){ lenis.destroy(); lenis = null; } }
+  function osvezi(){
+    if(!treba()){ iskljuci(); return; }
+    ukljuci();
+    if(lenis){ if(zakljucan()) lenis.stop(); else lenis.start(); }
+  }
+  [mq, mqMirno].forEach(function(m){ if(m) m.addEventListener ? m.addEventListener('change', osvezi) : m.addListener(osvezi); });
+  /* Модални <dialog>: страница иза не сме да клизи */
+  new MutationObserver(function(m){
+    for(var i = 0; i < m.length; i++) if(m[i].target.tagName === 'DIALOG'){ osvezi(); return; }
+  }).observe(document.body, { attributes: true, attributeFilter: ['open'], subtree: true });
+
+  /* Сидра (#) на истој страници: глатко до циља, па прави hash да би :target и фокус радили као без Lenis-а.
+     Skip link и циљеви у затвореним хармоникама иду нативно (одмах). */
+  document.addEventListener('click', function(e){
+    if(!lenis || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href*="#"]');
+    if(!a || a.classList.contains('skip') || a.target || a.hasAttribute('download')) return;
+    if(a.origin !== location.origin || a.pathname !== location.pathname || a.search !== location.search) return;
+    var id = decodeURIComponent(a.hash.slice(1)); if(!id) return;
+    var cilj = document.getElementById(id);
+    if(!cilj || cilj.closest('details:not([open])') || !cilj.getClientRects().length) return;
+    e.preventDefault();
+    lenis.scrollTo(cilj, { onComplete: function(){
+      if(location.hash === a.hash) history.replaceState(history.state, '', location.pathname + location.search);
+      location.hash = a.hash;
+      if(cilj.matches('a[href], button, input, select, textarea, summary, [tabindex]')) cilj.focus({ preventScroll: true });
+    } });
+  });
+
+  ukljuci();
+})();
