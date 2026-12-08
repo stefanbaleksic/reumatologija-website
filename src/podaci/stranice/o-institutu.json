@@ -70,7 +70,7 @@
     { "_block": "naslov", "tekst": "Акредитација", "nivo": "2", "id": "akreditacija", "u_sadrzaju": "Акредитација" },
     { "_block": "tekst", "sadrzaj": "<p>Институт је акредитована здравствена установа. Сертификат о акредитацији објављен је на старом сајту у новембру 2019. године.</p>" },
     { "_block": "napomena", "tekst": "Треба потврдити: рок важења сертификата и да ли је акредитација у међувремену обновљена." },
-    { "_block": "fajlovi", "stavke": [ { "naziv": "Сертификат о акредитацији", "link": "https://www.reumatologija.org.rs/wp-content/uploads/2019/11/SERTIFIKAT-O-AKREDITACIJI-page-001-1-e1573825085521.jpg", "opis": "Скенирани сертификат (слика)" } ] },
+    { "_block": "fajlovi", "stavke": [ { "naziv": "Сертификат о акредитацији", "link": "dokumenti/arhiva/2019/11/SERTIFIKAT-O-AKREDITACIJI-page-001-1-e1573825085521.jpg", "opis": "Скенирани сертификат (слика)" } ] },
     { "_block": "naslov", "tekst": "Управа", "nivo": "2", "id": "uprava", "u_sadrzaju": "Управа" },
     { "_block": "tekst", "sadrzaj": "<p>Органи управљања Института су директор, Управни одбор и Надзорни одбор. Стручни органи су Стручни савет, Стручни колегијум, Етички одбор и Комисија за унапређење квалитета рада.</p>" },
     { "_block": "sluzbe", "stavke": [
