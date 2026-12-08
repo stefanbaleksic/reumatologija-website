@@ -177,8 +177,12 @@ out geom;"""
     def iseci(p):
         """Најдужи низ узастопних тачака у видљивом делу (уз мали руб)."""
         r = 22
+        gusto = [p[0]]  # тачка на сваких ~5 m, да и дуге праве деонице имају тачке унутар оквира
+        for i in range(len(p) - 1):
+            n = max(1, int(math.dist(p[i], p[i + 1]) // 5))
+            gusto += [(p[i][0] + (p[i + 1][0] - p[i][0]) * k / n, p[i][1] + (p[i + 1][1] - p[i][1]) * k / n) for k in range(1, n + 1)]
         najbolji, tekuci = [], []
-        for x, y in p:
+        for x, y in gusto:
             if r <= x <= SIRINA - r and r <= y <= VISINA - r:
                 tekuci.append((x, y))
             else:
@@ -203,17 +207,44 @@ out geom;"""
     natpisi, defs = [], []
     zauzeto = []  # средишта натписа, да се не преклапају
     kandidati = []
+    def spoji(linije):
+        """OSM дели улицу на много кратких путања: спајају се оне које се додирују крајевима."""
+        linije = [list(l) for l in linije]
+        spojeno = True
+        while spojeno:
+            spojeno = False
+            for i in range(len(linije)):
+                for j in range(i + 1, len(linije)):
+                    a, b = linije[i], linije[j]
+                    if math.dist(a[-1], b[0]) < 1:
+                        nova = a + b[1:]
+                    elif math.dist(a[-1], b[-1]) < 1:
+                        nova = a + b[::-1][1:]
+                    elif math.dist(a[0], b[-1]) < 1:
+                        nova = b + a[1:]
+                    elif math.dist(a[0], b[0]) < 1:
+                        nova = b[::-1] + a[1:]
+                    else:
+                        continue
+                    linije[i] = nova
+                    del linije[j]
+                    spojeno = True
+                    break
+                if spojeno:
+                    break
+        return linije
+
     for ime, komadi in imena.items():
         sirina = max(s for s, _ in komadi)
-        najbolji = max((iseci(p) for _, p in komadi), key=duzina)
+        najbolji = max((iseci(p) for p in spoji(p for _, p in komadi)), key=duzina)
         kandidati.append((sirina, duzina(najbolji), ime, najbolji))
     # Улица Института прва, па шире и дуже улице
     kandidati.sort(key=lambda k: (k[2] not in ("Ресавска", "Resavska"), -k[0], -k[1]))
     for sirina, duz, ime, p in kandidati:
         velicina = 21 if sirina >= 18 else 19
-        potrebno = len(ime) * velicina * 0.68 + 24
-        if duz < potrebno or len(p) < 2 or not ugao_ok(p):
-            print(f"  натпис {ime}: видљиво {duz:.0f} m, треба {potrebno:.0f}, право: {len(p) >= 2 and ugao_ok(p)}", file=sys.stderr)
+        potrebno = len(ime) * velicina * 0.62 + 20
+        if duz < potrebno or len(p) < 2:
+            print(f"  натпис {ime}: видљиво {duz:.0f} m, треба {potrebno:.0f}", file=sys.stderr)
             continue
         if p[-1][0] < p[0][0]:
             p = p[::-1]
@@ -228,6 +259,10 @@ out geom;"""
                 predjeno += s
             return p[-1]
 
+        def pravo(sredina):
+            t = [tacka(sredina - potrebno / 2 + potrebno * k / 6) for k in range(7)]
+            return ugao_ok(t)
+
         def slobodno(sredina):
             # Цео натпис мора да буде далеко од игле (глава игле је изнад зграде)
             for k in range(11):
@@ -238,13 +273,13 @@ out geom;"""
 
         # Средина натписа: што ближе половини видљивог дела улице, а да не прекрије иглу
         mesta = sorted((duz * k / 20 for k in range(1, 20)), key=lambda m: abs(m - duz / 2))
-        sredina = next((m for m in mesta if potrebno / 2 <= m <= duz - potrebno / 2 and slobodno(m)), None)
+        sredina = next((m for m in mesta if potrebno / 2 <= m <= duz - potrebno / 2 and pravo(m) and slobodno(m)), None)
         if sredina is None:
             print(f"  натпис {ime}: нема места (игла или други натпис)", file=sys.stderr)
             continue
         zauzeto.append(tacka(sredina))
         n = len(defs)
-        defs.append(f'<path id="mu{n}" d="M' + " ".join(f"{x:.1f} {y:.1f}" for x, y in p) + '"/>')
+        defs.append(f'<path id="mu{n}" d="M' + " ".join(f"{x:.0f} {y:.0f}" for x, y in p) + '"/>')
         natpisi.append(f'<text class="m-natpis" font-size="{velicina}" dy="{velicina * 0.35:.1f}">'
                        f'<textPath href="#mu{n}" startOffset="{sredina:.0f}" text-anchor="middle">{esc(ime)}</textPath></text>')
 
