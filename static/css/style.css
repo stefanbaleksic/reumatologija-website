@@ -106,6 +106,9 @@ a:hover{color:var(--text-link-hover)}
 .utility .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-5);padding-block:var(--sp-2)}
 .utility ul{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-5);list-style:none;margin:0;padding:0}
 .utility li{display:flex;align-items:center;gap:var(--sp-2)}
+.utility .u-trazi a{display:inline-flex;align-items:center;gap:var(--sp-1)}
+.utility .u-sr{display:none}
+
 .lang{display:flex;gap:var(--sp-1)}
 .lang a{padding:var(--sp-1) var(--sp-2);border-radius:var(--radius-base);color:var(--text-subtle);text-decoration:none;font-weight:500}
 .lang a[aria-current="true"]{background:var(--bg-default);color:var(--text-strong);box-shadow:var(--shadow-sm)}
@@ -455,3 +458,16 @@ html:not(.js) .nav-toggle{display:none!important}
 .baner h2{font-size:var(--fs-xl);margin:0 0 var(--sp-2)}
 .baner .prose p{margin:0}
 .baner .btn{flex:none}
+/* Таблет: адреса је у подножју, трака остаје у једном реду */
+@media (max-width:1100px){.utility .utility-adresa{display:none}}
+@media (max-width:960px){.utility .u-mail{display:none}}
+/* Телефон: у горњој траци само најважније, у једном реду (имејл и адреса су у подножју и на страници Контакт) */
+@media (max-width:720px){
+  .utility .wrap{flex-wrap:nowrap;padding-block:var(--sp-2)}
+  .utility ul{flex-wrap:nowrap;width:100%;justify-content:space-between;align-items:center;gap:var(--sp-3)}
+  .utility .u-mail,.utility .utility-adresa,.utility .u-oznaka{display:none}
+  .utility .u-sr{display:inline}
+  .utility .u-tel{margin-right:auto}
+  .utility a{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:2.75rem}
+}
+@media (max-width:420px){.utility .u-trazi .u-tekst{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}

@@ -180,9 +180,9 @@ def zaglavlje(aktivno, putanja_fajla="index.html"):
     return f'''<a class="skip" href="#sadrzaj">Пређи на садржај</a>
 <aside class="utility" aria-label="Брзи контакт"><div class="wrap">
   <ul>
-    <li>{ikona("phone")}Главни шалтер <a class="mono" href="{tel_href(tel)}">{e(tel)}</a></li>
-    <li>{ikona("mail")}<a href="mailto:{e(s["pacijenti_email"])}">{e(s["pacijenti_email"])}</a></li>
-    <li><a href="pretraga.html">{ikona("search")}Претрага</a></li>
+    <li class="u-tel">{ikona("phone")}<span class="u-oznaka">Главни шалтер</span> <a class="mono" href="{tel_href(tel)}"><span class="sr-only u-sr">Главни шалтер </span>{e(tel)}</a></li>
+    <li class="u-mail">{ikona("mail")}<a href="mailto:{e(s["pacijenti_email"])}">{e(s["pacijenti_email"])}</a></li>
+    <li class="u-trazi"><a href="pretraga.html">{ikona("search")}<span class="u-tekst">Претрага</span></a></li>
     <li><a class="pismo-link" data-notr href="lat/{e(putanja_fajla)}" lang="sr-Latn" hreflang="sr-Latn">Latinica</a></li>
     <li><a href="en.html" lang="en" hreflang="en">English</a></li>
   </ul>
