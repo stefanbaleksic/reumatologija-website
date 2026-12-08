@@ -502,12 +502,16 @@ def blok_pitanja(b, _):
 
 
 def blok_baner(b, _):
-    """Банер на дну странице: наднаслов, наслов, кратак текст и дугме (нпр. ка сајту удружења ORS)."""
+    """Банер на дну странице: логотип (нпр. ORS), наднаслов, наслов, кратак текст и дугме ка спољном сајту."""
     i = e(b.get("id") or "baner")
     nad = f'<p class="eyebrow">{e(b["nadnaslov"])}</p>' if b.get("nadnaslov") else ""
-    dugme = (f'<a class="btn btn-confirm" {link_attr(b["link"])}>{e(b.get("dugme_tekst") or "Сазнајте више")}</a>'
-             if b.get("link") else "")
-    return (f'<section class="sub-block baner" aria-labelledby="h-{i}"><div class="baner-tekst">{nad}'
+    spoljni = (b.get("link") or "").startswith(("http", "ors:"))
+    dugme = (f'<a class="btn btn-confirm" {link_attr(b["link"])}>{e(b.get("dugme_tekst") or "Сазнајте више")}'
+             f'{ikona("external-link") if spoljni else ""}</a>' if b.get("link") else "")
+    # логотип је украс (име удружења је већ у тексту), зато alt=""
+    logo = (f'<div class="baner-logo"><img src="{e(b["logo"])}" alt="" width="144" height="39" loading="lazy" decoding="async"></div>'
+            if b.get("logo") else "")
+    return (f'<section class="sub-block baner{" s-logom" if logo else ""}" aria-labelledby="h-{i}">{logo}<div class="baner-tekst">{nad}'
             f'<h2 id="h-{i}">{bogat(b.get("naslov"))}</h2><div class="prose">{bogat(b.get("tekst"))}</div></div>{dugme}</section>')
 
 
