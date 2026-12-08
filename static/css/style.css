@@ -354,6 +354,12 @@ html:not(.js) .nav-toggle{display:none!important}
 .who-ikone a,.who-ikone .kartica{flex-direction:column;gap:var(--sp-3)}
 .odeljenje-ikona{display:block;flex:none;width:3rem;height:3rem}
 .who:not(.who-tri){grid-template-columns:repeat(2,minmax(0,1fr))}
+/* Иконице уз наслове, кораке и службе (ilustracije.py), исти стил као картице одељења */
+.blok-naslov.s-ikonom{display:flex;align-items:center;gap:var(--sp-3)}
+.naslov-ikona{width:2.5rem;height:2.5rem}
+.koraci-ikone li{align-items:start}
+.korak-ikona{position:relative;display:block;width:3rem;height:3rem}
+.korak-ikona .step{position:absolute;right:-.375rem;bottom:-.25rem;width:1.375rem;height:1.375rem;font-size:var(--fs-xs,.75rem);box-shadow:0 0 0 2px var(--bg-default)}
 .koraci{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-3)}
 .koraci li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--sp-3);padding:var(--sp-4);border:1px solid var(--border-default);border-radius:var(--radius-lg)}
 .koraci h3{font-size:var(--fs-base);margin-bottom:var(--sp-1)}
@@ -524,6 +530,12 @@ a.mono,.mono a,.nobr{white-space:nowrap}
   .udr-tekst .btn{margin-top:var(--sp-4);width:100%}
   .udr-helper{padding:var(--sp-4);box-shadow:none;border:1px solid var(--border-default)}
   .udr-helper .note{display:none}
+
+  /* Иконице уз наслове и кораке: мање */
+  .naslov-ikona{width:2rem;height:2rem}
+  .blok-naslov.s-ikonom{gap:var(--sp-2)}
+  .korak-ikona{width:2.5rem;height:2.5rem}
+  .sluzba .odeljenje-ikona{width:2.25rem;height:2.25rem}
 
   /* Одељења: мрежа у две колоне, иконица и назив, без описа */
   .who.who-ikone{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}

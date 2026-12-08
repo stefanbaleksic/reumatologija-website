@@ -15,14 +15,104 @@
     },
     {
       "_block": "ukratko",
-      "tekst": "Кратки описи најчешћих реуматских болести које се лече на Институту. Кликните на назив у садржају да бисте отишли на болест."
+      "tekst": "Кратки описи најчешћих реуматских болести које се лече на Институту. Изаберите болест да бисте отишли на њен опис."
+    },
+    {
+      "_block": "kartice",
+      "stavke": [
+        {
+          "naslov": "Анкилозирајући спондилитис",
+          "opis": "Кичма и карлица",
+          "link": "#ankilozirajuci-spondilitis",
+          "ikona": "kicma"
+        },
+        {
+          "naslov": "Васкулитиси",
+          "opis": "Запаљење крвних судова",
+          "link": "#vaskulitisi",
+          "ikona": "krvni-sud"
+        },
+        {
+          "naslov": "Гихт (улози)",
+          "opis": "Изненадан бол у палцу",
+          "link": "#giht",
+          "ikona": "stopalo"
+        },
+        {
+          "naslov": "Дерматомиозитис и полимиозитис",
+          "opis": "Мишићи и кожа",
+          "link": "#dermatomiozitis",
+          "ikona": "misic"
+        },
+        {
+          "naslov": "Јувенилни идиопатски артритис",
+          "opis": "Артритис код деце",
+          "link": "#juvenilni-artritis",
+          "ikona": "deca"
+        },
+        {
+          "naslov": "Остеоартроза (артроза)",
+          "opis": "Хрскавица зглоба",
+          "link": "#osteoartroza",
+          "ikona": "koleno"
+        },
+        {
+          "naslov": "Остеопороза",
+          "opis": "Крхке кости",
+          "link": "#osteoporoza",
+          "ikona": "kost"
+        },
+        {
+          "naslov": "Полимијалгија реуматика",
+          "opis": "Рамена и кукови",
+          "link": "#polimijalgija",
+          "ikona": "ramena"
+        },
+        {
+          "naslov": "Псоријазни артритис",
+          "opis": "Кожа и зглобови",
+          "link": "#psorijazni-artritis",
+          "ikona": "koza"
+        },
+        {
+          "naslov": "Реуматоидни артритис",
+          "opis": "Зглобови шака и стопала",
+          "link": "#reumatoidni-artritis",
+          "ikona": "saka"
+        },
+        {
+          "naslov": "Системска склероза (склеродермија)",
+          "opis": "Кожа, прсти на хладноћи",
+          "link": "#sistemska-skleroza",
+          "ikona": "prst"
+        },
+        {
+          "naslov": "Системски еритемски лупус",
+          "opis": "Кожа, зглобови и органи",
+          "link": "#lupus",
+          "ikona": "leptir"
+        },
+        {
+          "naslov": "Сјогренов синдром",
+          "opis": "Сува уста и очи",
+          "link": "#sjogrenov-sindrom",
+          "ikona": "oko"
+        },
+        {
+          "naslov": "Фибромијалгија",
+          "opis": "Распрострањен бол",
+          "link": "#fibromijalgija",
+          "ikona": "tacke"
+        }
+      ]
     },
     {
       "_block": "naslov",
       "tekst": "Анкилозирајући спондилитис",
       "nivo": "2",
       "id": "ankilozirajuci-spondilitis",
-      "u_sadrzaju": "Анкилозирајући спондилитис"
+      "u_sadrzaju": "Анкилозирајући спондилитис",
+      "ikona": "kicma"
     },
     {
       "_block": "tekst",
@@ -33,7 +123,8 @@
       "tekst": "Васкулитиси",
       "nivo": "2",
       "id": "vaskulitisi",
-      "u_sadrzaju": "Васкулитиси"
+      "u_sadrzaju": "Васкулитиси",
+      "ikona": "krvni-sud"
     },
     {
       "_block": "tekst",
@@ -44,7 +135,8 @@
       "tekst": "Гихт (улози)",
       "nivo": "2",
       "id": "giht",
-      "u_sadrzaju": "Гихт (улози)"
+      "u_sadrzaju": "Гихт (улози)",
+      "ikona": "stopalo"
     },
     {
       "_block": "tekst",
@@ -55,7 +147,8 @@
       "tekst": "Дерматомиозитис и полимиозитис",
       "nivo": "2",
       "id": "dermatomiozitis",
-      "u_sadrzaju": "Дерматомиозитис и полимиозитис"
+      "u_sadrzaju": "Дерматомиозитис и полимиозитис",
+      "ikona": "misic"
     },
     {
       "_block": "tekst",
@@ -66,7 +159,8 @@
       "tekst": "Јувенилни идиопатски артритис",
       "nivo": "2",
       "id": "juvenilni-artritis",
-      "u_sadrzaju": "Јувенилни идиопатски артритис"
+      "u_sadrzaju": "Јувенилни идиопатски артритис",
+      "ikona": "deca"
     },
     {
       "_block": "tekst",
@@ -77,7 +171,8 @@
       "tekst": "Остеоартроза (артроза)",
       "nivo": "2",
       "id": "osteoartroza",
-      "u_sadrzaju": "Остеоартроза (артроза)"
+      "u_sadrzaju": "Остеоартроза (артроза)",
+      "ikona": "koleno"
     },
     {
       "_block": "tekst",
@@ -88,7 +183,8 @@
       "tekst": "Остеопороза",
       "nivo": "2",
       "id": "osteoporoza",
-      "u_sadrzaju": "Остеопороза"
+      "u_sadrzaju": "Остеопороза",
+      "ikona": "kost"
     },
     {
       "_block": "tekst",
@@ -99,7 +195,8 @@
       "tekst": "Полимијалгија реуматика",
       "nivo": "2",
       "id": "polimijalgija",
-      "u_sadrzaju": "Полимијалгија реуматика"
+      "u_sadrzaju": "Полимијалгија реуматика",
+      "ikona": "ramena"
     },
     {
       "_block": "tekst",
@@ -110,7 +207,8 @@
       "tekst": "Псоријазни артритис",
       "nivo": "2",
       "id": "psorijazni-artritis",
-      "u_sadrzaju": "Псоријазни артритис"
+      "u_sadrzaju": "Псоријазни артритис",
+      "ikona": "koza"
     },
     {
       "_block": "tekst",
@@ -121,7 +219,8 @@
       "tekst": "Реуматоидни артритис",
       "nivo": "2",
       "id": "reumatoidni-artritis",
-      "u_sadrzaju": "Реуматоидни артритис"
+      "u_sadrzaju": "Реуматоидни артритис",
+      "ikona": "saka"
     },
     {
       "_block": "tekst",
@@ -132,7 +231,8 @@
       "tekst": "Системска склероза (склеродермија)",
       "nivo": "2",
       "id": "sistemska-skleroza",
-      "u_sadrzaju": "Системска склероза (склеродермија)"
+      "u_sadrzaju": "Системска склероза (склеродермија)",
+      "ikona": "prst"
     },
     {
       "_block": "tekst",
@@ -143,7 +243,8 @@
       "tekst": "Системски еритемски лупус",
       "nivo": "2",
       "id": "lupus",
-      "u_sadrzaju": "Системски еритемски лупус"
+      "u_sadrzaju": "Системски еритемски лупус",
+      "ikona": "leptir"
     },
     {
       "_block": "tekst",
@@ -154,7 +255,8 @@
       "tekst": "Сјогренов синдром",
       "nivo": "2",
       "id": "sjogrenov-sindrom",
-      "u_sadrzaju": "Сјогренов синдром"
+      "u_sadrzaju": "Сјогренов синдром",
+      "ikona": "oko"
     },
     {
       "_block": "tekst",
@@ -165,7 +267,8 @@
       "tekst": "Фибромијалгија",
       "nivo": "2",
       "id": "fibromijalgija",
-      "u_sadrzaju": "Фибромијалгија"
+      "u_sadrzaju": "Фибромијалгија",
+      "ikona": "tacke"
     },
     {
       "_block": "tekst",
@@ -176,7 +279,8 @@
       "tekst": "Када да се јавите лекару",
       "nivo": "2",
       "id": "kada-lekaru",
-      "u_sadrzaju": "Када да се јавите лекару"
+      "u_sadrzaju": "Када да се јавите лекару",
+      "ikona": "ambulanta"
     },
     {
       "_block": "lista",

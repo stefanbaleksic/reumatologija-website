@@ -333,7 +333,9 @@ def strana(naslov, opis, sadrzaj, aktivno, putanja_fajla, slika=None, putanja=No
 def blok_naslov(b, _):
     nivo = "3" if str(b.get("nivo")) == "3" else "2"
     idattr = f' id="{e(b["id"])}"' if b.get("id") else ""
-    return f'<h{nivo} class="blok-naslov nivo-{nivo}"{idattr}>{e(b["tekst"])}</h{nivo}>'
+    slika = ikona_odeljenja(b.get("ikona") or "", "odeljenje-ikona naslov-ikona")
+    klasa = f"blok-naslov nivo-{nivo}" + (" s-ikonom" if slika else "")
+    return f'<h{nivo} class="{klasa}"{idattr}>{slika}{e(b["tekst"])}</h{nivo}>'
 
 
 def blok_tekst(b, _):
@@ -368,13 +370,21 @@ def blok_lista(b, _):
 
 def blok_koraci(b, _):
     vrem = b.get("vremenska")
+    ikone = not vrem and any(x.get("ikona") for x in b.get("stavke", []))
+
+    def znak(i, x):
+        if vrem:
+            return f'<span class="godina" aria-hidden="false">{e(x["naslov"])}</span>'
+        if ikone:  # иконица корака, редни број као значка у углу
+            return (f'<span class="korak-ikona" aria-hidden="true">{ikona_odeljenja(x.get("ikona") or "")}'
+                    f'<span class="step mono">{i}</span></span>')
+        return f'<span class="step mono" aria-hidden="true">{i}</span>'
     stavke = "".join(
-        f'<li><span class="{"godina" if vrem else "step mono"}" aria-hidden="{"false" if vrem else "true"}">'
-        f'{e(x["naslov"]) if vrem else i}</span><div>'
+        f'<li>{znak(i, x)}<div>'
         + ("" if vrem else f'<h3>{e(x["naslov"])}</h3>')
         + f'<p>{bogat(x.get("tekst"))}</p></div></li>'
         for i, x in enumerate(b.get("stavke", []), 1))
-    return f'<ol class="{"timeline" if vrem else "koraci"}">{stavke}</ol>'
+    return f'<ol class="{"timeline" if vrem else "koraci"}{" koraci-ikone" if ikone else ""}">{stavke}</ol>'
 
 
 def blok_kartice(b, _):
@@ -389,7 +399,7 @@ def blok_kartice(b, _):
         else:
             stavke.append(f'<li><div class="kartica">{unutra}</div></li>')
     ikone = any(x.get("ikona") for x in b.get("stavke", []))
-    klase = "who" + (" who-tri" if len(stavke) % 3 == 0 else "") + (" who-ikone" if ikone else "")
+    klase = "who" + (" who-tri" if len(stavke) % 3 == 0 or (ikone and len(stavke) > 6) else "") + (" who-ikone" if ikone else "")
     return f'<ul class="{klase}">' + "".join(stavke) + "</ul>"
 
 
@@ -427,7 +437,7 @@ def blok_sluzbe(b, ctx):
     oz = ("Head", "Nurse in charge", "Phone", "Email") if en else ("Руководи", "Одговорна сестра или техничар", "Телефон", "Имејл")
     kart = []
     for x in b.get("stavke", []):
-        red = [f'<h3>{e(x["naziv"])}</h3>']
+        red = [ikona_odeljenja(x.get("ikona") or "") + f'<h3>{e(x["naziv"])}</h3>']
         dl = []
         if x.get("rukovodilac"):
             dl.append(f'<div><dt>{oz[0]}</dt><dd>{e(x["rukovodilac"])}</dd></div>')
