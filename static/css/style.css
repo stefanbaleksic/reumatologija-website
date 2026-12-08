@@ -453,7 +453,9 @@ html:not(.js) .nav-toggle{display:none!important}
 .sluzba dl{gap:var(--sp-3)}
 .sluzba dt{margin-bottom:var(--sp-1)}
 .osoba{display:flex;align-items:center;gap:var(--sp-3)}
-.osoba .lekar-slika{width:2.5rem;height:2.5rem}
+.osoba{gap:var(--sp-2);align-items:flex-start}
+.osoba .lekar-slika{width:1.25rem;height:1.25rem;margin-top:.1rem}
+.sluzba-glava{display:flex;flex-direction:column;gap:var(--sp-3);padding-bottom:var(--sp-3);border-bottom:1px solid var(--border-default)}
 .osoba-tekst{display:flex;flex-direction:column;min-width:0}
 .osoba-ime{font-size:var(--fs-base);font-weight:600;color:var(--text-strong)}
 .osoba-funkcija{font-size:var(--fs-sm);color:var(--text-subtle)}
