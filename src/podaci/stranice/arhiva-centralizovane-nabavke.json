@@ -1,0 +1,549 @@
+{
+  "naslov": "Централизоване јавне набавке (архива)",
+  "nadnaslov": "Јавне набавке",
+  "putanja": "Јавност рада",
+  "putanja_link": "javne-nabavke.html",
+  "uvod": "Обавештења о закљученим уговорима у централизованим јавним набавкама из 2020. године: лекови, цитостатици, реагенси и електрична енергија.",
+  "opis": "Обавештења о закљученим уговорима у централизованим јавним набавкама Института за реуматологију, 2020. година.",
+  "slika": "",
+  "oznake": [],
+  "blokovi": [
+    {
+      "_block": "napomena",
+      "tekst": "Архива пренета са старог сајта Института. Обавештења о закљученим уговорима у централизованим јавним набавкама које спроводи Републички фонд за здравствено осигурање, 2020. година. Документи су у изворном облику."
+    },
+    {
+      "_block": "naslov",
+      "tekst": "Лекови са Листе лекова",
+      "nivo": "2",
+      "id": "lekovi-lista",
+      "u_sadrzaju": "Лекови са Листе лекова"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "Обавештење о закљученом уговору – Vego d.o.o, Ваљево (03.12.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_liste_lekova/2020/03.12.2020Vega.d.o.o.Valjevo.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Farmalogist d.o.o, Београд (25.11.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_liste_lekova/2020/Lekovi.sa.Liste.lekova-Farmalogist.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Vego – Covid d.o.o, Ваљево (10.11.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_liste_lekova/2020/Vega-Lekovi.10.11.20.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Medica Linea Pharm, Humira (21.10.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_liste_lekova/2020/Humira-Medica.Line.Pharm.21.10.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Medica linea Humira d.o.o, Београд (21.09.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_liste_lekova/2020/Medica.linea-Humira-avgust.21.09.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Phoenix Pharma Mabthera d.o.o, Београд (21.09.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_liste_lekova/2020/Phoenix.Pharma-Mabthera-avgust.21.09.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Phoenix Pharma d.o.o, Београд (11.08.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_liste_lekova/2020/Phoenix.Pharma.11.08.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Farmalogist d.o.o, Београд (10.08.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_liste_lekova/2020/Farmalogist.10.08.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Vego – Covid d.o.o, Ваљево (10.08.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_liste_lekova/2020/Vega.10.08.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Vego – Covid d.o.o, Ваљево (24.07.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_liste_lekova/2020/VEGA-COVID.24.07.20.PDF"
+        }
+      ]
+    },
+    {
+      "_block": "naslov",
+      "tekst": "Лекови са Листе А и Листе А1",
+      "nivo": "2",
+      "id": "lekovi-a",
+      "u_sadrzaju": "Лекови са Листе А и Листе А1"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "Обавештење о закљученом уговору – Farmalogist d.o.o, Београд (03.12.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_a_a1_liste/2020/03.12.2020Farmalogist.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Vega d.o.o, Ваљево (03.12.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_a_a1_liste/2020/03.12.2020AAAVega.Liste lekova-.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Vega d.o.o, Ваљево (03.12.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_a_a1_liste/2020/03122020Vega d.o.o.Valjevo.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Phoenix Pharma d.o.o, Београд (27.11.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_a_a1_liste/2020/Phoenix%20Pharma2.11.08.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Farmalogist d.o.o, Београд (25.11.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_a_a1_liste/2020/25.11.2020A,A1.Lista-Farmalogist.d.o.o..PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – MedicaLinea Pharm d.o.o (25.11.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_a_a1_liste/2020/25.11.2020AA1Lista-Medica.linea.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – MedicaLinea Pharm d.o.o (29.10.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_a_a1_liste/2020/29.10.2020Medica.Linea.Pharm.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Vega d.o.o, Ваљево (21.10.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_a_a1_liste/2020/Vega.d.o.o.21.10.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Phoenix Pharma d.o.o, Београд (11.08.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_a_a1_liste/2020/Phoenix Pharma2.11.08.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – ADOC d.o.o, Београд (10.08.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_a_a1_liste/2020/ADOC.10.08.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Vega d.o.o, Ваљево (10.08.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_a_a1_liste/2020/Vega.2.10.08.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Farmalogist d.o.o, Београд (10.08.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_a_a1_liste/2020/Farmalogist.2.10.08.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Farmalogist d.o.o, Београд (10.08.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_a_a1_liste/2020/Farmalogist.10.08.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Vega d.o.o, Ваљево (10.08.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_a_a1_liste/2020/VEGA.10.08.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Phoenix Pharma d.o.o, Београд (10.08.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_a_a1_liste/2020/Phoenix.Pharma.10.08.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Vega – Covid d.o.o, Ваљево (24.07.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_a_a1_liste/2020/Vega -COVID.24.07.20.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Phoenix Pharma d.o.o, Београд (07.05.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_a_a1_liste/2020/Liste.lekova-Phoenix.Pharma.Beograd.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – ADOC d.o.o, Београд (30.04.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_a_a1_liste/2020/Liste.lekova-ADOC.,Beograd.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Farmalogist d.o.o, Београд (30.04.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_a_a1_liste/2020/Liste.lekova-Farmalogist,Beograd.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Vega d.o.o, Ваљево (29.04.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_a_a1_liste/2020/Vega.Valjevo.PDF"
+        }
+      ]
+    },
+    {
+      "_block": "naslov",
+      "tekst": "Лекови са Листе Б и Листе Д",
+      "nivo": "2",
+      "id": "lekovi-b",
+      "u_sadrzaju": "Лекови са Листе Б и Листе Д"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "Обавештење о закљученом уговору – Phoenix Pharma d.o.o, Београд (27.11.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_b_i_d_liste/2020/27.11.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Phoenix Pharma d.o.o, Београд (27.11.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_b_i_d_liste/2020/29.11.2020Phoenix.pharma.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Farmalogist d.o.o, Београд (25.11.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_b_i_d_liste/2020/25.11.2020B.i.D.Lista-Farmalogist.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Farmalogist d.o.o, Београд (25.11.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_b_i_d_liste/2020/25.11.2020BDFarmalogist-2.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Vega d.o.o, Ваљево (16.11.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_b_i_d_liste/2020/Lekova- Vega.d.o.o.16.11.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Amicus, Београд (25.08.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_b_i_d_liste/2020/AMICUS.25.08.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Phoenix Pharma d.o.o, Београд (21.08.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_b_i_d_liste/2020/Phoenix.Pharma.21.08.2020.PDF."
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Medikunion d.o.o, Београд (14.08.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_b_i_d_liste/2020/Medikunion.14.08.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – B.Braun Adria RSRB d.o.o, Београд (14.08.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_b_i_d_liste/2020/B.Braun.14.08.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Phoenix Pharma d.o.o, Београд (11.08.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_b_i_d_liste/2020/Phoenix Pharma.11.08.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – B.Braun Adria RSRB d.o.o, Београд (11.08.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_b_i_d_liste/2020/B.Braun.10.08.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Vega d.o.o, Ваљево (10.08.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_b_i_d_liste/2020/Vega.10.08.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Beohem-3 d.o.o, Београд (10.08.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_b_i_d_liste/2020/Beohem.10.08.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – B.Braun Adria RSRB d.o.o, Београд (10.08.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_b_i_d_liste/2020/B.Braun.10.08.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Farmalogist d.o.o, Београд (10.08.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_b_i_d_liste/2020/Farmalogist.2.10.08.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Farmalogist d.o.o, Београд (10.08.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_b_i_d_liste/2020/Farmalogist.10.08.2020.PD"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Phoenix Pharma d.o.o, Београд (10.08.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_b_i_d_liste/2020/Phoenix.Pharma.10.08.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Adoc – Covid d.o.o, Ваљево (24.07.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_b_i_d_liste/2020/ADOC-COVID.24.07.20.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Vega – Covid d.o.o, Ваљево (24.07.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_b_i_d_liste/2020/VEGA-COVID.24.07.20.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Phoenix Pharma d.o.o, Београд (21.07.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_b_i_d_liste/2020/Phoenix Pharma d.o.o.21.07.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – B.Braun Adria RSRB d.o.o, Београд (30.04.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_b_i_d_liste/2020/B.Braun.Adria.RSRB.Beograd.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Vega d.o.o, Ваљево (29.04.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_b_i_d_liste/2020/VegaValjevo.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – ADOC d.o.o, Београд (29.04.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_b_i_d_liste/2020/ADOC.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Beohem-3 d.o.o, Београд (29.04.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_b_i_d_liste/2020/Beohem-3Beograd.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Farmalogist d.o.o, Београд (29.04.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_b_i_d_liste/2020/FarmalogistBeograd.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Phoenix Pharma d.o.o, Београд (29.04.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_b_i_d_liste/2020/Phoenix.PharmaBeograd.PDF"
+        }
+      ]
+    },
+    {
+      "_block": "naslov",
+      "tekst": "Лекови са Листе Ц",
+      "nivo": "2",
+      "id": "lekovi-c",
+      "u_sadrzaju": "Лекови са Листе Ц"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "Обавештење о закљученом уговору – PHOENIX PHARMA – Cosentyx (13.10.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_c_liste/2020/Phoenix.Pharma.13.10.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – ROCHE – ACTEMRA (12.10.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_c_liste/2020/ROCHE.12.10.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – ADOC – Remsima (09.10.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_c_liste/2020/ADOC.09.10.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – PFIZER – Xeljenaz i Enbrel (06.10.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_c_liste/2020/Pfizer.06.10.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – FARMALOGIST – Oluminat (21.09.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_c_liste/2020/Farmalogist,septembar.21.09.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – PHOENIX PHARMA – Remicade (21.09.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_c_liste/2020/Phoenix.Pharma-Remicade-avgust.21.09.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – PHOENIX PHARMA – Cosentyx (21.09.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_c_liste/2020/Phoenix.Pharma.Cosentyx-avgust.21.09.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – ADOC – Remsima (21.09.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_c_liste/2020/ADOC.Remsima-avgust.21.09.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – ROCHE – ACTEMRA (21.09.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_c_liste/2020/ROCHE-Avgust.21.09.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – PFIZER – Xeljenaz i Enbrel (21.09.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_c_liste/2020/PFIZER-Xeljanz.Enbrel.avgust.21.09.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – FARMALOGIST – Oluminat (21.09.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_c_liste/2020/Farmalogist-Olumiant-avgust.21.09.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – PHOENIX PHARMA – Simponi (21.08.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_c_liste/2020/Phoenix.Pharm.21.08.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – MEDICA LINEA PHARM – Humira (24.07.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_c_liste/2020/Humira-jul.24.07.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – ROCHE – ACTEMRA (24.07.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_c_liste/2020/Actemra.24.07.20.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – PHOENIX PHARMA – Mabthera (15.06.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_c_liste/2020/15.06.2020.Mabthera.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – PHOENIX PHARMA – Cosentyx (15.06.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_c_liste/2020/15.06.2020.Cosentyx.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – ROCHE – ACTEMRA (21.05.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_c_liste/2020/ROCHE-Actemra.21.5.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – ADOC – Remsima (28.04.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_c_liste/2020/Lekovi.sa.C.Liste.Lekova-ADOC-Remsima.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – MEDICA LINEA PHARM – Humira (28.04.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_c_liste/2020/Lekovi.sa.C.Liste.Humira.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – FARMALOGIST – Oluminat (28.04.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_c_liste/2020/Lekovi.sa.C.Liste.Lekova-Farmalogist.Oluminat.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – PHOENIX PHARMA – Mabthera i Simponi (28.04.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_c_liste/2020/Lekovi.sa.C.Liste.lekova-Phoenix.Pharma-referentni.lek.Infliksimab.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – PHOENIX PHARMA – Referetni lek Infliksimab (28.04.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_c_liste/2020/Lekovi.sa.C.Liste.lekova-Phoenix.Pharma-referentni.lek.Infliksimab.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – PHOENIX PHARMA – Cosentyx (28.04.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_c_liste/2020/Phoenix.Pharma-Cosentyx.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – PFIZER – Xeljenaz i Enbrel (07.04.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_c_liste/2020/Obaveštenje.o.zaključenom.ugovoru-PFIZER.07.04.20.PDF."
+        }
+      ]
+    },
+    {
+      "_block": "naslov",
+      "tekst": "Цитостатици са Листе Б и Листе Д",
+      "nivo": "2",
+      "id": "citostatici",
+      "u_sadrzaju": "Цитостатици са Листе Б и Листе Д"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "Обавештење о закљученом уговору – Vega d.o.o, Ваљево (03.12.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lekovi_sa_b_i_d_liste/2020/03.12.2020VegaValjevo .PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Phoenix Pharma d.o.o, Београд (29.11.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/citostatici_b_d_liste/2020/Citostatici-Phoenix_Pharma1.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Phoenix Pharma d.o.o, Београд (29.11.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/citostatici_b_d_liste/2020/29.11.2020.Citostatici-Phoenix_Pharma.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Farmalogist d.o.o, Београд (24.07.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/citostatici_b_d_liste/2020/Farmalogist.24.07.20.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Phoenix Pharma d.o.o, Београд (27.05.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/citostatici_b_d_liste/2020/Phoenix.Pharma.27.05.2020.pdf"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – Phoenix Pharma d.o.o, Београд (29.04.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/citostatici_b_d_liste/2020/Phoenix.Pharma.Beograd.PDF"
+        }
+      ]
+    },
+    {
+      "_block": "naslov",
+      "tekst": "Лекови за лица која нису осигурана код РФЗО",
+      "nivo": "2",
+      "id": "neosigurani",
+      "u_sadrzaju": "Лекови за лица која нису осигурана код РФЗО"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "Обавештење о закљученом уговору – Phoenix Pharma d.o.o, Београд (29.04.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/lica_koja_nisu_osigurana/2020/Phoenix.Pharma.pdf"
+        }
+      ]
+    },
+    {
+      "_block": "naslov",
+      "tekst": "Реагенси, изузев за трансфузије",
+      "nivo": "2",
+      "id": "reagensi",
+      "u_sadrzaju": "Реагенси, изузев за трансфузије"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "Обавештење о закљученом уговору – SCOR (27.11.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/reagensi/2020/27.11.2020SCOR.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – EROMEDICINA (27.11.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/reagensi/2020/27.11.2020Euromedicina.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – SCOR (21.09.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/reagensi/2020/SCOR-avgust.21.09.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – MAKLER (21.09.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/reagensi/2020/MAKLER-avgust.21.09.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – LABTEH (21.09.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/reagensi/2020/LABTEH-avgust.21.09.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – EROMEDICINA (21.09.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/reagensi/2020/EUROMEDICINA-avgust.21.09.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – LABTEH (24.08.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/reagensi/2020/Labteh1.PDF.zip"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – LABTEH (24.08.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/reagensi/2020/Labteh2.PDF.zip"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – LABTEH (24.08.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/reagensi/2020/LABTEH.24.07.20.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – EROMEDICINA (10.08.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/reagensi/2020/Eurimedicina.10.08.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – MAKLER (10.08.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/reagensi/2020/Makler.10.08.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – SCOR (10.08.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/reagensi/2020/SCOR.10.08.2020.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – EROMEDICINA (24.07.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/reagensi/2020/Euromedicina.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – LABTEH (24.07.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/reagensi/2020/LABTEH.24.07.20.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – MAKLER (24.07.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/reagensi/2020/MAKLER.24.07.20.PDF"
+        },
+        {
+          "naziv": "Обавештење о закљученом уговору – SCOR (01.07.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/reagensi/2020/SCOR.01.07.2020.PDF"
+        }
+      ]
+    },
+    {
+      "_block": "naslov",
+      "tekst": "Електрична енергија",
+      "nivo": "2",
+      "id": "struja",
+      "u_sadrzaju": "Електрична енергија"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "Обавештење о закљученом уговору (06.10.2020)",
+          "link": "https://reumatologija.org.rs/podaci/javne_nabavke/centralizovane_javne_nabavke/Obaveštenje.o.zaključenom.ugovoru-EPS.PDF"
+        }
+      ]
+    },
+    {
+      "_block": "naslov",
+      "tekst": "Преглед зглобова на МР",
+      "nivo": "2",
+      "id": "mr",
+      "u_sadrzaju": "Преглед зглобова на МР"
+    },
+    {
+      "_block": "tekst",
+      "sadrzaj": "<p>Апарат за магнетну резонанцу (МР) у Институту је посебне конструкције и мале јачине магнетног поља (0,2 T). На њему се могу снимати само периферни зглобови, без могућности снимања других делова тела. Зато је намењен искључиво реуматолошким пацијентима са променама на мањим периферним зглобовима и тетивама.</p><p>Податке о броју прегледа на МР за потребе централизованих јавних набавки доставља шеф Одељења за радиолошку дијагностику, др Радован Миленковић, специјалиста радиолошке дијагностике.</p>"
+    },
+    {
+      "_block": "napomena",
+      "tekst": "Треба потврдити: на старом сајту су уз ово наведени мобилни телефон и лична имејл адреса доктора из 2020. године; овде нису пренети. За заказивање МР прегледа види страницу Радиолошка дијагностика."
+    }
+  ],
+  "bocno": [
+    {
+      "_block": "sadrzaj",
+      "naslov": "На овој страници"
+    }
+  ]
+}
