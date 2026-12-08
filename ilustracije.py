@@ -274,6 +274,12 @@ NAZIVI.update({"aktovka": "Актовка (управа)", "sestra": "Капа �
                "racun": "Рачун", "alat": "Кључ (техника)", "lokacija": "Мапа"})
 
 
+# ---- почетна: вести и огласи
+IKONE["novine"] = (f'<path d="M10 8h30a2 2 0 0 1 2 2v28a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V12" {W}/><path d="M6 14h4v24" {K}/>'
+                   f'<rect x="15" y="14" width="10" height="9" rx="1.2" {RF}/><path d="M29 15h8M29 21h8M15 28h22M15 34h16" {K}/>')
+NAZIVI["novine"] = "Новине"
+
+
 def ikona(ime, klasa="odeljenje-ikona"):
     """Иконица за картицу, корак, службу или наслов (украсна, читач екрана је прескаче јер наслов већ каже све)."""
     if ime not in IKONE:

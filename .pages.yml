@@ -112,6 +112,7 @@ components:
         - { value: racun, label: 'Рачун' }
         - { value: alat, label: 'Кључ (техника)' }
         - { value: lokacija, label: 'Мапа' }
+        - { value: novine, label: 'Новине' }
 
   b-naslov:
     label: Наслов одељка

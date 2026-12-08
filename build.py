@@ -778,25 +778,25 @@ def pocetna(vesti):
 </div></section>
 
 <section class="block" aria-labelledby="obavestenja"><div class="wrap">
-  <div class="section-head"><h2 id="obavestenja">Обавештења</h2><a href="vesti.html">Сва обавештења{ikona("chevron-right")}</a></div>
+  <div class="section-head"><h2 id="obavestenja" class="s-ikonom">{ikona_odeljenja("megafon", "odeljenje-ikona naslov-ikona")}Обавештења</h2><a href="vesti.html">Сва обавештења{ikona("chevron-right")}</a></div>
   <div class="alerts">{"".join(alerti)}</div>
 </div></section>
 
 <section class="block" aria-label="Телефони и вести"><div class="wrap split">
   <div>
-    <div class="section-head"><h2 id="telefoni">Телефони служби</h2></div>
+    <div class="section-head"><h2 id="telefoni" class="s-ikonom">{ikona_odeljenja("telefon", "odeljenje-ikona naslov-ikona")}Телефони служби</h2></div>
     {telefoni}
     <p class="note">Телефони одељења су на страници <a href="odeljenja-i-sluzbe.html">Одељења и службе</a>.</p>
   </div>
   <div>
-    <div class="section-head"><h2 id="vesti-naslov">Вести и огласи</h2><a href="vesti.html">Све вести{ikona("chevron-right")}</a></div>
+    <div class="section-head"><h2 id="vesti-naslov" class="s-ikonom">{ikona_odeljenja("novine", "odeljenje-ikona naslov-ikona")}Вести и огласи</h2><a href="vesti.html">Све вести{ikona("chevron-right")}</a></div>
     <ul class="vesti vesti-kratko">{"".join(vest_kartica(v) for v in ostale)}</ul>
   </div>
 </div></section>
 
 {sekcija_udruzenje(p.get("udruzenje"))}
 <section class="block" aria-labelledby="javnost"><div class="wrap">
-  <div class="section-head"><h2 id="javnost">Институт и јавност рада</h2></div>
+  <div class="section-head"><h2 id="javnost" class="s-ikonom">{ikona_odeljenja("zgrada", "odeljenje-ikona naslov-ikona")}Институт и јавност рада</h2></div>
   <ul class="grid-links">{javnost}</ul>
 </div></section>
 </main>'''
