@@ -30,6 +30,19 @@ IKONA = ('<svg class="icon ikona-pristupacnost" aria-hidden="true" focusable="fa
          '<circle cx="12" cy="12" r="10.1"/><circle cx="12" cy="6.9" r="1.35" fill="currentColor" stroke="none"/>'
          '<path d="M7 9.6 12 10.6 17 9.6M12 10.6v3.6M12 14.2l-2.6 4.3M12 14.2l2.6 4.3"/></svg>')
 
+# Иконице за брзи избор (у плочици као на картицама почетне, .icon-tile)
+IKONE_PROFILA = {
+    "vid": '<path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z"/><circle cx="8" cy="8" r="2.25"/>',
+    "disleksija": '<path d="M1.75 12.5 4.5 3.5l2.75 9M2.7 9.5h3.6M9.75 7.25c.4-.9 1.2-1.4 2.2-1.4 1.4 0 2.3.9 2.3 2.3v4.35M14.25 9.9c-2.9 0-4.5.6-4.5 1.6 0 .7.6 1.1 1.5 1.1 1.7 0 3-1 3-2.7"/>',
+    "migrena": '<path d="M2 5.5c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0 2.5-1.2 3-.8M2 10.5c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0 2.5-1.2 3-.8"/>',
+}
+
+
+def _ikona_profila(ime):
+    return ('<span class="icon-tile" aria-hidden="true"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" '
+            f'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">{IKONE_PROFILA[ime]}</svg></span>')
+
+
 # Матрице за далтонизам (исте као на ОРС-у); филтер на <html> их користи преко url(#...)
 SVG_FILTERI = ('<svg class="vid-filteri" aria-hidden="true" focusable="false" width="0" height="0">'
                '<filter id="vid-crveno-zelena"><feColorMatrix type="matrix" values="1 0 0 0 0 0.1628 0.725 0.1122 0 0 0.4547 -0.6454 1.1907 0 0 0 0 0 1 0"/></filter>'
@@ -106,13 +119,13 @@ T_EN = {
 
 def _prekidac(opcija, ime, opis):
     return (f'<button type="button" class="pr-prekidac" data-opcija="{opcija}" aria-pressed="false">'
-            f'<span class="pr-ime">{ime}</span><span class="pr-opis">{opis}</span></button>')
+            f'<span class="pr-tekst"><span class="pr-ime">{ime}</span><span class="pr-opis">{opis}</span></span><span class="pr-toggle" aria-hidden="true"></span></button>')
 
 
 def _profil(ime, t):
     naslov, opis, poruka = t
-    return (f'<button type="button" class="pr-prekidac pr-profil" data-profil="{ime}" data-poruka="{poruka}" aria-pressed="false">'
-            f'<span class="pr-ime">{naslov}</span><span class="pr-opis">{opis}</span></button>')
+    return (f'<button type="button" class="pr-profil" data-profil="{ime}" data-poruka="{poruka}" aria-pressed="false">'
+            f'{_ikona_profila(ime)}<span class="pr-tekst"><span class="pr-ime">{naslov}</span><span class="pr-opis">{opis}</span></span></button>')
 
 
 def prozor(en=False, email="", izjava="pristupacnost.html"):
@@ -120,8 +133,9 @@ def prozor(en=False, email="", izjava="pristupacnost.html"):
     t = T_EN if en else T_CIR
     jezik = ' lang="en"' if en else ""
     vidovi = "".join(
-        f'<button type="button" data-vid="{k}" aria-pressed="{"true" if not k else "false"}"><span class="pr-vid-uzorak" aria-hidden="true"></span>'
-        f'<span class="pr-ime">{ime}</span>' + (f'<span class="pr-opis">{opis}</span>' if opis else "") + "</button>"
+        f'<button type="button" data-vid="{k}" aria-pressed="{"true" if not k else "false"}"><span class="pr-radio" aria-hidden="true"></span>'
+        f'<span class="pr-tekst"><span class="pr-ime">{ime}</span>' + (f'<span class="pr-opis">{opis}</span>' if opis else "") + '</span>'
+        '<span class="pr-vid-uzorak" aria-hidden="true"></span></button>'
         for k, ime, opis in t["vidovi"])
     dis_opis = '<span class="disleksija-primer" data-notr lang="en">OpenDyslexic</span>'
     if t["disleksija_napomena"]:
@@ -135,10 +149,8 @@ def prozor(en=False, email="", izjava="pristupacnost.html"):
     <div class="pr-telo">
       <section class="pr-grupa" aria-labelledby="pr-g-profili">
         <h3 id="pr-g-profili">{t["g_profili"]}</h3>
-        <p class="pr-oznaka pr-oznaka-tiho">{t["profili_opis"]}</p>
-        {_profil("vid", t["p_vid"])}
-        {_profil("disleksija", t["p_disleksija"])}
-        {_profil("migrena", t["p_migrena"])}
+        <p class="pr-pomoc">{t["profili_opis"]}</p>
+        <div class="pr-profili">{_profil("vid", t["p_vid"])}{_profil("disleksija", t["p_disleksija"])}{_profil("migrena", t["p_migrena"])}</div>
         <p class="pr-poruka-profil" hidden>{t["profil_iskljucen"]}</p>
       </section>
       <section class="pr-grupa" aria-labelledby="pr-g-tekst">
@@ -161,7 +173,7 @@ def prozor(en=False, email="", izjava="pristupacnost.html"):
       </section>
       <section class="pr-grupa" aria-labelledby="pr-g-vid">
         <h3 id="pr-g-vid">{t["g_vid"]}</h3>
-        <p class="pr-oznaka" id="pr-vid-opis">{t["vid_opis"]}</p>
+        <p class="pr-pomoc" id="pr-vid-opis">{t["vid_opis"]}</p>
         <div class="pr-vid" role="group" aria-labelledby="pr-g-vid" aria-describedby="pr-vid-opis">{vidovi}</div>
       </section>
       <section class="pr-grupa" aria-labelledby="pr-g-kretanje">
@@ -178,7 +190,7 @@ def prozor(en=False, email="", izjava="pristupacnost.html"):
     </div>
     <div class="pr-podnozje">
       <button type="button" class="btn btn-default pr-vrati">{t["vrati"]}</button>
-      <p class="pr-linkovi"><a class="pr-prijava" data-prijava-problem href="mailto:{email}">{t["prijava"]}</a> · <a href="{izjava}">{t["izjava"]}</a></p>
+      <p class="pr-linkovi"><a class="pr-prijava" data-prijava-problem href="mailto:{email}">{t["prijava"]}</a> <a href="{izjava}">{t["izjava"]}</a></p>
       <p class="pr-status sr-only" role="status"></p>
       <p class="pr-poruka" hidden>{t["vraceno"]}</p>
     </div>

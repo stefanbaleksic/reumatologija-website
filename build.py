@@ -219,7 +219,7 @@ def zaglavlje(aktivno, putanja_fajla="index.html"):
     <li class="u-trazi"><a href="pretraga.html">{ikona("search")}<span class="u-tekst">Претрага</span></a></li>
     <li><a class="pismo-link" data-notr href="lat/{e(putanja_fajla)}" lang="sr-Latn" hreflang="sr-Latn">Latinica</a></li>
     <li><a href="en.html" lang="en" hreflang="en">English</a></li>
-    <li class="u-prikaz">{prikaz.dugme(en, kratko=True)}{prikaz.izlaz_citanja(en)}</li>
+    <li class="u-prikaz">{prikaz.dugme(en, kratko=True, klasa="prikaz-dugme-traka")}{prikaz.izlaz_citanja(en)}</li>
   </ul>
   <p class="utility-adresa">{ikona("location")}{e(s["adresa"])}</p>
 </div></aside>
@@ -252,12 +252,12 @@ def podnozje(en=False):
       <span>Главни шалтер: <a class="mono" href="{tel_href(s["glavni_salter"])}">{e(s["glavni_salter"])}</a></span>
       <a href="mailto:{e(s["pacijenti_email"])}">{e(s["pacijenti_email"])}</a>
     </address>
+    {prikaz.dugme(en, klasa="btn btn-default prikaz-dugme-podnozje")}
   </div>
   {kolone}
 </div>
 <div class="footer-bottom"><div class="wrap">
   <span>© {godina} {e(s["naziv"])}</span>
-  {prikaz.dugme(en, klasa="prikaz-dugme-podnozje")}
   <a href="#vrh">Назад на врх</a>
 </div></div>
 </footer>'''

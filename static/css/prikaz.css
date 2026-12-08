@@ -2,75 +2,93 @@
    static/css/patterns/display-panel.css, components/toggle-switch.css, components/segmented-control.css, modes/*.css),
    прилагођено токенима Института (Pajamas сива, црвена из логотипа). Опције су класе на <html> (види js/site.js). */
 
-/* ---------- Дугме „Приказ” (горња трака и подножје) ---------- */
+/* ---------- Дугме „Приказ и приступачност” ----------
+   Горња трака: као линк „Претрага” (иконица + текст). Подножје: Pajamas дугме .btn .btn-default испод адресе. */
 html:not(.js) .prikaz-dugme,html:not(.js) .izlaz-citanja{display:none!important}
-.prikaz-dugme{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:2rem;padding:var(--sp-1) var(--sp-3) var(--sp-1) var(--sp-2);
-  font:500 var(--fs-sm)/1.25 var(--font-sans);color:var(--text-default);background:var(--bg-default);border:1px solid var(--border-strong);border-radius:var(--radius-base);cursor:pointer;white-space:nowrap}
-.prikaz-dugme:hover{background:var(--bg-strong);color:var(--text-strong)}
-.prikaz-dugme[aria-expanded="true"]{border-color:var(--brand-red);box-shadow:inset 0 0 0 1px var(--brand-red)}
-.prikaz-dugme .ikona-pristupacnost{width:1.25rem;height:1.25rem;fill:none}
-.utility .u-prikaz{gap:var(--sp-2)}
-.footer-bottom .wrap{align-items:center}
-.prikaz-dugme-podnozje{min-height:2.5rem}
+.prikaz-dugme .ikona-pristupacnost{width:1.125rem;height:1.125rem;fill:none}
+.prikaz-dugme-traka{display:inline-flex;align-items:center;gap:var(--sp-1);padding:0;font:inherit;line-height:inherit;color:var(--text-link);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:.15em}
+.prikaz-dugme-traka:hover{color:var(--text-link-hover)}
+.prikaz-dugme-traka .ikona-pristupacnost{width:1rem;height:1rem}
+.prikaz-dugme-podnozje{margin-top:var(--sp-5);align-self:flex-start}
+.prikaz-dugme-podnozje .ikona-pristupacnost{color:var(--text-subtle)}
 
-/* ---------- Прозор: цела висина, уз десну ивицу; страница иза само благо затамњена ---------- */
-.prikaz-prozor{position:fixed;inset:0 0 0 auto;margin:0;height:100dvh;max-height:100dvh;width:min(400px,100vw);max-width:100vw;padding:0;border:0;
+/* ---------- Прозор (Pajamas GlDrawer): уз десну ивицу, цела висина ---------- */
+.prikaz-prozor{position:fixed;inset:0 0 0 auto;margin:0;height:100dvh;max-height:100dvh;width:min(26rem,100vw);max-width:100vw;padding:0;border:0;
   border-left:1px solid var(--border-default);border-radius:0;background:var(--bg-default);color:var(--text-default);box-shadow:var(--shadow-md);overflow:hidden;font-size:var(--fs-base)}
 .prikaz-prozor[open]{display:block}
 .prikaz-prozor::backdrop{background:rgba(5,5,6,.24)}
-html:not(.mirno) .prikaz-prozor[open]{animation:pr-ulaz .26s cubic-bezier(.2,0,0,1) both}
-html:not(.mirno) .prikaz-prozor.is-closing{animation:pr-izlaz .18s cubic-bezier(.3,0,1,1) both}
+html:not(.mirno) .prikaz-prozor[open]{animation:pr-ulaz .2s cubic-bezier(.2,0,0,1) both}
+html:not(.mirno) .prikaz-prozor.is-closing{animation:pr-izlaz .15s cubic-bezier(.3,0,1,1) both}
 @keyframes pr-ulaz{from{transform:translateX(100%)}to{transform:none}}
 @keyframes pr-izlaz{from{transform:none}to{transform:translateX(100%)}}
 @media (prefers-reduced-motion:reduce){html:not(.pokreti) .prikaz-prozor{animation:none!important}}
 
 .pr-okvir{display:flex;flex-direction:column;height:100%}
-.pr-zaglavlje{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);padding:var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-5);border-bottom:1px solid var(--border-default)}
-.pr-zaglavlje h2{font-size:var(--fs-lg);line-height:1.4}
-.pr-zatvori{display:grid;place-items:center;width:2.75rem;height:2.75rem;border:0;border-radius:var(--radius-base);background:none;color:var(--text-default);cursor:pointer}
-.pr-zatvori:hover{background:var(--bg-strong)}
-.pr-telo{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:var(--sp-1) var(--sp-5) var(--sp-5)}
-.pr-grupa{display:grid;gap:var(--sp-2);padding:var(--sp-4) 0 var(--sp-1)}
-.pr-grupa+.pr-grupa{border-top:1px solid var(--border-default)}
-.pr-grupa h3{font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.06em;color:var(--text-subtle);font-weight:600;margin-bottom:2px}
-.pr-oznaka{font-weight:600;font-size:var(--fs-sm)}
-.pr-oznaka-tiho{font-weight:400;color:var(--text-subtle)}
-.pr-podnozje{padding:var(--sp-3) var(--sp-5) calc(var(--sp-3) + env(safe-area-inset-bottom,0px));border-top:1px solid var(--border-default)}
+.pr-zaglavlje{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);min-height:4.5rem;padding:0 var(--sp-3) 0 var(--sp-5);border-bottom:1px solid var(--border-default)}
+.pr-zaglavlje h2{font-size:var(--fs-lg);line-height:1.3}
+.pr-zatvori{display:grid;place-items:center;width:2.5rem;height:2.5rem;border:0;border-radius:var(--radius-base);background:none;color:var(--text-default);cursor:pointer}
+.pr-zatvori:hover{background:var(--bg-strong);color:var(--text-strong)}
+.pr-telo{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 var(--sp-5) var(--sp-5)}
+.pr-grupa{display:flex;flex-direction:column;padding-top:var(--sp-5)}
+.pr-grupa h3{font-size:var(--fs-base);color:var(--text-strong);margin-bottom:var(--sp-1)}
+.pr-pomoc{font-size:var(--fs-sm);color:var(--text-subtle);margin-bottom:var(--sp-3)}
+.pr-oznaka{font-size:var(--fs-sm);font-weight:600;color:var(--text-strong);margin:var(--sp-2) 0}
+.pr-tekst{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pr-ime{font-size:var(--fs-sm);font-weight:600;color:var(--text-strong);line-height:1.35}
+.pr-opis,.pr-opis-mala{display:block;font-size:var(--fs-xs);line-height:1.4;color:var(--text-subtle)}
+.pr-podnozje{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-4) var(--sp-5) calc(var(--sp-4) + env(safe-area-inset-bottom,0px));border-top:1px solid var(--border-default);background:var(--bg-subtle)}
 .pr-podnozje .btn{width:100%}
-.pr-linkovi{margin-top:var(--sp-3);text-align:center;font-size:var(--fs-sm)}
-.pr-prijava{font-weight:600}
+.pr-linkovi{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--sp-1) var(--sp-4);font-size:var(--fs-sm)}
 @media (max-width:543.98px){.prikaz-prozor{border-left:0}.pr-telo,.pr-zaglavlje,.pr-podnozje{padding-left:var(--sp-4);padding-right:var(--sp-4)}}
 
-/* Прекидачи (Pajamas GlToggle: цео ред је дугме са aria-pressed) */
-.pr-prekidac{display:grid;grid-template-columns:1fr auto;column-gap:var(--sp-4);align-items:center;width:100%;min-height:3.5rem;padding:var(--sp-2) var(--sp-3);text-align:left;
-  font:inherit;color:var(--text-default);background:var(--bg-default);border:1px solid var(--border-default);border-radius:var(--radius-base);cursor:pointer}
-.pr-prekidac:hover{background:var(--bg-subtle);border-color:var(--border-strong)}
-.pr-prekidac .pr-ime{grid-column:1;font-weight:600;font-size:var(--fs-sm);line-height:1.35}
-.pr-prekidac .pr-opis,.pr-opis-mala{grid-column:1;display:block;font-size:var(--fs-xs);line-height:1.4;color:var(--text-subtle)}
-.pr-prekidac::after{content:"";grid-column:2;grid-row:1/span 3;width:2.5rem;height:1.5rem;border-radius:999px;
-  background:radial-gradient(circle .5rem at .75rem 50%,#fff 96%,transparent) no-repeat,var(--gl-gray-500)}
-.pr-prekidac[aria-pressed="true"]{border-color:var(--brand-red);box-shadow:inset 0 0 0 1px var(--brand-red)}
-.pr-prekidac[aria-pressed="true"]::after{background:radial-gradient(circle .5rem at 1.75rem 50%,#fff 96%,transparent) no-repeat,var(--brand-red)}
+/* Брзи избор: картице као пречице на почетној (.task: плочица са иконицом, наслов, опис) */
+.pr-profili{display:flex;flex-direction:column;gap:var(--sp-2)}
+.pr-profil{display:flex;gap:var(--sp-3);align-items:flex-start;width:100%;padding:var(--sp-3);text-align:left;font:inherit;color:var(--text-default);cursor:pointer;
+  background:var(--bg-default);border:0;border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)}
+.pr-profil:hover{box-shadow:var(--shadow-md)}
+.pr-profil:hover .pr-ime{color:var(--text-link)}
+.pr-profil .icon-tile{display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:var(--radius-base);background:var(--bg-strong);color:var(--text-accent);flex:none}
+.pr-profil .icon-tile .icon{width:1.125rem;height:1.125rem;fill:none}
+.pr-profil[aria-pressed="true"]{box-shadow:0 0 0 2px var(--brand-red)}
+.pr-profil[aria-pressed="true"] .icon-tile{background:var(--brand-red);color:var(--on-accent)}
+
+/* Прекидачи (Pajamas GlToggle): ред са разделником, текст лево, прекидач десно */
+.pr-prekidac{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);width:100%;min-height:3.5rem;padding:var(--sp-3) 0;text-align:left;font:inherit;color:var(--text-default);
+  background:none;border:0;border-bottom:1px solid var(--border-default);border-radius:0;cursor:pointer}
+.pr-grupa h3+.pr-prekidac,.pr-segment+.pr-prekidac{border-top:1px solid var(--border-default)}
+.pr-prekidac:hover .pr-ime{color:var(--text-link)}
+.pr-prekidac:focus-visible{border-radius:var(--radius-base)}
+.pr-toggle{position:relative;flex:none;width:2.5rem;height:1.5rem;border-radius:999px;background:var(--gl-gray-400);transition:background .15s}
+.pr-toggle::after{content:"";position:absolute;top:.25rem;left:.25rem;width:1rem;height:1rem;border-radius:50%;background:#fff;transition:transform .15s}
+.pr-prekidac[aria-pressed="true"] .pr-toggle{background:var(--brand-red)}
+.pr-prekidac[aria-pressed="true"] .pr-toggle::after{transform:translateX(1rem);
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5 6.8 11 12 5.5' fill='none' stroke='%23B5010C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/.75rem no-repeat}
 .disleksija-primer{font-family:"OpenDyslexic",sans-serif;font-size:var(--fs-sm);color:var(--text-default)}
 
-/* Величина текста: три корака (Pajamas GlSegmentedControl) */
-.pr-segment{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:3px;margin-bottom:var(--sp-1);background:var(--bg-strong);border:1px solid var(--border-default);border-radius:var(--radius-base)}
-.pr-segment button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:3.5rem;padding:var(--sp-1);font:inherit;line-height:1.2;color:var(--text-default);background:none;border:1px solid transparent;border-radius:var(--radius-base);cursor:pointer}
-.pr-segment button:hover{background:var(--bg-default)}
-.pr-segment button[aria-pressed="true"]{background:var(--bg-default);border-color:var(--border-strong);box-shadow:var(--shadow-sm);font-weight:600}
+/* Величина текста: група дугмади (Pajamas GlSegmentedControl / GlButtonGroup) */
+.pr-segment{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:var(--sp-3)}
+.pr-segment button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:3.25rem;padding:var(--sp-1);margin-left:-1px;font:inherit;line-height:1.2;
+  color:var(--text-default);background:var(--bg-default);border:1px solid var(--border-strong);border-radius:0;cursor:pointer}
+.pr-segment button:first-child{margin-left:0;border-radius:var(--radius-base) 0 0 var(--radius-base)}
+.pr-segment button:last-child{border-radius:0 var(--radius-base) var(--radius-base) 0}
+.pr-segment button:hover{background:var(--bg-strong)}
+.pr-segment button[aria-pressed="true"]{position:relative;z-index:1;background:var(--bg-strong);border-color:var(--text-subtle);box-shadow:inset 0 -2px 0 var(--brand-red);font-weight:600}
+.pr-segment button:focus-visible{position:relative;z-index:2}
 .pr-a{font-weight:700;font-size:1rem}
 .pr-a1{font-size:1.2rem}
 .pr-a2{font-size:1.4rem}
 .pr-a-ime{font-size:var(--fs-xs);color:var(--text-subtle)}
-.pr-segment button[aria-pressed="true"] .pr-a-ime{color:var(--text-default)}
+.pr-segment button[aria-pressed="true"] .pr-a-ime{color:var(--text-strong)}
 
-/* Режими вида: узорак боја показује шта филтер ради */
-.pr-vid{display:grid;gap:6px}
-.pr-vid button{display:grid;grid-template-columns:1.75rem 1fr;column-gap:var(--sp-3);align-items:center;width:100%;min-height:3rem;padding:var(--sp-2) var(--sp-3);text-align:left;font:inherit;cursor:pointer;
-  color:var(--text-default);background:var(--bg-default);border:1px solid var(--border-default);border-radius:var(--radius-base)}
-.pr-vid button:hover{background:var(--bg-subtle)}
-.pr-vid button[aria-pressed="true"]{border-color:var(--brand-red);box-shadow:inset 0 0 0 1px var(--brand-red)}
-.pr-vid .pr-vid-uzorak{grid-row:span 2;width:1.75rem;height:1.75rem;border-radius:50%;border:1px solid var(--border-strong);
+/* Режими вида: листа као радио дугмад (Pajamas GlFormRadio), узорак боја десно */
+.pr-vid{display:flex;flex-direction:column;border-top:1px solid var(--border-default)}
+.pr-vid button{display:flex;align-items:center;gap:var(--sp-3);width:100%;min-height:3rem;padding:var(--sp-3) 0;text-align:left;font:inherit;cursor:pointer;
+  color:var(--text-default);background:none;border:0;border-bottom:1px solid var(--border-default);border-radius:0}
+.pr-vid button .pr-tekst{flex:1}
+.pr-vid button:hover .pr-ime{color:var(--text-link)}
+.pr-radio{flex:none;width:1rem;height:1rem;border-radius:50%;border:1px solid var(--gl-gray-400);background:var(--bg-default)}
+.pr-vid button[aria-pressed="true"] .pr-radio{border:.3125rem solid var(--brand-red);background:#fff}
+.pr-vid .pr-vid-uzorak{flex:none;width:1.5rem;height:1.5rem;border-radius:50%;border:1px solid var(--border-strong);
   background:conic-gradient(#B5010C 0 25%,#108548 0 50%,#1F75CB 0 75%,#E9BE74 0)}
 .pr-vid [data-vid="sivo"] .pr-vid-uzorak{filter:grayscale(1)}
 .pr-vid [data-vid="prigusene"] .pr-vid-uzorak{filter:saturate(.45) brightness(.96)}
@@ -78,13 +96,11 @@ html:not(.mirno) .prikaz-prozor.is-closing{animation:pr-izlaz .18s cubic-bezier(
 .pr-vid [data-vid="jace"] .pr-vid-uzorak{filter:saturate(1.6) contrast(1.12)}
 .pr-vid [data-vid="crveno-zelena"] .pr-vid-uzorak{filter:url(#vid-crveno-zelena)}
 .pr-vid [data-vid="plavo-zuta"] .pr-vid-uzorak{filter:url(#vid-plavo-zuta)}
-.pr-vid .pr-ime{font-weight:600;font-size:var(--fs-sm)}
-.pr-vid .pr-opis{grid-column:2;font-size:var(--fs-xs);color:var(--text-subtle)}
 
 @media (forced-colors:active){
-  .pr-prekidac::after{border:1px solid ButtonText}
-  .pr-prekidac[aria-pressed="true"]::after{background:Highlight}
-  .pr-segment button[aria-pressed="true"],.pr-vid button[aria-pressed="true"],.pr-prekidac[aria-pressed="true"]{outline:2px solid Highlight}
+  .pr-toggle{border:1px solid ButtonText}
+  .pr-prekidac[aria-pressed="true"] .pr-toggle,.pr-vid button[aria-pressed="true"] .pr-radio{background:Highlight}
+  .pr-segment button[aria-pressed="true"],.pr-profil[aria-pressed="true"]{outline:2px solid Highlight}
 }
 
 /* ---------- Режими ---------- */
@@ -102,7 +118,7 @@ html.uski-meni .dropdown{position:static;box-shadow:none;border:0;border-left:2p
 html:is(.veci-tekst,.najveci-tekst,.rezim-citanja,.razmak,.disleksija) .utility ul{flex-wrap:wrap}
 @media (max-width:720px){
   .utility .prikaz-dugme span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .utility .prikaz-dugme{min-height:2.75rem;min-width:2.75rem;justify-content:center;padding:var(--sp-1)}
+  .utility .prikaz-dugme{min-height:2.75rem;min-width:2.75rem;justify-content:center}
   .utility .izlaz-citanja{min-height:2.75rem}
 }
 
