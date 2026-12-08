@@ -5,7 +5,9 @@ K = f'fill="none" stroke="{C}" stroke-width="2" stroke-linecap="round" stroke-li
 KR = f'fill="none" stroke="{R}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'
 
 
-def _pozadina():
+def _pozadina(ime=""):
+    if ime == "lekar":  # место за фотографију: цео округли сиви диск, као аватар
+        return f'<circle cx="24" cy="24" r="23" fill="{S}"/>'
     return f'<circle cx="20" cy="27" r="16" fill="{S}"/>'
 
 
@@ -175,9 +177,76 @@ NAZIVI.update({
 })
 
 
+# ---- друга серија: биолошка терапија (преузимање), ценовник, боравак у болници, права пацијената, лекари
+IKONE.update({
+    # пацијент лично: особа са личном картом
+    "osoba": (f'<circle cx="20" cy="14" r="7" {W}/><path d="M6 42v-3a14 14 0 0 1 22-11.5" {W}/>'
+              f'<rect x="26" y="28" width="18" height="13" rx="2" fill="{R}" stroke="{C}" stroke-width="2"/><path d="M30 33h10M30 37h6" fill="none" stroke="{B}" stroke-width="2" stroke-linecap="round"/>'),
+    # члан уже породице: одрасли и дете
+    "porodica": (f'<circle cx="17" cy="12" r="6" {W}/><path d="M5 42v-6a12 12 0 0 1 24 0v6" {W}/>'
+                 f'<circle cx="35" cy="22" r="4.5" {RF}/><path d="M28 42v-3a7 7 0 0 1 14 0v3" fill="{R}" stroke="{C}" stroke-width="2" stroke-linejoin="round"/>'),
+    # старатељ: особа и штит
+    "staratelj": (f'<circle cx="18" cy="13" r="6.5" {W}/><path d="M5 42v-4a13 13 0 0 1 21-10" {W}/>'
+                  f'<path d="M35 23l8 3v6c0 5-3.5 8.5-8 10.5-4.5-2-8-5.5-8-10.5v-6z" fill="{R}" stroke="{C}" stroke-width="2" stroke-linejoin="round"/>'),
+    # чување и превоз лека: ручни фрижидер са пахуљом
+    "hladno": (f'<path d="M18 12v-3a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3" {K}/><rect x="6" y="12" width="36" height="29" rx="3" {W}/>'
+               f'<path d="M6 20h36" {K}/><path d="M24 24v14M18 27.5l12 7M18 34.5l12-7" {KR}/>'),
+    # када терапија неће бити издата: лист са црвеним X
+    "zabrana": (f'<path d="M12 6h17l9 9v25a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" {W}/><path d="M29 6v9h9" {K}/>'
+                f'<path d="M18 22l12 12M30 22L18 34" fill="none" stroke="{R}" stroke-width="3" stroke-linecap="round"/>'),
+    # правни основ, права: вага
+    "vaga": (f'<path d="M24 7v33M15 41h18M10 13h28" {K}/><circle cx="24" cy="8" r="2.4" {RF}/>'
+             f'<path d="M10 13L4 27h12zM38 13l-6 14h12z" {K}/><path d="M4 27a6 6 0 0 0 12 0z" {W}/><path d="M32 27a6 6 0 0 0 12 0z" fill="{R}" stroke="{C}" stroke-width="2" stroke-linejoin="round"/>'),
+    # без упута: новчаница и кованица
+    "novac": (f'<rect x="4" y="12" width="32" height="20" rx="2.5" {W}/><circle cx="20" cy="22" r="4.5" {K}/><path d="M9 17v10M31 17v10" {K}/>'
+              f'<circle cx="35" cy="33" r="8" fill="{R}" stroke="{C}" stroke-width="2"/><path d="M35 29v8" fill="none" stroke="{B}" stroke-width="2" stroke-linecap="round"/>'),
+    # плаћање: платна картица
+    "kartica": (f'<rect x="5" y="11" width="38" height="26" rx="3" {W}/><path d="M5 18h38" {K}/><path d="M5 18h38v5H5z" fill="{C}"/>'
+                f'<rect x="10" y="28" width="9" height="5" rx="1.2" {RF}/><path d="M27 31h10" {K}/>'),
+    # пријем: врата и стрелица унутра
+    "ulaz": (f'<path d="M22 6h16a2 2 0 0 1 2 2v32a2 2 0 0 1-2 2H22" {W}/><path d="M22 42V6" {K}/>'
+             f'<path d="M4 24h20M17 17l7 7-7 7" fill="none" stroke="{R}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'),
+    # излазак из болнице: врата и стрелица напоље
+    "izlaz": (f'<path d="M26 6H10a2 2 0 0 0-2 2v32a2 2 0 0 0 2 2h16z" {W}/><circle cx="21" cy="25" r="1.6" fill="{C}"/>'
+              f'<path d="M24 24h20M37 17l7 7-7 7" fill="none" stroke="{R}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'),
+    # дан на одељењу: тањир и прибор (оброци)
+    "obrok": (f'<circle cx="24" cy="25" r="13" {W}/><circle cx="24" cy="25" r="7" fill="{R}"/>'
+              f'<path d="M5 9v9a3 3 0 0 0 3 3v19M8 9v8M11 9v9a3 3 0 0 1-3 3" {K}/><path d="M41 40V9c-3 2-4 6-4 11h4" {K}/>'),
+    # превоз: санитетско возило
+    "vozilo": (f'<path d="M4 33V15a2 2 0 0 1 2-2h22v20M28 19h8l7 8v6h-4" {W}/><path d="M4 33h6M18 33h13" {K}/>'
+               f'<circle cx="14" cy="34" r="4" {W}/><circle cx="35" cy="34" r="4" {W}/>'
+               f'<path d="M14 18h3v3h3v3h-3v3h-3v-3h-3v-3h3z" {RF}/>'),
+    # коме се обратити: телефонска слушалица
+    "telefon": (f'<path d="M14 6l6 1 3 9-4 3c2 5 5 8 10 10l3-4 9 3 1 6c0 4-3 7-7 7C22 41 7 26 7 13c0-4 3-7 7-7z" {W}/>'
+                f'<path d="M30 6a12 12 0 0 1 12 12M30 12a6 6 0 0 1 6 6" {KR}/>'),
+    # приговор: коверат
+    "pismo": (f'<rect x="5" y="11" width="38" height="27" rx="3" {W}/><path d="M6 13l18 14 18-14" {K}/>'
+              f'<circle cx="38" cy="13" r="6" {RF}/><path d="M38 10v3.5" fill="none" stroke="{B}" stroke-width="2" stroke-linecap="round"/><circle cx="38" cy="16.3" r="1.1" fill="{B}"/>'),
+    # утврђивање чињеница: лупа
+    "lupa": (f'<circle cx="20" cy="20" r="12" {W}/><path d="M29 29l12 12" fill="none" stroke="{C}" stroke-width="3" stroke-linecap="round"/>'
+             f'<path d="M14 20h12M14 15h8M14 25h6" {KR}/>'),
+    # институција: зграда са стубовима
+    "zgrada": (f'<path d="M4 17L24 6l20 11z" {W}/><path d="M7 41h34M5 44h38" {K}/>'
+               f'<path d="M11 21v16M19 21v16M29 21v16M37 21v16" {K}/><circle cx="24" cy="13" r="2" {RF}/>'),
+    # похвале и предлози: срце
+    "srce": (f'<path d="M24 41S6 30 6 17a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 13-18 24-18 24z" fill="{R}" stroke="{C}" stroke-width="2" stroke-linejoin="round"/>'
+             f'<path d="M13 17a4 4 0 0 1 4-4" fill="none" stroke="{B}" stroke-width="2" stroke-linecap="round"/>'),
+    # лекар (место за фотографију): особа у мантилу са слушалицама
+    "lekar": (f'<path d="M10 41c0-8 6-13 14-13s14 5 14 13A22 22 0 0 1 10 41z" {W}/><circle cx="24" cy="17" r="7.5" {W}/>'
+              f'<path d="M20.5 28.5l3.5 6 3.5-6" {K}/><path d="M17 30v5a3 3 0 0 0 6 0" {KR}/><path d="M31 30v4.5" {KR}/><circle cx="31" cy="36.5" r="2.2" {RF}/>'),
+})
+
+NAZIVI.update({
+    "osoba": "Особа са личном картом", "porodica": "Породица", "staratelj": "Старатељ (особа и штит)", "hladno": "Чување на хладном",
+    "zabrana": "Лист са X", "vaga": "Вага (право)", "novac": "Новац", "kartica": "Платна картица", "ulaz": "Улаз", "izlaz": "Излаз",
+    "obrok": "Оброк", "vozilo": "Санитетско возило", "telefon": "Телефон", "pismo": "Коверат", "lupa": "Лупа", "zgrada": "Институција",
+    "srce": "Срце", "lekar": "Лекар",
+})
+
+
 def ikona(ime, klasa="odeljenje-ikona"):
     """Иконица за картицу, корак, службу или наслов (украсна, читач екрана је прескаче јер наслов већ каже све)."""
     if ime not in IKONE:
         return ""
     return (f'<svg class="{klasa}" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false">'
-            f'{_pozadina()}{IKONE[ime]}</svg>')
+            f'{_pozadina(ime)}{IKONE[ime]}</svg>')

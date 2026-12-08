@@ -18,7 +18,8 @@
       "tekst": "Осигураници са упутом",
       "nivo": "2",
       "id": "osigurani",
-      "u_sadrzaju": "Са упутом"
+      "u_sadrzaju": "Са упутом",
+      "ikona": "uput"
     },
     {
       "_block": "tekst",
@@ -29,7 +30,8 @@
       "tekst": "Без упута или без осигурања",
       "nivo": "2",
       "id": "samoplatni",
-      "u_sadrzaju": "Без упута"
+      "u_sadrzaju": "Без упута",
+      "ikona": "novac"
     },
     {
       "_block": "tekst",
@@ -67,7 +69,8 @@
       "tekst": "Плаћање",
       "nivo": "2",
       "id": "placanje",
-      "u_sadrzaju": "Плаћање"
+      "u_sadrzaju": "Плаћање",
+      "ikona": "kartica"
     },
     {
       "_block": "tekst",

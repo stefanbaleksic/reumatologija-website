@@ -300,6 +300,7 @@ section.block + section.block{border-top:1px solid var(--border-default)}
 .case{padding:var(--sp-5);border:1px solid var(--border-default);border-radius:var(--radius-lg);background:var(--bg-default)}
 .case-head{display:flex;align-items:center;gap:var(--sp-3)}
 .case-head h2{font-size:var(--fs-xl)}
+.case-head.case-head-ikona{gap:var(--sp-6)}
 .step{display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--brand-red);color:var(--on-accent);font-weight:600;flex:none}
 .who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3);list-style:none;margin:0;padding:0}
 .who a{display:flex;gap:var(--sp-3);align-items:flex-start;height:100%;padding:var(--sp-4);border:1px solid var(--border-default);border-radius:var(--radius-lg);text-decoration:none;color:var(--text-default)}
@@ -443,7 +444,10 @@ html:not(.js) .nav-toggle{display:none!important}
 .lekari-grupa{margin-bottom:var(--sp-6)}
 .lekari-grupa h2{font-size:var(--fs-lg);margin-bottom:var(--sp-3)}
 .lekari-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
-.lekari-lista li{padding:var(--sp-3) var(--sp-4);border:1px solid var(--border-default);border-radius:var(--radius-base);background:var(--bg-default);display:flex;flex-direction:column}
+.lekari-lista li{padding:var(--sp-3) var(--sp-4);border:1px solid var(--border-default);border-radius:var(--radius-base);background:var(--bg-default);display:flex;align-items:center;gap:var(--sp-4)}
+/* Место за фотографију лекара док нема слика: иконица у стилу одељења */
+.lekar-slika{display:block;flex:none;width:3rem;height:3rem}
+.lekar-tekst{display:flex;flex-direction:column;min-width:0}
 .lekari-lista li[hidden]{display:none}
 .lekar-ime{font-weight:600;color:var(--text-strong)}
 .lekar-funkcija{font-size:var(--fs-sm);color:var(--text-subtle)}
@@ -536,6 +540,7 @@ a.mono,.mono a,.nobr{white-space:nowrap}
   .blok-naslov.s-ikonom{gap:var(--sp-3)}
   .korak-ikona{width:2.5rem;height:2.5rem}
   .koraci.koraci-ikone li{column-gap:var(--sp-5)}
+  .case-head.case-head-ikona{gap:var(--sp-5)}
   .sluzba .odeljenje-ikona{width:2.25rem;height:2.25rem}
 
   /* Одељења: мрежа у две колоне, иконица и назив, без описа */
