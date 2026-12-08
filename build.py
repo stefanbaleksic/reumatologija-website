@@ -471,21 +471,32 @@ def blok_telefoni(b, _):
     return f'{naslov}<dl class="directory">{redovi}</dl>'
 
 
+def osoba_html(tekst, avatar=True):
+    """Име особе крупније (као на страници Наши лекари), функција после зареза испод, уз аватар док нема фотографија."""
+    ime, _, funkcija = tekst.partition(", ")
+    unutra = (f'<span class="osoba-ime">{e(ime)}</span>'
+              + (f'<span class="osoba-funkcija">{e(funkcija)}</span>' if funkcija else ""))
+    if not avatar:
+        return e(tekst)
+    return f'<span class="osoba">{ikona_odeljenja("lekar", "lekar-slika")}<span class="osoba-tekst">{unutra}</span></span>'
+
+
 def blok_sluzbe(b, ctx):
     en = (ctx or {}).get("jezik") == "en"
     oz = ("Head", "Nurse in charge", "Phone", "Email") if en else ("Руководи", "Одговорна сестра или техничар", "Телефон", "Имејл")
+    avatar = not b.get("bez_avatara")
     kart = []
     for x in b.get("stavke", []):
         red = [ikona_odeljenja(x.get("ikona") or "") + f'<h3>{e(x["naziv"])}</h3>']
         dl = []
         if x.get("rukovodilac"):
-            dl.append(f'<div><dt>{oz[0]}</dt><dd>{e(x["rukovodilac"])}</dd></div>')
+            dl.append(f'<div><dt>{oz[0]}</dt><dd>{osoba_html(x["rukovodilac"], avatar)}</dd></div>')
         if x.get("sestra"):
-            dl.append(f'<div><dt>{oz[1]}</dt><dd>{e(x["sestra"])}</dd></div>')
+            dl.append(f'<div><dt>{oz[1]}</dt><dd>{osoba_html(x["sestra"], avatar)}</dd></div>')
         if x.get("telefoni"):
-            dl.append(f'<div><dt>{oz[2]}</dt><dd>{broj_html(x["telefoni"])}</dd></div>')
+            dl.append(f'<div><dt>{oz[2]}</dt><dd class="kontakt-red">{ikona("phone")}<span>{broj_html(x["telefoni"])}</span></dd></div>')
         if x.get("email"):
-            dl.append(f'<div><dt>{oz[3]}</dt><dd><a href="mailto:{e(x["email"])}">{e(x["email"])}</a></dd></div>')
+            dl.append(f'<div><dt>{oz[3]}</dt><dd class="kontakt-red">{ikona("mail")}<a href="mailto:{e(x["email"])}">{e(x["email"])}</a></dd></div>')
         if dl:
             red.append('<dl>' + "".join(dl) + '</dl>')
         if x.get("napomena"):

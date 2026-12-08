@@ -40,7 +40,7 @@
 
     { "_block": "naslov", "tekst": "Заштита права пацијената", "nivo": "2", "id": "prava-pacijenata", "u_sadrzaju": "Права пацијената", "ikona": "vaga" },
     { "_block": "tekst", "sadrzaj": "<p>Ако сматрате да вам је током лечења ускраћено неко право, можете се обратити саветнику за заштиту права пацијената или заштитнику права осигураних лица.</p>" },
-    { "_block": "sluzbe", "stavke": [
+    { "_block": "sluzbe", "bez_avatara": true, "stavke": [
       { "naziv": "Саветник за заштиту права пацијената", "rukovodilac": "Тиршова 1, приземље, канцеларија бр. 9", "telefoni": "011/360-5364", "email": "savetnik.pacijenata@beograd.gov.rs", "napomena": "Радним данима од 9:00 до 15:00 часова.", "ikona": "zgrada" },
       { "naziv": "Заштитник права осигураних лица", "rukovodilac": "Републички фонд за здравствено осигурање", "telefoni": "064 852 2826", "ikona": "stit" }
     ] }
