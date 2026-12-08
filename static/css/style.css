@@ -464,6 +464,15 @@ html:not(.js) .nav-toggle{display:none!important}
 .baner h2{font-size:var(--fs-xl);margin:0 0 var(--sp-2)}
 .baner .prose p{margin:0}
 .baner .btn{flex:none}
+.baner .btn .icon{order:2}
+/* Банер са логотипом партнера (ORS): логотип у белом пољу лево, текст и дугме десно од њега; без црвене ивице, јер води ван сајта */
+.baner.s-logom{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--sp-6);row-gap:var(--sp-4);padding:var(--sp-5);border-left:1px solid var(--border-default)}
+.baner-logo{grid-row:span 2;display:flex;align-items:center;justify-content:center;align-self:stretch;min-width:11rem;padding:var(--sp-5);background:#FFFFFF;border:1px solid var(--border-default);border-radius:var(--radius-base)}/* увек бело, као на сајту ORS, и у тамној теми */
+.baner-logo img{display:block;width:8.5rem;height:auto}
+.baner.s-logom .baner-tekst{flex:none}
+.baner.s-logom .prose{color:var(--text-subtle)}
+.baner.s-logom .btn{justify-self:start}
+
 /* Таблет: адреса је у подножју, трака остаје у једном реду */
 @media (max-width:1100px){.utility .utility-adresa{display:none}}
 @media (max-width:960px){.utility .u-mail{display:none}}
@@ -530,6 +539,13 @@ a.mono,.mono a,.nobr{white-space:nowrap}
   .udr-tekst .btn{margin-top:var(--sp-4);width:100%}
   .udr-helper{padding:var(--sp-4);box-shadow:none;border:1px solid var(--border-default)}
   .udr-helper .note{display:none}
+
+  /* Банер са логотипом: логотип и текст један испод другог, дугме преко целе ширине */
+  .baner.s-logom{grid-template-columns:minmax(0,1fr);gap:var(--sp-4);padding:var(--sp-4);margin-top:var(--sp-6)}
+  .baner-logo{grid-row:auto;justify-self:start;align-self:auto;min-width:0;padding:var(--sp-3) var(--sp-4)}
+  .baner-logo img{width:7.5rem}
+  .baner h2{font-size:var(--fs-lg)}
+  .baner .btn,.baner.s-logom .btn{justify-self:stretch;width:100%;min-height:2.75rem}
 
   /* Иконице уз наслове и кораке: мање */
   .naslov-ikona{width:2rem;height:2rem}

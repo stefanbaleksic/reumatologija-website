@@ -186,6 +186,7 @@ components:
     label: Банер (истакнут позив на дну)
     fields:
       - { name: id, label: 'Сидро (латиница, нпр. ors-bolesti)', type: string }
+      - { name: logo, label: 'Логотип лево (SVG, нпр. img/ors-logo.svg; празно = без логотипа)', type: string }
       - { name: nadnaslov, label: Наднаслов, type: string }
       - { name: naslov, label: Наслов, type: string, required: true }
       - { name: tekst, component: kratak-html }
