@@ -370,7 +370,7 @@ html:not(.js) .nav-toggle{display:none!important}
 .timeline .godina{display:block;font-weight:700;color:var(--text-strong)}
 .timeline p{margin:var(--sp-1) 0 0;color:var(--text-subtle);max-width:65ch}
 .brojke{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-3);margin:0}
-.brojke div{display:flex;flex-direction:column-reverse;gap:var(--sp-1);padding:var(--sp-4);border-radius:var(--radius-lg);background:var(--bg-subtle);border:1px solid var(--border-default)}
+.brojke div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:var(--sp-1);padding:var(--sp-4);border-radius:var(--radius-lg);background:var(--bg-subtle);border:1px solid var(--border-default)}
 .brojke dd{margin:0;font-size:var(--fs-2xl);font-weight:700;color:var(--text-accent);font-variant-numeric:tabular-nums}
 .brojke dt{font-size:var(--fs-sm);color:var(--text-subtle)}
 .sluzbe{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3)}
