@@ -91,7 +91,8 @@ const fs = require('fs');
     await p.goto('file://' + dist + '/' + s);
     await p.click('.prikaz-dugme-podnozje');
     for (const [opis, klase] of [['панел', ''], ['висок контраст', 'visok-kontrast'], ['слабији вид', 'najveci-tekst visok-kontrast istaknuti-linkovi mirno'],
-                                 ['дислексија', 'disleksija razmak levo mirno'], ['читање', 'rezim-citanja bez-slika mirno']]) {
+                                 ['дислексија', 'disleksija razmak levo mirno'], ['читање', 'rezim-citanja bez-slika mirno'],
+                                 ['руке', 'velike-mete veliki-kursor mirno'], ['старије особе', 'veci-tekst citljiv-font razmak istaknuti-linkovi veliki-kursor mirno']]) {
       await p.evaluate(k => { const h = document.documentElement; if (k) { h.classList.add(...k.split(' ')); document.dispatchEvent(new CustomEvent('ri-velicina')); } }, klase);
       if (klase) await p.evaluate(() => document.getElementById('prikaz-prozor').close());
       /* клик на дугме у подножју спусти страницу: враћа се на врх и чека да се заврши улазак садржаја при скролу */

@@ -1,8 +1,9 @@
 """Панел „Приказ и приступачност” (по узору на нови ОРС сајт, stefanbaleksic/ors-website, build.py PRIKAZ_PROZOR).
 
-Исте опције као на ОРС-у: брзи избор (Слабији вид, Дислексија, Мигрена), величина текста, фонт за дислексију,
-већи размак, поравнање лево, тамни режим, висок контраст, истакнути линкови, режими вида (филтери боја),
-смањи покрете, већи курсор, режим читања, лењир, сакриј слике, „Врати подразумевано” и пријава проблема.
+Опције: брзи избор (Слабији вид, Дислексија, Мигрена, Ограничена покретљивост руку, Старије особе), величина текста,
+фонт за дислексију, читљив фонт (Andika, има ћирилицу), већи размак, поравнање лево, тамни режим, висок контраст,
+истакнути линкови, режими вида (филтери боја), смањи покрете, већи курсор, већа дугмад и линкови, режим читања,
+лењир, сакриј слике, „Врати подразумевано” и пријава проблема.
 
 Опције су класе на <html>; избор се памти у localStorage прегледача (кључеви ri-*), не шаље се никоме.
 Ћирилица је основа, латиница се прави сама (build.py, strana_latinicom), енглески текст је у PREVOD_EN.
@@ -17,7 +18,7 @@ GLAVA_SKRIPTA = (
     "if(v==='1')c.add('veci-tekst');if(v==='2')c.add('najveci-tekst');"
     "var o={'ri-disleksija':'disleksija','ri-kontrast':'visok-kontrast','ri-razmak':'razmak','ri-levo':'levo',"
     "'ri-linkovi':'istaknuti-linkovi','ri-mirno':'mirno','ri-kursor':'veliki-kursor','ri-lenjir':'lenjir-ukljucen',"
-    "'ri-slike':'bez-slika','ri-citanje':'rezim-citanja'};for(var k in o)if(g(k)==='1')c.add(o[k]);"
+    "'ri-slike':'bez-slika','ri-citanje':'rezim-citanja','ri-citljiv':'citljiv-font','ri-mete':'velike-mete'};for(var k in o)if(g(k)==='1')c.add(o[k]);"
     "var w=g('ri-vid');if(w&&/^[a-z-]+$/.test(w))c.add('vid-'+w);"
     "var m=g('ri-mirno');if(m==='0')c.add('pokreti');"
     "else if(m===null&&window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('mirno')"
@@ -35,6 +36,10 @@ IKONE_PROFILA = {
     "vid": '<path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z"/><circle cx="8" cy="8" r="2.25"/>',
     "disleksija": '<path d="M1.75 12.5 4.5 3.5l2.75 9M2.7 9.5h3.6M9.75 7.25c.4-.9 1.2-1.4 2.2-1.4 1.4 0 2.3.9 2.3 2.3v4.35M14.25 9.9c-2.9 0-4.5.6-4.5 1.6 0 .7.6 1.1 1.5 1.1 1.7 0 3-1 3-2.7"/>',
     "migrena": '<path d="M2 5.5c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0 2.5-1.2 3-.8M2 10.5c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0 2.5-1.2 3-.8"/>',
+    # шака (длан са прстима): ограничена покретљивост руку
+    "ruke": '<path d="M5.5 8V3.25a1 1 0 0 1 2 0V7.5M7.5 7V2.25a1 1 0 0 1 2 0V7.5M9.5 7.25V3.25a1 1 0 0 1 2 0V9.5c0 2.75-1.75 4.75-4.25 4.75-1.6 0-2.7-.8-3.5-2.1L2.4 9.9a1 1 0 0 1 1.6-1.15L5.5 10.25V8"/>',
+    # наочаре: старије особе
+    "stariji": '<circle cx="4.25" cy="9.5" r="2.75"/><circle cx="11.75" cy="9.5" r="2.75"/><path d="M7 9.25c.6-.5 1.4-.5 2 0M1.5 9 2.5 4.5h1.5M14.5 9l-1-4.5H12"/>',
 }
 
 
@@ -54,9 +59,12 @@ T_CIR = {
     "p_vid": ("Слабији вид", "Највећи текст, висок контраст, истакнути линкови, већи курсор", "Укључен је брзи избор Слабији вид."),
     "p_disleksija": ("Дислексија", "Фонт за дислексију, већи размак, поравнање лево, лењир", "Укључен је брзи избор Дислексија."),
     "p_migrena": ("Мигрена и вртоглавица", "Без покрета, пригушене боје, без слика", "Укључен је брзи избор Мигрена и вртоглавица."),
+    "p_ruke": ("Ограничена покретљивост руку", "Већа дугмад и линкови, већи курсор и јачи фокус, без покрета", "Укључен је брзи избор Ограничена покретљивост руку."),
+    "p_stariji": ("Старије особе", "Већи текст, читљив фонт, већи размак, истакнути линкови, већи курсор", "Укључен је брзи избор Старије особе."),
     "profil_iskljucen": "Брзи избор је искључен.",
     "g_tekst": "Текст", "velicina": "Величина текста", "v0": "Обична", "v1": "Већа", "v2": "Највећа",
     "disleksija": "Фонт за дислексију", "disleksija_napomena": "Фонт има само латинична слова; ћирилица остаје у обичном фонту",
+    "citljiv": ("Читљив фонт", "Јаснија слова, лако се разликују I, l и 1 (ћирилица и латиница)"),
     "razmak": ("Већи размак", "Више простора између редова, речи и слова"),
     "levo": ("Поравнање лево", "Сав текст поравнат уз леву ивицу"),
     "g_boje": "Боје",
@@ -73,6 +81,7 @@ T_CIR = {
     "g_kretanje": "Кретање и фокус",
     "mirno": ("Смањи покрете", "Без анимација и клизања, помаже код вртоглавице и мигрене"),
     "kursor": ("Већи курсор и јачи фокус", "Крупнији показивач миша и дебљи оквир око изабраног елемента"),
+    "mete": ("Већа дугмад и линкови", "Лакши клик и додир: већа поља и више места између линкова"),
     "g_citanje": "Читање",
     "citanje": ("Режим читања", "Сакрива мени и бочну колону, па остаје само текст"),
     "lenjir": ("Лењир за читање", "Светла трака прати миш или прст и истиче ред који читате"),
@@ -88,9 +97,12 @@ T_EN = {
     "p_vid": ("Low vision", "Largest text, high contrast, highlighted links, larger cursor", "Low vision preset is on."),
     "p_disleksija": ("Dyslexia", "Dyslexia font, wider spacing, left alignment, reading ruler", "Dyslexia preset is on."),
     "p_migrena": ("Migraine and vertigo", "No motion, muted colours, no images", "Migraine and vertigo preset is on."),
+    "p_ruke": ("Limited hand mobility", "Larger buttons and links, larger cursor and stronger focus, no motion", "Limited hand mobility preset is on."),
+    "p_stariji": ("Older adults", "Larger text, readable font, wider spacing, highlighted links, larger cursor", "Older adults preset is on."),
     "profil_iskljucen": "Preset is off.",
     "g_tekst": "Text", "velicina": "Text size", "v0": "Normal", "v1": "Larger", "v2": "Largest",
     "disleksija": "Dyslexia font", "disleksija_napomena": "",
+    "citljiv": ("Readable font", "Clearer letters, easy to tell I, l and 1 apart"),
     "razmak": ("Wider spacing", "More space between lines, words and letters"),
     "levo": ("Align left", "All text aligned to the left edge"),
     "g_boje": "Colours",
@@ -107,6 +119,7 @@ T_EN = {
     "g_kretanje": "Motion and focus",
     "mirno": ("Reduce motion", "No animations or smooth scrolling, helps with vertigo and migraine"),
     "kursor": ("Larger cursor and stronger focus", "Bigger mouse pointer and a thicker outline around the selected element"),
+    "mete": ("Larger buttons and links", "Easier to click and tap: bigger targets and more space between links"),
     "g_citanje": "Reading",
     "citanje": ("Reading mode", "Hides the menu and side column so only the text remains"),
     "lenjir": ("Reading ruler", "A bright band follows the mouse or finger and highlights the line you read"),
@@ -150,7 +163,7 @@ def prozor(en=False, email="", izjava="pristupacnost.html"):
       <section class="pr-grupa" aria-labelledby="pr-g-profili">
         <h3 id="pr-g-profili">{t["g_profili"]}</h3>
         <p class="pr-pomoc">{t["profili_opis"]}</p>
-        <div class="pr-profili">{_profil("vid", t["p_vid"])}{_profil("disleksija", t["p_disleksija"])}{_profil("migrena", t["p_migrena"])}</div>
+        <div class="pr-profili">{_profil("vid", t["p_vid"])}{_profil("disleksija", t["p_disleksija"])}{_profil("migrena", t["p_migrena"])}{_profil("ruke", t["p_ruke"])}{_profil("stariji", t["p_stariji"])}</div>
         <p class="pr-poruka-profil" hidden>{t["profil_iskljucen"]}</p>
       </section>
       <section class="pr-grupa" aria-labelledby="pr-g-tekst">
@@ -162,6 +175,7 @@ def prozor(en=False, email="", izjava="pristupacnost.html"):
           <button type="button" data-velicina="2" aria-pressed="false"><span class="pr-a pr-a2" aria-hidden="true" data-notr>A++</span><span class="pr-a-ime">{t["v2"]}</span></button>
         </div>
         {_prekidac("disleksija", t["disleksija"], dis_opis)}
+        {_prekidac("citljiv", t["citljiv"][0], t["citljiv"][1] + '<span class="citljiv-primer" aria-hidden="true" data-notr>Аа Бб Ђђ · Il1 · Šš Đđ</span>')}
         {_prekidac("razmak", *t["razmak"])}
         {_prekidac("levo", *t["levo"])}
       </section>
@@ -180,6 +194,7 @@ def prozor(en=False, email="", izjava="pristupacnost.html"):
         <h3 id="pr-g-kretanje">{t["g_kretanje"]}</h3>
         {_prekidac("mirno", *t["mirno"])}
         {_prekidac("kursor", *t["kursor"])}
+        {_prekidac("mete", *t["mete"])}
       </section>
       <section class="pr-grupa" aria-labelledby="pr-g-citanje">
         <h3 id="pr-g-citanje">{t["g_citanje"]}</h3>
