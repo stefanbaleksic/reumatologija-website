@@ -32,6 +32,8 @@ def _cist(t):
     t = re.sub(r"^\s*Нацрт:?\s*", "", t)
     t = re.sub(r"\s+([.,])", r"\1", t)
     t = re.sub(r"\s+", " ", t).strip(" :;,")
+    if re.search(r"Да ли [^.?]*$", t):
+        t += "?"
     return t
 
 
@@ -136,9 +138,11 @@ def skupi(podaci, koren):
             continue
         with open(os.path.join(folder, ime), encoding="utf-8") as f:
             d = json.load(f)
-        d = dict(d, oznake=[{"tekst": "Нацрт"}])   # страница лека увек има ознаку „Нацрт“ (build.py, stranica_lek)
+        # страница лека има ознаку „Нацрт“ док није означено „Прегледао лекар Института“ (build.py, stranica_lek)
+        d = dict(d, oznake=[] if d.get("provereno") else [{"tekst": "Нацрт"}])
         dodaj(f"src/podaci/lekovi/{ime}", f"lek-{d.get('slug', ime[:-5])}.html", d.get("naziv", ime), d,
-              [k for k in d if k not in ("slug", "alims", "inn", "oznake")], f"{lekovi_cms} › {d.get('naziv', ime)}",
+              [k for k in d if k not in ("slug", "alims", "inn", "oznake", "provereno")],
+              f"{lekovi_cms} › {d.get('naziv', ime)} (квачица „Прегледао лекар Института“)",
               uvek_lekar=True)
 
     # речник: сваки појам без квачице „Прегледао лекар Института“ носи ознаку „Нацрт“ (recnik.py)
@@ -182,11 +186,11 @@ def html_stranice(lekar, sluzba, e):
                      f'<h3 id="ps-{s["id"]}"><a href="{e(s["html"])}">{e(s["naslov"])}</a></h3>'
                      f'<p class="pregled-cms">У CMS-у: {e(s["cms"])}</p><ol class="pregled-mesta">')
             if s["cela"]:
-                h.append(f'<li class="pregled-stavka pregled-cela" data-tekst="{e("Цела страница: " + s["naslov"])}" data-link="{e(s["html"])}">'
+                h.append(f'<li class="pregled-stavka pregled-cela" data-tekst="{e("Цела страница: " + s["naslov"])}" data-link="{e(s["html"])}" data-cms="{e(s["cms"])}">'
                          f'<p><strong>Цела страница.</strong> Прочитајте страницу од почетка до краја. Кад је све тачно, уредник уклања ознаку „Нацрт“ и жути банер на врху.</p>'
                          + _polje(s["id"] + "-cela", s["naslov"] + ", цела страница", e) + '</li>')
             for i, m in enumerate(s["mesta"], 1):
-                h.append(f'<li class="pregled-stavka" data-tekst="{e(s["naslov"] + ": " + m["tekst"])}" data-link="{e(m["link"])}">'
+                h.append(f'<li class="pregled-stavka" data-tekst="{e(s["naslov"] + ": " + m["tekst"])}" data-link="{e(m["link"])}" data-cms="{e(s["cms"])}">'
                          f'<blockquote>{e(m["tekst"])}</blockquote><p class="pregled-link"><a href="{e(m["link"])}">Погледај на страници</a></p>'
                          + _polje(m["id"], f'{s["naslov"]}, место {i}', e) + '</li>')
             h.append('</ol></section>')

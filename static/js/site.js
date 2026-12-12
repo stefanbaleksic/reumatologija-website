@@ -757,6 +757,7 @@
         var li = p.closest('.pregled-stavka'), o = podaci.o[p.getAttribute('data-pregled-stavka')] || {};
         red.push('- ' + li.getAttribute('data-tekst'));
         red.push('  ' + new URL(li.getAttribute('data-link'), location.href).href);
+        red.push('  У CMS-у: ' + li.getAttribute('data-cms'));
         if(o.n) red.push('  Напомена: ' + o.n.replace(/\s+/g, ' '));
       });
       red.push('');
