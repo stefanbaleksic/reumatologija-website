@@ -50,6 +50,18 @@ jobs:
           pip install "pillow>=11.3"
           python3 alati/optimizuj-slike.py --sve
 
+      # Наслов, језик и „прикажи наслов” за сваки PDF (и за оне додате преко CMS-а); садржај се не мења.
+      # Скенирани PDF без текста на текућим страницама добија невидљив текстуални слој (OCR, српски).
+      - name: Приступачност PDF докумената
+        run: |
+          pip install "pikepdf>=10"
+          python3 alati/pdf-pristupacnost.py --popravi | tee pdf.log
+          if python3 -c "import json,sys; d=json.load(open('alati/pdf-izvestaj.json'))['dokumenti']; sys.exit(0 if any(v.get('skeniran') and v.get('tekuci') for v in d.values()) else 1)"; then
+            sudo apt-get install -y -q tesseract-ocr tesseract-ocr-srp tesseract-ocr-srp-latn poppler-utils > /dev/null
+            python3 alati/pdf-pristupacnost.py --popravi --ocr | tee pdf.log
+          fi
+          tail -2 pdf.log >> "$GITHUB_STEP_SUMMARY"
+
       - name: Сајт
         run: python3 build.py
 
