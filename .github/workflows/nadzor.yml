@@ -1,0 +1,92 @@
+# Надзор објављеног сајта (alati/nadzor.py, упутство NADZOR.md).
+# - Сваког сата: да ли сајт ради. Ако не ради, отвара се issue „Сајт не ради” (GitHub шаље имејл);
+#   кад сајт поново проради, issue се сам затвара уз коментар.
+# - Понедељком у 7 по београдском времену: недељни извештај као нови issue (доступност, сви линкови,
+#   посећеност из Cloudflare Web Analytics). Претходни недељни извештај се затвара.
+# Ручно: Actions › Nadzor sajta › Run workflow.
+name: Nadzor sajta
+
+on:
+  schedule:
+    - cron: "23 * * * *"   # сваког сата
+    - cron: "0 6 * * 1"    # понедељак 06:00 UTC (7 зими, 8 лети по београдском времену)
+  workflow_dispatch:
+    inputs:
+      vrsta:
+        description: "dostupnost = само да ли ради; nedeljni = пун извештај"
+        type: choice
+        options: [nedeljni, dostupnost]
+        default: nedeljni
+
+concurrency:
+  group: nadzor
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  issues: write
+
+env:
+  # мења се кад сајт пређе на reumatologija.org.rs (исто као SAJT_ADRESA у objava.yml)
+  SAJT_ADRESA: https://reumatologija.stefanbaleksic.com
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+
+jobs:
+  dostupnost:
+    if: ${{ github.event.schedule == '23 * * * *' || inputs.vrsta == 'dostupnost' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: alati/nadzor.py
+          sparse-checkout-cone-mode: false
+
+      - name: Да ли сајт ради
+        id: provera
+        run: python3 alati/nadzor.py --dostupnost --izvestaj izvestaj.md --json stanje.json || true
+
+      - name: Issue „Сајт не ради” (отвори или затвори)
+        run: |
+          gh label create "сајт-не-ради" --color B5010C --description "Аутоматска провера: сајт није доступан" --force >/dev/null
+          radi=$(python3 -c "import json;print(json.load(open('stanje.json'))['radi'])")
+          otvoren=$(gh issue list --label "сајт-не-ради" --state open --json number --jq '.[0].number // empty')
+          if [ "$radi" = "False" ] && [ -z "$otvoren" ]; then
+            gh issue create --title "Сајт не ради ($(TZ=Europe/Belgrade date '+%-d. %-m. %Y. %H:%M'))" \
+              --label "сајт-не-ради" --body-file izvestaj.md
+          elif [ "$radi" = "False" ]; then
+            echo "Issue #$otvoren је већ отворен."
+          elif [ -n "$otvoren" ]; then
+            gh issue close "$otvoren" --comment "Сајт поново ради ($(TZ=Europe/Belgrade date '+%-d. %-m. %Y. %H:%M'))."
+          fi
+          cat izvestaj.md >> "$GITHUB_STEP_SUMMARY"
+
+  nedeljni:
+    if: ${{ github.event.schedule == '0 6 * * 1' || inputs.vrsta == 'nedeljni' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: alati/nadzor.py
+          sparse-checkout-cone-mode: false
+
+      - name: Доступност, линкови и посећеност
+        env:
+          CF_ANALITIKA_API_TOKEN: ${{ secrets.CF_ANALITIKA_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_ANALITIKA_SITE_TAG: ${{ vars.CF_ANALITIKA_SITE_TAG }}
+        run: python3 alati/nadzor.py --dostupnost --linkovi --poseta --izvestaj izvestaj.md --json stanje.json || true
+
+      - name: Недељни извештај као issue
+        run: |
+          gh label create "недељни-извештај" --color 1F75CB --description "Аутоматски недељни извештај о сајту" --force >/dev/null
+          neispravni=$(python3 -c "import json;print(json.load(open('stanje.json'))['neispravni'])")
+          naslov="Недељни извештај о сајту, $(TZ=Europe/Belgrade date '+%-d. %-m. %Y.')"
+          [ "$neispravni" != "0" ] && naslov="$naslov: $neispravni неисправних линкова"
+          for n in $(gh issue list --label "недељни-извештај" --state open --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "Стигао је нови недељни извештај." >/dev/null
+          done
+          gh issue create --title "$naslov" --label "недељни-извештај" --body-file izvestaj.md
+          cat izvestaj.md >> "$GITHUB_STEP_SUMMARY"

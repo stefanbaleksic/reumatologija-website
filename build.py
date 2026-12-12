@@ -34,6 +34,11 @@ NACRT = os.environ.get("NACRT") == "1"   # пробна адреса: без и�
 # добијају noindex, да се не би у претрази појавиле поред правог сајта.
 PRAVI_DOMEN = "reumatologija.org.rs"
 INDEKSIRAJ = not NACRT and (urllib.parse.urlparse(ADRESA).hostname or "").removeprefix("www.") == PRAVI_DOMEN
+# Мерење посета: Cloudflare Web Analytics, без колачића (токен сајта из Cloudflare-а, променљива CF_ANALITIKA_TOKEN
+# у GitHub-у). Без токена, на нацрту и у прегледу PR-а нема бројања и CSP остаје 'self'. Упутство: NADZOR.md.
+ANALITIKA = "" if NACRT else os.environ.get("CF_ANALITIKA_TOKEN", "").strip()
+if ANALITIKA and not re.fullmatch(r"[0-9a-f]{32}", ANALITIKA):
+    sys.exit("CF_ANALITIKA_TOKEN није исправан токен (32 хексадецимална знака из Cloudflare Web Analytics)")
 # Истакнуто обавештење без поља „Важи до” скида се са почетне после оволико дана (остаје на страници Вести)
 ISTAKNUTO_DANA = 180
 
@@ -439,6 +444,7 @@ def strana(naslov, opis, sadrzaj, aktivno, putanja_fajla, slika=None, putanja=No
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/sajt.css?v={VERZIJA["css/sajt.css"]}">
+{f'<meta name="analitika" content="{ANALITIKA}">' if ANALITIKA else ""}
 <script>{prikaz.GLAVA_SKRIPTA}</script>
 </head>
 <body>
@@ -1803,6 +1809,9 @@ def main():
     skripta = prikaz.GLAVA_SKRIPTA
     hes = base64.b64encode(hashlib.sha256(skripta.encode()).digest()).decode()
     zaglavlja = ZAGLAVLJA.replace("{hes}", hes)
+    if ANALITIKA:   # site.js учитава скрипту Cloudflare Web Analytics, која шаље мерење на cloudflareinsights.com
+        zaglavlja = zaglavlja.replace("'sha256-" + hes + "';", "'sha256-" + hes + "' https://static.cloudflareinsights.com; "
+                                      "connect-src 'self' https://cloudflareinsights.com;", 1)
     if not INDEKSIRAJ:   # и за PDF и друге фајлове, где нема <meta name="robots">
         zaglavlja = zaglavlja.replace("/*\n", "/*\n  X-Robots-Tag: noindex\n", 1)
     if INDEKSIRAJ:   # Markdown копије страница су за агенте; у претрази треба да буду HTML странице
