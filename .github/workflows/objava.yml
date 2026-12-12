@@ -31,6 +31,8 @@ jobs:
     env:
       NACRT: ${{ github.ref_name == 'nacrt' && '1' || '' }}
       SAJT_ADRESA: https://reumatologija.stefanbaleksic.com
+      # Бројање посета без колачића (Cloudflare Web Analytics). Празно = без мерења. Упутство: NADZOR.md
+      CF_ANALITIKA_TOKEN: ${{ vars.CF_ANALITIKA_TOKEN }}
     steps:
       - uses: actions/checkout@v4
         with:

@@ -698,3 +698,17 @@
     b.addEventListener('click', function(){ window.print(); });
   });
 })();
+
+/* --- Бројање посета (Cloudflare Web Analytics): без колачића, без localStorage-а, без праћења између сајтова.
+   Укључено само кад build.py добије токен (<meta name="analitika">). Не учитава се ако је у прегледачу укључено
+   „Не прати ме” (Do Not Track) или Global Privacy Control. Детаљи: страница privatnost.html и NADZOR.md. --- */
+(function(){
+  var m = document.querySelector('meta[name="analitika"]');
+  if (!m || !/^[0-9a-f]{32}$/.test(m.content)) return;
+  if (navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
+  var s = document.createElement('script');
+  s.defer = true;
+  s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  s.setAttribute('data-cf-beacon', JSON.stringify({ token: m.content, spa: false }));
+  document.head.appendChild(s);
+})();
