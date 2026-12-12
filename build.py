@@ -430,6 +430,8 @@ def strana(naslov, opis, sadrzaj, aktivno, putanja_fajla, slika=None, putanja=No
 <link rel="manifest" href="/manifest.webmanifest">
 {agent_linkovi}<link rel="alternate" type="application/rss+xml" title="{e(SAJT["naziv"])}: вести и обавештења" href="/vesti.xml">
 <link rel="preload" href="fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/sajt.css?v={VERZIJA["css/sajt.css"]}">
 <script>{prikaz.GLAVA_SKRIPTA}</script>
 </head>
@@ -946,7 +948,7 @@ def stranica_iz_blokova(ime, s):
   <div class="doc-main">
 {telo}
   </div>
-  <aside class="doc-side" aria-label="{"More information" if en else "Додатне информације"}">
+  <aside class="doc-side" data-lenis-prevent aria-label="{"More information" if en else "Додатне информације"}">
 {bocno}
   </aside>
 </div>
@@ -1037,7 +1039,7 @@ def stranica_vesti(vesti):
 </div></div></div>
 <div class="wrap doc-layout">
   <div class="doc-main vesti-strana">{lista}</div>
-  <aside class="doc-side" aria-label="Додатне информације">
+  <aside class="doc-side" data-lenis-prevent aria-label="Додатне информације">
     <section class="side-card"><h2>Пратите вести</h2>
       <p>Нова обавештења можете пратити у апликацији за RSS (нпр. Feedly или Inoreader), без посећивања сајта.</p>
       <a class="btn btn-default" href="/vesti.xml">{ikona("doc")}RSS вести</a></section>
@@ -1094,7 +1096,9 @@ def foto_zgrade(p):
     if not fajl or not os.path.exists(os.path.join(STATIC, fajl)):
         return ""
     sirina, visina = jpeg_velicina(os.path.join(STATIC, fajl))
-    varijante = [(fajl, sirina), (fajl[:-4] + "-1240.jpg", 1240)]
+    # 900 px: за телефоне (412 px × 1,75–2,6), да не преузимају 1240 px
+    varijante = [(fajl, sirina)] + [(fajl[:-4] + f"-{w}.jpg", w) for w in (900, 1240)
+                                    if os.path.exists(os.path.join(STATIC, fajl[:-4] + f"-{w}.jpg"))]
     return (f'<figure class="hero-foto">'
             f'{slika_picture(fajl, varijante, "(max-width: 960px) 100vw, 40vw", p.get("foto_alt") or "", sirina, visina)}</figure>')
 
