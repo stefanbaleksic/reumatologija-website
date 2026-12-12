@@ -18,6 +18,7 @@ import urllib.parse
 from ilustracije import IKONE as ILUSTRACIJE, ikona as ikona_odeljenja
 import prikaz
 import agenti
+import recnik
 
 KOREN = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(KOREN, "src")
@@ -178,6 +179,7 @@ def slika_picture(fajl, varijante, sizes, alt, sirina, visina, prioritet=True):
 
 # ------------------------------------------------------------------ заглавље и подножје
 SAJT = ucitaj("sajt.json")
+RECNIK = recnik.ucitaj(PODACI)
 
 
 # Верзија CSS/JS у адреси (?v=...), да прегледач после измене не користи стари фајл из кеша
@@ -376,6 +378,8 @@ def stampa_zaglavlje(adresa):
 
 
 def strana(naslov, opis, sadrzaj, aktivno, putanja_fajla, slika=None, putanja=None):
+    # речник: прво појављивање медицинског појма постаје линк са објашњењем (recnik.py)
+    sadrzaj, pojmovi = recnik.oznaci(sadrzaj, RECNIK, putanja_fajla)
     pun_naslov = naslov if aktivno == "index.html" else f"{naslov} · {SAJT['naziv']}"
     robots = "" if INDEKSIRAJ else '<meta name="robots" content="noindex">\n'
     kanonski = cista_adresa(putanja_fajla)
@@ -442,6 +446,7 @@ def strana(naslov, opis, sadrzaj, aktivno, putanja_fajla, slika=None, putanja=No
 {donja_traka(putanja_fajla == "en.html")}
 {podnozje(putanja_fajla == "en.html")}
 {prikaz.prozor(putanja_fajla == "en.html", SAJT["pacijenti_email"])}
+{prikaz.citac(putanja_fajla == "en.html")}{recnik.sabloni(RECNIK, pojmovi)}
 <script src="js/site.js?v={VERZIJA["js/site.js"]}" defer></script>
 </body>
 </html>
@@ -1532,6 +1537,9 @@ def main():
     for x in lekovi:
         zapisi(lek_link(x), stranica_lek(x, lekovi))
         strane.append(lek_link(x))
+
+    zapisi("recnik.html", stranica_iz_blokova("recnik", recnik.blokovi_stranice(RECNIK)))
+    strane.append("recnik.html")
 
     zapisi("pretraga.html", stranica_pretraga())
     strane.append("pretraga.html")

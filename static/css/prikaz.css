@@ -67,7 +67,7 @@ html:not(.mirno) .prikaz-prozor.is-closing{animation:pr-izlaz .15s cubic-bezier(
 .citljiv-primer{display:block;font-family:"Andika",sans-serif;font-size:var(--fs-sm);color:var(--text-default)}
 
 /* Величина текста: група дугмади (Pajamas GlSegmentedControl / GlButtonGroup) */
-.pr-segment{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:var(--sp-3)}
+.pr-segment{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:var(--sp-3)}
 .pr-segment button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:3.25rem;padding:var(--sp-1);margin-left:-1px;font:inherit;line-height:1.2;
   color:var(--text-default);background:var(--bg-default);border:1px solid var(--border-strong);border-radius:0;cursor:pointer}
 .pr-segment button:first-child{margin-left:0;border-radius:var(--radius-base) 0 0 var(--radius-base)}
@@ -78,6 +78,7 @@ html:not(.mirno) .prikaz-prozor.is-closing{animation:pr-izlaz .15s cubic-bezier(
 .pr-a{font-weight:700;font-size:1rem}
 .pr-a1{font-size:1.2rem}
 .pr-a2{font-size:1.4rem}
+.pr-a3{font-size:1.6rem}
 .pr-a-ime{font-size:var(--fs-xs);color:var(--text-subtle)}
 .pr-segment button[aria-pressed="true"] .pr-a-ime{color:var(--text-strong)}
 
@@ -108,6 +109,7 @@ html:not(.mirno) .prikaz-prozor.is-closing{animation:pr-izlaz .15s cubic-bezier(
 /* Величина текста: сви размери на сајту су у rem, па расту заједно */
 html.veci-tekst{font-size:118.75%}
 html.najveci-tekst{font-size:137.5%}
+html.najveci-tekst.ogroman-tekst{font-size:162.5%}
 
 /* Већи текст на ширем екрану: мени као на таблету (класу uski-meni поставља js/site.js) */
 html.uski-meni .site-header .nav-toggle{display:inline-flex}
@@ -200,7 +202,7 @@ html.velike-mete :is(.dropdown,.toc,.toc-mobilni,.site-footer,.utility,.crumbs,.
 html.velike-mete :is(.dropdown,.toc-mobilni) a{display:flex}
 html.velike-mete .crumbs ol{align-items:center}
 html.velike-mete :is(.site-footer,.doc-side,.toc,main) :is(ul,ol):not([class]) > li + li{margin-top:var(--sp-2)}
-html.velike-mete main :is(p,li,td,dd,h2,h3,h4,.section-head,.alert-telo) a:not([class]){padding:.85em .1em;margin-inline:-.1em}
+html.velike-mete main :is(p,li,td,th,dd,h2,h3,h4,.section-head,.alert-telo) a:not([class]){padding:.85em .1em;margin-inline:-.1em}
 html.velike-mete main :is(p,li,dd){line-height:1.75}
 html.velike-mete input:is([type="checkbox"],[type="radio"]){width:1.5rem;height:1.5rem}
 html.velike-mete .pr-segment button{min-height:3.5rem}
@@ -221,7 +223,56 @@ html.bez-slika main :is(img,picture,video,iframe,figure:has(img),.hero-foto,.pag
 html.bez-slika .hero-foto+.contact-card{margin:0}
 html.bez-slika .page-head-grid{grid-template-columns:1fr}
 
-@media print{.prikaz-dugme,.prikaz-prozor,.lenjir,.izlaz-citanja{display:none!important}}
+/* Маска за читање: исти елемент као лењир, али шири прозор и тамнији остатак екрана */
+html.maska-ukljucena .lenjir{height:7.5em;border-block:2px solid transparent;box-shadow:0 0 0 100vmax rgba(5,5,6,.68)}
+
+/* Читање наглас: трака при дну екрана (на телефону изнад доње траке) */
+.citac{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:16px;z-index:40;width:min(30rem,calc(100vw - 32px));padding:var(--sp-3);
+  background:var(--bg-default);border:1px solid var(--border-strong,var(--border-default));border-radius:var(--radius-lg,8px);box-shadow:0 4px 16px rgba(5,5,6,.18)}
+.citac[hidden]{display:none}
+.citac-dugmad{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
+.citac .btn{display:inline-flex;align-items:center;gap:var(--sp-1)}
+.citac .btn .icon{width:1rem;height:1rem}
+.citac-zatvori{margin-left:auto}
+.citac.bez-glasa .citac-dugmad>:not(.citac-zatvori){display:none}
+.citac.bez-glasa .citac-dugmad{float:right;margin:0 0 var(--sp-1) var(--sp-2)}
+.citac.bez-glasa .citac-status{margin:0}
+.citac-pusti .citac-i-pauza,.citac.cita .citac-pusti .citac-i-pusti{display:none}
+.citac.cita .citac-pusti .citac-i-pauza{display:inline}
+.citac-status{margin:var(--sp-2) 0 0;font-size:var(--fs-sm);color:var(--text-subtle)}
+html.naglas body{padding-bottom:9rem}
+@media (max-width:720px){
+  .citac{left:max(8px,env(safe-area-inset-left,0px));right:max(8px,env(safe-area-inset-right,0px));width:auto;bottom:calc(4.25rem + env(safe-area-inset-bottom,0px))}
+  html.naglas body{padding-bottom:calc(13rem + env(safe-area-inset-bottom,0px))}
+}
+html.rezim-citanja .citac{bottom:16px}
+.cita-se{background:var(--badge-warning-bg);color:var(--badge-warning-fg);box-shadow:0 0 0 4px var(--badge-warning-bg);border-radius:2px}
+
+/* Речник: појам у тексту (линк без JavaScript-а, дугме са објашњењем уз JavaScript) */
+.pojam,html.istaknuti-linkovi .pojam{text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:.2em;color:inherit}
+a.pojam:hover{text-decoration-style:solid;color:var(--text-strong)}
+a.pojam[aria-expanded="true"]{text-decoration-style:solid;font-weight:600}
+a.pojam[role="button"]{cursor:help}
+.pojam-objasnjenje{display:block;margin:var(--sp-2) 0 var(--sp-3);padding:var(--sp-2) var(--sp-3);background:var(--bg-subtle,var(--bg-strong));
+  border-left:3px solid var(--brand-red);border-radius:0 var(--radius-base) var(--radius-base) 0;font-size:.95em;line-height:1.55;font-weight:400}
+.pojam-objasnjenje[hidden]{display:none}
+.pojam-ime{margin-right:var(--sp-1)}
+.pojam-tekst{display:block;margin-top:2px}
+.pojam-linkovi{display:block;margin-top:var(--sp-1);font-size:var(--fs-sm)}
+.pojam-linkovi a+a{margin-left:var(--sp-3)}
+.pojam-nacrt{display:inline-block;padding:0 6px;border-radius:999px;background:var(--badge-warning-bg);color:var(--badge-warning-fg);font-size:var(--fs-xs);font-weight:600;line-height:1.6;vertical-align:.1em}
+.recnik-slova ul{display:flex;flex-wrap:wrap;gap:var(--sp-1);list-style:none;margin:0 0 var(--sp-5);padding:0}
+.recnik-slova a{display:inline-flex;align-items:center;justify-content:center;min-width:2.5rem;min-height:2.5rem;padding:0 var(--sp-2);border:1px solid var(--border-default);border-radius:var(--radius-base);font-weight:600;text-decoration:none}
+.recnik-slova a:hover{background:var(--bg-strong)}
+.recnik-slovo{margin-top:var(--sp-6,2rem);scroll-margin-top:5rem}
+.recnik{margin:0}
+.recnik-stavka{padding:var(--sp-3) 0;border-bottom:1px solid var(--border-default);scroll-margin-top:5rem}
+.recnik-stavka:target{background:var(--bg-strong);box-shadow:-12px 0 0 var(--bg-strong),12px 0 0 var(--bg-strong)}
+.recnik dt{font-weight:600;font-size:var(--fs-lg)}
+.recnik dt dfn{font-style:normal}
+.recnik dd{margin:var(--sp-1) 0 0}
+
+@media print{.prikaz-dugme,.prikaz-prozor,.lenjir,.izlaz-citanja,.citac{display:none!important}.pojam-objasnjenje{border:0;padding:0}}
 
 /* Већи текст на уском телефону: дугме „Мени” само са иконицом (натпис остаје читачу екрана), да заглавље стане у екран */
 @media (max-width:480px){
