@@ -89,14 +89,15 @@ const fs = require('fs');
     await p.close();
   }
   /* Панел „Приказ и приступачност”: отворен, па режими који мењају боје и величину (prikaz.py, css/prikaz.css) */
-  for (const s of strane.filter(x => ['index.html', 'en.html', 'kontakt.html'].includes(x))) for (const [w, tema] of [[1280, 'light'], [390, 'dark']]) {
+  for (const s of strane.filter(x => ['index.html', 'en.html', 'kontakt.html', 'biolosko-lecenje.html'].includes(x))) for (const [w, tema] of [[1280, 'light'], [390, 'dark']]) {
     const p = await b.newPage({viewport: {width: w, height: 900}, colorScheme: tema});
     await p.goto('file://' + dist + '/' + s);
     await p.click('.prikaz-dugme-podnozje');
     for (const [opis, klase] of [['панел', ''], ['висок контраст', 'visok-kontrast'], ['слабији вид', 'najveci-tekst visok-kontrast istaknuti-linkovi mirno'],
                                  ['дислексија', 'disleksija razmak levo mirno'], ['читање', 'rezim-citanja bez-slika mirno'],
-                                 ['руке', 'velike-mete veliki-kursor mirno'], ['старије особе', 'veci-tekst citljiv-font razmak istaknuti-linkovi veliki-kursor mirno']]) {
-      await p.evaluate(k => { const h = document.documentElement; if (k) { h.classList.add(...k.split(' ')); document.dispatchEvent(new CustomEvent('ri-velicina')); } }, klase);
+                                 ['руке', 'velike-mete veliki-kursor mirno'], ['старије особе', 'veci-tekst citljiv-font razmak istaknuti-linkovi veliki-kursor mirno'],
+                                 ['највећа, наглас, појмови', 'najveci-tekst ogroman-tekst naglas pojmovi-otvoreni maska-ukljucena mirno']]) {
+      await p.evaluate(k => { const h = document.documentElement; if (k) { h.classList.add(...k.split(' ')); ['ri-velicina', 'ri-naglas', 'ri-pojmovi'].forEach(d => document.dispatchEvent(new CustomEvent(d))); } }, klase);
       if (klase) await p.evaluate(() => document.getElementById('prikaz-prozor').close());
       /* клик на дугме у подножју спусти страницу: враћа се на врх и чека да се заврши улазак садржаја при скролу */
       await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(900);
@@ -105,7 +106,7 @@ const fs = require('fs');
       const sirina = await p.evaluate(() => document.documentElement.scrollWidth);
       if (sirina > w) out.push(`${s} (${w}px, ${opis}): страница је шира од екрана (${sirina}px)`);
       for (const v of r.violations) out.push(`${s} (${w}px, ${tema}, ${opis}): ${v.id} – ${v.help} [${v.nodes.length}] ${v.nodes.slice(0, 2).map(n => n.target.join(' ')).join(' | ')}`);
-      if (klase) await p.evaluate(k => document.documentElement.classList.remove(...k.split(' ')), klase);
+      if (klase) await p.evaluate(k => { document.documentElement.classList.remove(...k.split(' ')); ['ri-velicina', 'ri-naglas', 'ri-pojmovi'].forEach(d => document.dispatchEvent(new CustomEvent(d))); }, klase);
     }
     await p.close();
   }

@@ -13,7 +13,8 @@
     razmak: ['razmak', 'ri-razmak'], levo: ['levo', 'ri-levo'], linkovi: ['istaknuti-linkovi', 'ri-linkovi'],
     mirno: ['mirno', 'ri-mirno'], kursor: ['veliki-kursor', 'ri-kursor'],
     lenjir: ['lenjir-ukljucen', 'ri-lenjir'], slike: ['bez-slika', 'ri-slike'], citanje: ['rezim-citanja', 'ri-citanje'],
-    citljiv: ['citljiv-font', 'ri-citljiv'], mete: ['velike-mete', 'ri-mete']
+    citljiv: ['citljiv-font', 'ri-citljiv'], mete: ['velike-mete', 'ri-mete'],
+    naglas: ['naglas', 'ri-naglas'], maska: ['maska-ukljucena', 'ri-maska'], pojmovi: ['pojmovi-otvoreni', 'ri-pojmovi']
   };
   var VIDOVI = ['sivo', 'prigusene', 'tople', 'jace', 'crveno-zelena', 'plavo-zuta'];
   var PROFILI = {
@@ -32,7 +33,8 @@
     html.classList.toggle(OPCIJE[ime][0], da);
     oznaci('[data-opcija="' + ime + '"]', da);
     if(pamti) sacuvaj(OPCIJE[ime][1], da ? '1' : '0');
-    if(ime === 'lenjir') lenjir(da);
+    if(ime === 'lenjir' || ime === 'maska') lenjir(html.classList.contains('lenjir-ukljucen') || html.classList.contains('maska-ukljucena'));
+    if(ime === 'naglas' || ime === 'pojmovi') document.dispatchEvent(new CustomEvent('ri-' + ime));
     if(ime === 'disleksija' || ime === 'citljiv' || ime === 'mete') document.dispatchEvent(new CustomEvent('ri-velicina'));
     if(ime === 'mirno'){
       if(pamti) html.classList.toggle('pokreti', !da);
@@ -45,9 +47,10 @@
     if(prozor) prozor.querySelectorAll('[data-vid]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-vid') === v ? 'true' : 'false'); });
     if(pamti){ if(v) sacuvaj('ri-vid', v); else obrisi('ri-vid'); }
   }
-  function trenutnaVelicina(){ return html.classList.contains('najveci-tekst') ? 2 : html.classList.contains('veci-tekst') ? 1 : 0; }
+  function trenutnaVelicina(){ return html.classList.contains('ogroman-tekst') ? 3 : html.classList.contains('najveci-tekst') ? 2 : html.classList.contains('veci-tekst') ? 1 : 0; }
   function postaviVelicinu(n, pamti){
-    html.classList.toggle('veci-tekst', n === 1); html.classList.toggle('najveci-tekst', n === 2);
+    /* 4. величина (Највећа) задржава и класу najveci-tekst, па важе сва правила за преламање менија и текста */
+    html.classList.toggle('veci-tekst', n === 1); html.classList.toggle('najveci-tekst', n >= 2); html.classList.toggle('ogroman-tekst', n === 3);
     if(prozor) prozor.querySelectorAll('[data-velicina]').forEach(function(b){ b.setAttribute('aria-pressed', +b.getAttribute('data-velicina') === n ? 'true' : 'false'); });
     if(pamti) sacuvaj('ri-velicina', String(n));
     document.dispatchEvent(new CustomEvent('ri-velicina'));
@@ -92,6 +95,8 @@
     if(p.vid) postaviVid(da ? p.vid : '', true);
   }
 
+  /* Читање наглас ради само где прегледач има speechSynthesis; иначе се прекидач не приказује */
+  if(prozor && !('speechSynthesis' in window)){ var nb = prozor.querySelector('[data-opcija="naglas"]'); if(nb) nb.hidden = true; }
   /* Почетно стање (класе је већ поставила скрипта у <head>; овде се усклађују дугмад и лењир) */
   Object.keys(OPCIJE).forEach(function(ime){ postaviOpciju(ime, html.classList.contains(OPCIJE[ime][0]), false); });
   postaviVid(procitaj('ri-vid') || '', false);
@@ -165,6 +170,183 @@
       if(poruka) javi(poruka.textContent);
     }
     osveziProfile();
+  });
+})();
+
+/* --- Читање наглас (панел Приказ, опција „Читање наглас”).
+   Користи само гласове инсталиране на уређају (speechSynthesis, voice.localService): текст се не шаље ни једном сервису.
+   Редослед гласова: српски, па хрватски или босански (ћирилица се тада пресловљава у латиницу); на en.html енглески.
+   Чита главни садржај блок по блок (наслови, пасуси, ставке) и истиче блок који се чита; ако је текст означен, чита само њега. --- */
+(function(){
+  var traka = document.getElementById('citac');
+  var ss = window.speechSynthesis;
+  if(!traka || !ss || !window.SpeechSynthesisUtterance) return;
+  var html = document.documentElement;
+  function procitaj(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function sacuvaj(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+  function T(k){ return traka.getAttribute('data-t-' + k) || ''; }
+  var pusti = traka.querySelector('[data-citac="pusti"]'), stani = traka.querySelector('[data-citac="stani"]');
+  var brzinaB = traka.querySelector('[data-citac="brzina"]'), status = traka.querySelector('.citac-status');
+  var BRZINE = [0.8, 1, 1.25], imena = T('brzine').split('|');
+  var bi = parseInt(procitaj('ri-brzina'), 10); if(!(bi >= 0 && bi < 3)) bi = 1;
+  var en = traka.getAttribute('lang') === 'en', lat = html.lang === 'sr-Latn';
+  var glas = null, hrvatski = false, gotovoGlasovi = false;
+  var red = [], ri = 0, stanje = 'mir', tekuci = null, oznacen = null, izbor = '';
+
+  function izaberiGlas(){
+    var svi = ss.getVoices().filter(function(v){ return v.localService; });
+    function nadji(prefiksi){
+      for(var i = 0; i < prefiksi.length; i++){
+        var p = prefiksi[i], g = svi.filter(function(v){ return (v.lang || '').toLowerCase().replace('_', '-').indexOf(p) === 0; });
+        if(g.length) return g.filter(function(v){ return v.default; })[0] || g[0];
+      }
+      return null;
+    }
+    hrvatski = false;
+    if(en) glas = nadji(['en']);
+    else { glas = nadji(['sr']); if(!glas){ glas = nadji(['hr', 'bs', 'sh']); hrvatski = !!glas; } }
+    if(svi.length) gotovoGlasovi = true;
+    osveziStatus();
+  }
+  function osveziStatus(){
+    if(stanje !== 'mir') return;
+    pusti.disabled = !glas && gotovoGlasovi; traka.classList.toggle('bez-glasa', pusti.disabled);   /* без гласа остаје само порука */
+    status.textContent = glas ? (hrvatski ? T('glas_hr') : T('glas')).replace('{ime}', glas.name) + ' ' + T('spremno')
+                       : gotovoGlasovi ? T('nema') : T('spremno');
+  }
+  /* ћирилица у латиницу, за хрватски или босански глас */
+  var C = 'абвгдђежзијклљмнњопрстћуфхцчџш', L = ['a','b','v','g','d','đ','e','ž','z','i','j','k','l','lj','m','n','nj','o','p','r','s','t','ć','u','f','h','c','č','dž','š'];
+  function uLat(t){
+    return t.replace(/[а-шђјљњћџА-ШЂЈЉЊЋЏ]/g, function(c){
+      var m = c.toLowerCase(), i = C.indexOf(m); if(i < 0) return c;
+      var l = L[i]; return c === m ? l : l.charAt(0).toUpperCase() + l.slice(1);
+    });
+  }
+  var SEL = 'h1,h2,h3,h4,h5,h6,p,li,dt,dd,th,td,figcaption,blockquote,summary';
+  function blokovi(){
+    var main = document.getElementById('sadrzaj'); if(!main) return [];
+    return Array.prototype.filter.call(main.querySelectorAll(SEL), function(el){
+      if(el.closest('nav,[aria-hidden="true"],[hidden],.toc-mobilni,.sr-only,template,.citac')) return false;
+      var gore = el.parentElement && el.parentElement.closest(SEL);
+      if(gore && main.contains(gore)) return false;      /* пасус у ставци листе чита се уз ставку */
+      return el.getClientRects().length > 0;
+    });
+  }
+  function delovi(t){
+    t = t.replace(/\s+/g, ' ').replace(/\s+([.,;:!?)»”])/g, '$1').replace(/([(«„])\s+/g, '$1').trim(); if(!t) return [];
+    if(t.length < 220) return [t];
+    var r = [], d = t.match(/[^.!?;:]+[.!?;:]*\s*/g) || [t], cur = '';
+    d.forEach(function(x){ if((cur + x).length > 220 && cur){ r.push(cur.trim()); cur = ''; } cur += x; });
+    if(cur.trim()) r.push(cur.trim());
+    return r;
+  }
+  /* текст без скривених делова; не innerText, јер он враћа и ВЕЛИКА СЛОВА из CSS-а, која глас чита као скраћенице */
+  function tekstBloka(el){
+    var k = el.cloneNode(true);
+    Array.prototype.forEach.call(k.querySelectorAll('[hidden],[aria-hidden="true"],template,svg,style,script'), function(x){ x.remove(); });
+    Array.prototype.forEach.call(k.querySelectorAll('*'), function(x){ x.appendChild(document.createTextNode(' ')); });
+    return k.textContent;
+  }
+  function napraviRed(){
+    var r = [];
+    if(izbor) delovi(izbor).forEach(function(t){ r.push({ el: null, t: t }); });
+    else blokovi().forEach(function(el){ delovi(tekstBloka(el)).forEach(function(t){ r.push({ el: el, t: t }); }); });
+    return r;
+  }
+  function istakni(el){
+    if(oznacen === el) return;
+    if(oznacen) oznacen.classList.remove('cita-se');
+    oznacen = el;
+    if(!el) return;
+    el.classList.add('cita-se');
+    var r = el.getBoundingClientRect();
+    if(r.top < 80 || r.bottom > window.innerHeight - traka.offsetHeight - 24)
+      el.scrollIntoView({ block: 'center', behavior: html.classList.contains('mirno') ? 'auto' : 'smooth' });
+  }
+  function dugmad(){
+    traka.classList.toggle('cita', stanje === 'cita');
+    pusti.querySelector('span').textContent = stanje === 'cita' ? T('pauza') : stanje === 'pauza' ? T('nastavi') : T('slusaj');
+    stani.disabled = stanje === 'mir';
+  }
+  function govori(){
+    if(ri >= red.length){ zaustavi(); status.textContent = T('kraj'); return; }
+    var s = red[ri]; istakni(s.el);
+    var u = new SpeechSynthesisUtterance(hrvatski && !lat ? uLat(s.t) : s.t);
+    u.voice = glas; u.lang = glas.lang; u.rate = BRZINE[bi];
+    u.onend = function(){ if(u !== tekuci || stanje !== 'cita') return; ri++; govori(); };
+    u.onerror = function(e){ if(u !== tekuci || e.error === 'interrupted' || e.error === 'canceled') return; zaustavi(); };
+    tekuci = u; ss.speak(u);
+  }
+  function zaustavi(){
+    stanje = 'mir'; tekuci = null; ss.cancel(); istakni(null); ri = 0; red = []; dugmad(); osveziStatus();
+  }
+  /* означени текст се памти пре клика, јер га додир на телефону понекад поништи */
+  function zapamtiIzbor(){
+    var s = window.getSelection && window.getSelection(), t = s ? String(s).trim() : '';
+    izbor = t.length > 1 && !(s.anchorNode && traka.contains(s.anchorNode)) ? t : '';
+  }
+  pusti.addEventListener('pointerdown', zapamtiIzbor);
+  pusti.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' ') zapamtiIzbor(); });
+  pusti.addEventListener('click', function(){
+    if(!glas) return;
+    if(stanje === 'cita'){ stanje = 'pauza'; tekuci = null; ss.cancel(); dugmad(); return; }   /* пауза: настави од почетка истог блока */
+    if(stanje === 'mir'){ ss.cancel(); red = napraviRed(); ri = 0; izbor = ''; if(!red.length) return; }
+    stanje = 'cita'; dugmad(); status.textContent = ''; govori();
+  });
+  stani.addEventListener('click', function(){ zaustavi(); pusti.focus(); });
+  function prikaziBrzinu(){ brzinaB.querySelector('span').textContent = imena[bi] || ''; }
+  brzinaB.addEventListener('click', function(){
+    bi = (bi + 1) % 3; sacuvaj('ri-brzina', String(bi)); prikaziBrzinu();
+    if(stanje === 'cita'){ tekuci = null; ss.cancel(); govori(); }
+  });
+  traka.querySelector('[data-citac="zatvori"]').addEventListener('click', function(){
+    var p = document.querySelector('#prikaz-prozor [data-opcija="naglas"]'); if(p) p.click();
+    var g = document.getElementById('sadrzaj'); if(g) g.focus();
+  });
+  function prikazi(){
+    var da = html.classList.contains('naglas');
+    if(!da && stanje !== 'mir') zaustavi();
+    traka.hidden = !da;
+    if(da) izaberiGlas();
+  }
+  prikaziBrzinu(); izaberiGlas();
+  if(ss.addEventListener) ss.addEventListener('voiceschanged', izaberiGlas); else ss.onvoiceschanged = izaberiGlas;
+  setTimeout(function(){ gotovoGlasovi = true; osveziStatus(); }, 1500);   /* неки прегледачи не јаве voiceschanged кад гласова нема */
+  prikazi(); document.addEventListener('ri-naglas', prikazi);
+  window.addEventListener('pagehide', function(){ ss.cancel(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && stanje === 'cita' && !document.querySelector('dialog[open]')) pusti.click(); });
+})();
+
+/* --- Речник појмова (recnik.py): линк на појам отвара објашњење одмах испод речи (без JavaScript-а води на речник).
+   Опција „Објашњења појмова” у панелу Приказ држи сва објашњења отворена. --- */
+(function(){
+  var linkovi = document.querySelectorAll('a.pojam[data-pojam]');
+  if(!linkovi.length) return;
+  var html = document.documentElement, parovi = [];
+  function postavi(b, o, da){ b.setAttribute('aria-expanded', da ? 'true' : 'false'); o.hidden = !da; }
+  /* линк остаје линк у реду текста (WCAG 2.5.8 изузетак за мете у реченици), уз role="button" и aria-expanded */
+  Array.prototype.forEach.call(linkovi, function(a){
+    var id = a.getAttribute('data-pojam'), t = document.getElementById('pojam-' + id);
+    if(!t || !t.content) return;
+    var o = document.createElement('div');
+    o.className = 'pojam-objasnjenje'; o.id = 'po-' + id; o.appendChild(t.content.cloneNode(true));
+    a.setAttribute('role', 'button'); a.setAttribute('aria-controls', o.id);
+    /* објашњење иде после целог пасуса (или на крај ставке листе, ћелије), да не прекида реченицу */
+    var blok = a.closest('p,li,dd,td,th,blockquote,figcaption') || a.parentNode, posle = blok.tagName === 'P';
+    var sused = blok;
+    while(posle && sused.nextSibling && sused.nextSibling.classList && sused.nextSibling.classList.contains('pojam-objasnjenje')) sused = sused.nextSibling;
+    if(posle) blok.parentNode.insertBefore(o, sused.nextSibling); else blok.appendChild(o);
+    postavi(a, o, false);
+    a.addEventListener('click', function(e){ e.preventDefault(); postavi(a, o, a.getAttribute('aria-expanded') !== 'true'); });
+    a.addEventListener('keydown', function(e){ if(e.key === ' '){ e.preventDefault(); a.click(); } });
+    parovi.push([a, o]);
+  });
+  function svi(){ var da = html.classList.contains('pojmovi-otvoreni'); parovi.forEach(function(p){ postavi(p[0], p[1], da); }); }
+  svi(); document.addEventListener('ri-pojmovi', svi);
+  document.addEventListener('keydown', function(e){
+    if(e.key !== 'Escape' || document.querySelector('dialog[open]')) return;
+    var f = document.activeElement, p = parovi.filter(function(x){ return x[0] === f || x[1].contains(f); })[0];
+    if(p && p[0].getAttribute('aria-expanded') === 'true'){ postavi(p[0], p[1], false); p[0].focus(); }
   });
 })();
 

@@ -897,6 +897,26 @@ content:
       - { name: napomene, label: Трудноћа и друге напомене, component: bogat-tekst }
       - { name: alims, label: 'Линк на АЛИМС (сажетак карактеристика лека)', type: string }
 
+  - name: recnik
+    label: Речник појмова
+    type: file
+    path: src/podaci/recnik.json
+    format: json
+    fields:
+      - { name: naslov, label: Наслов странице, type: string, required: true }
+      - { name: uvod, label: Увод, type: text }
+      - name: pojmovi
+        label: Појмови
+        type: object
+        list: true
+        fields:
+          - { name: id, label: 'Сидро (латиница, без размака, нпр. ultrazvuk)', type: string, required: true }
+          - { name: pojam, label: Појам (како се приказује у речнику), type: string, required: true }
+          - { name: oblici, label: 'Облици у тексту (одвојени зарезом; * замењује наставак, нпр. ултразвук*)', type: string }
+          - { name: objasnjenje, label: Објашњење (једноставним језиком), type: text, required: true }
+          - { name: vise, label: 'Линк за опширније (нпр. biolosko-lecenje.html)', type: string }
+          - { name: provereno, label: 'Прегледао лекар Института (без овога пише „Нацрт”)', type: boolean }
+
   - name: podesavanja
     label: Подешавања
     type: group

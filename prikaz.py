@@ -3,7 +3,7 @@
 Опције: брзи избор (Слабији вид, Дислексија, Мигрена, Ограничена покретљивост руку, Старије особе), величина текста,
 фонт за дислексију, читљив фонт (Andika, има ћирилицу), већи размак, поравнање лево, тамни режим, висок контраст,
 истакнути линкови, режими вида (филтери боја), смањи покрете, већи курсор, већа дугмад и линкови, режим читања,
-лењир, сакриј слике, „Врати подразумевано” и пријава проблема.
+лењир, маска за читање, читање наглас, објашњења појмова, сакриј слике, „Врати подразумевано” и пријава проблема.
 
 Опције су класе на <html>; избор се памти у localStorage прегледача (кључеви ri-*), не шаље се никоме.
 Ћирилица је основа, латиница се прави сама (build.py, strana_latinicom), енглески текст је у PREVOD_EN.
@@ -15,10 +15,11 @@ GLAVA_SKRIPTA = (
     "(function(){var d=document.documentElement,c=d.classList;c.add('js');try{"
     "var g=function(k){return localStorage.getItem(k)},t=g('ri-tema'),v=g('ri-velicina');"
     "if(t==='tamna')d.setAttribute('data-theme','dark');else if(t==='svetla')d.setAttribute('data-theme','light');"
-    "if(v==='1')c.add('veci-tekst');if(v==='2')c.add('najveci-tekst');"
+    "if(v==='1')c.add('veci-tekst');if(v==='2'||v==='3')c.add('najveci-tekst');if(v==='3')c.add('ogroman-tekst');"
     "var o={'ri-disleksija':'disleksija','ri-kontrast':'visok-kontrast','ri-razmak':'razmak','ri-levo':'levo',"
     "'ri-linkovi':'istaknuti-linkovi','ri-mirno':'mirno','ri-kursor':'veliki-kursor','ri-lenjir':'lenjir-ukljucen',"
-    "'ri-slike':'bez-slika','ri-citanje':'rezim-citanja','ri-citljiv':'citljiv-font','ri-mete':'velike-mete'};for(var k in o)if(g(k)==='1')c.add(o[k]);"
+    "'ri-slike':'bez-slika','ri-citanje':'rezim-citanja','ri-citljiv':'citljiv-font','ri-mete':'velike-mete',"
+    "'ri-naglas':'naglas','ri-maska':'maska-ukljucena','ri-pojmovi':'pojmovi-otvoreni'};for(var k in o)if(g(k)==='1')c.add(o[k]);"
     "var w=g('ri-vid');if(w&&/^[a-z-]+$/.test(w))c.add('vid-'+w);"
     "var m=g('ri-mirno');if(m==='0')c.add('pokreti');"
     "else if(m===null&&window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('mirno')"
@@ -56,13 +57,13 @@ SVG_FILTERI = ('<svg class="vid-filteri" aria-hidden="true" focusable="false" wi
 T_CIR = {
     "naslov": "Приказ и приступачност", "zatvori": "Затвори подешавања приказа", "dugme_kratko": "Приказ",
     "g_profili": "Брзи избор", "profili_opis": "Један клик укључи више опција одједном. Сваку можете после променити и сами.",
-    "p_vid": ("Слабији вид", "Највећи текст, висок контраст, истакнути линкови, већи курсор", "Укључен је брзи избор Слабији вид."),
+    "p_vid": ("Слабији вид", "Много већи текст, висок контраст, истакнути линкови, већи курсор", "Укључен је брзи избор Слабији вид."),
     "p_disleksija": ("Дислексија", "Фонт за дислексију, већи размак, поравнање лево, лењир", "Укључен је брзи избор Дислексија."),
     "p_migrena": ("Мигрена и вртоглавица", "Без покрета, пригушене боје, без слика", "Укључен је брзи избор Мигрена и вртоглавица."),
     "p_ruke": ("Ограничена покретљивост руку", "Већа дугмад и линкови, већи курсор и јачи фокус, без покрета", "Укључен је брзи избор Ограничена покретљивост руку."),
     "p_stariji": ("Старије особе", "Већи текст, читљив фонт, већи размак, истакнути линкови, већи курсор", "Укључен је брзи избор Старије особе."),
     "profil_iskljucen": "Брзи избор је искључен.",
-    "g_tekst": "Текст", "velicina": "Величина текста", "v0": "Обична", "v1": "Већа", "v2": "Највећа",
+    "g_tekst": "Текст", "velicina": "Величина текста", "v0": "Обична", "v1": "Већа", "v2": "Много већа", "v3": "Највећа",
     "disleksija": "Фонт за дислексију", "disleksija_napomena": "Фонт има само латинична слова; ћирилица остаје у обичном фонту",
     "citljiv": ("Читљив фонт", "Јаснија слова, лако се разликују I, l и 1 (ћирилица и латиница)"),
     "razmak": ("Већи размак", "Више простора између редова, речи и слова"),
@@ -86,6 +87,9 @@ T_CIR = {
     "citanje": ("Режим читања", "Сакрива мени и бочну колону, па остаје само текст"),
     "lenjir": ("Лењир за читање", "Светла трака прати миш или прст и истиче ред који читате"),
     "slike": ("Сакриј слике", "Мирнија страница и мање података на телефону"),
+    "naglas": ("Читање наглас", "Уређај чита страницу или означени текст; ништа се не шаље на интернет"),
+    "maska": ("Маска за читање", "Затамњује страницу осим неколико редова око миша или прста"),
+    "pojmovi": ("Објашњења појмова", "Објашњења медицинских речи стално отворена у тексту"),
     "vrati": "Врати подразумевано", "vraceno": "Приказ је враћен на подразумевани.",
     "prijava": "Нешто не могу да прочитам или користим", "izlaz_citanja": "Изађи из режима читања",
     "izjava": "Изјава о приступачности",
@@ -94,13 +98,13 @@ T_CIR = {
 T_EN = {
     "naslov": "Display and accessibility", "zatvori": "Close display settings", "dugme_kratko": "Display",
     "g_profili": "Quick presets", "profili_opis": "One click turns on several options at once. You can still change each of them yourself.",
-    "p_vid": ("Low vision", "Largest text, high contrast, highlighted links, larger cursor", "Low vision preset is on."),
+    "p_vid": ("Low vision", "Much larger text, high contrast, highlighted links, larger cursor", "Low vision preset is on."),
     "p_disleksija": ("Dyslexia", "Dyslexia font, wider spacing, left alignment, reading ruler", "Dyslexia preset is on."),
     "p_migrena": ("Migraine and vertigo", "No motion, muted colours, no images", "Migraine and vertigo preset is on."),
     "p_ruke": ("Limited hand mobility", "Larger buttons and links, larger cursor and stronger focus, no motion", "Limited hand mobility preset is on."),
     "p_stariji": ("Older adults", "Larger text, readable font, wider spacing, highlighted links, larger cursor", "Older adults preset is on."),
     "profil_iskljucen": "Preset is off.",
-    "g_tekst": "Text", "velicina": "Text size", "v0": "Normal", "v1": "Larger", "v2": "Largest",
+    "g_tekst": "Text", "velicina": "Text size", "v0": "Normal", "v1": "Larger", "v2": "Much larger", "v3": "Largest",
     "disleksija": "Dyslexia font", "disleksija_napomena": "",
     "citljiv": ("Readable font", "Clearer letters, easy to tell I, l and 1 apart"),
     "razmak": ("Wider spacing", "More space between lines, words and letters"),
@@ -124,6 +128,9 @@ T_EN = {
     "citanje": ("Reading mode", "Hides the menu and side column so only the text remains"),
     "lenjir": ("Reading ruler", "A bright band follows the mouse or finger and highlights the line you read"),
     "slike": ("Hide images", "A calmer page and less data on your phone"),
+    "naglas": ("Read aloud", "Your device reads the page or selected text; nothing is sent online"),
+    "maska": ("Reading mask", "Darkens the page except a few lines around the mouse or finger"),
+    "pojmovi": ("Term explanations", "Explanations of medical words always open in the text"),
     "vrati": "Reset to default", "vraceno": "Display has been reset to default.",
     "prijava": "I cannot read or use something", "izlaz_citanja": "Exit reading mode",
     "izjava": "Accessibility statement",
@@ -173,6 +180,7 @@ def prozor(en=False, email="", izjava="pristupacnost.html"):
           <button type="button" data-velicina="0" aria-pressed="true"><span class="pr-a" aria-hidden="true" data-notr>A</span><span class="pr-a-ime">{t["v0"]}</span></button>
           <button type="button" data-velicina="1" aria-pressed="false"><span class="pr-a pr-a1" aria-hidden="true" data-notr>A+</span><span class="pr-a-ime">{t["v1"]}</span></button>
           <button type="button" data-velicina="2" aria-pressed="false"><span class="pr-a pr-a2" aria-hidden="true" data-notr>A++</span><span class="pr-a-ime">{t["v2"]}</span></button>
+          <button type="button" data-velicina="3" aria-pressed="false"><span class="pr-a pr-a3" aria-hidden="true" data-notr>A+++</span><span class="pr-a-ime">{t["v3"]}</span></button>
         </div>
         {_prekidac("disleksija", t["disleksija"], dis_opis)}
         {_prekidac("citljiv", t["citljiv"][0], t["citljiv"][1] + '<span class="citljiv-primer" aria-hidden="true" data-notr>Аа Бб Ђђ · Il1 · Šš Đđ</span>')}
@@ -198,8 +206,11 @@ def prozor(en=False, email="", izjava="pristupacnost.html"):
       </section>
       <section class="pr-grupa" aria-labelledby="pr-g-citanje">
         <h3 id="pr-g-citanje">{t["g_citanje"]}</h3>
+        {_prekidac("naglas", *t["naglas"])}
         {_prekidac("citanje", *t["citanje"])}
         {_prekidac("lenjir", *t["lenjir"])}
+        {_prekidac("maska", *t["maska"])}
+        {"" if en else _prekidac("pojmovi", *t["pojmovi"])}
         {_prekidac("slike", *t["slike"])}
       </section>
     </div>
@@ -227,3 +238,44 @@ def izlaz_citanja(en=False):
     t = T_EN if en else T_CIR
     jezik = ' lang="en"' if en else ""
     return f'<button type="button" class="btn btn-default izlaz-citanja" data-citanje-izlaz{jezik}>{t["izlaz_citanja"]}</button>'
+
+
+# Читање наглас: трака при дну екрана, видљива кад је у панелу укључено „Читање наглас” (static/js/site.js).
+# Користи само гласове инсталиране на уређају (speechSynthesis, localService), без спољних сервиса.
+CITAC_CIR = {
+    "oznaka": "Читање наглас", "slusaj": "Слушај", "pauza": "Пауза", "nastavi": "Настави", "stani": "Стани",
+    "brzina": "Брзина", "brzine": "спора|обична|бржа", "iskljuci": "Искључи читање наглас",
+    "spremno": "Притисните „Слушај” за читање странице. Ако прво означите део текста, чита се само тај део.",
+    "glas": "Глас: {ime} (на вашем уређају).",
+    "glas_hr": "Глас: {ime}, хрватски (на вашем уређају); српски глас није инсталиран.",
+    "nema": ("На овом уређају нема гласа за српски или хрватски. Глас можете бесплатно додати у подешавањима: "
+             "Android: Google претварање текста у говор, српски; iPhone и Mac: Приступачност, Изговорени садржај, Гласови, хрватски; "
+             "Windows: Време и језик, Говор, хрватски."),
+    "kraj": "Читање је завршено.",
+}
+CITAC_EN = {
+    "oznaka": "Read aloud", "slusaj": "Listen", "pauza": "Pause", "nastavi": "Resume", "stani": "Stop",
+    "brzina": "Speed", "brzine": "slow|normal|fast", "iskljuci": "Turn off read aloud",
+    "spremno": "Press “Listen” to hear the page. If you select some text first, only that part is read.",
+    "glas": "Voice: {ime} (on your device).", "glas_hr": "Voice: {ime} (on your device).",
+    "nema": "There is no English voice on this device. You can add one in your system's speech or accessibility settings.",
+    "kraj": "Finished reading.",
+}
+
+_IKONA_PUSTI = ('<svg class="icon citac-i-pusti" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M4.5 2.75v10.5L13 8z" fill="currentColor"/></svg>'
+                '<svg class="icon citac-i-pauza" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M4 2.75h2.75v10.5H4zM9.25 2.75H12v10.5H9.25z" fill="currentColor"/></svg>')
+_IKONA_STANI = '<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><rect x="3.5" y="3.5" width="9" height="9" rx="1" fill="currentColor"/></svg>'
+
+
+def citac(en=False):
+    t = CITAC_EN if en else CITAC_CIR
+    jezik = ' lang="en"' if en else ""
+    podaci = " ".join(f'data-t-{k}="{v}"' for k, v in t.items() if k in ("pauza", "nastavi", "slusaj", "glas", "glas_hr", "nema", "kraj", "spremno", "brzine"))
+    return (f'<section class="citac" id="citac" aria-label="{t["oznaka"]}" hidden{jezik} {podaci}>'
+            f'<div class="citac-dugmad">'
+            f'<button type="button" class="btn btn-confirm citac-pusti" data-citac="pusti">{_IKONA_PUSTI}<span>{t["slusaj"]}</span></button>'
+            f'<button type="button" class="btn btn-default" data-citac="stani" disabled>{_IKONA_STANI}<span>{t["stani"]}</span></button>'
+            f'<button type="button" class="btn btn-default citac-brzina" data-citac="brzina">{t["brzina"]}: <span>{t["brzine"].split("|")[1]}</span></button>'
+            f'<button type="button" class="btn btn-default citac-zatvori" data-citac="zatvori" aria-label="{t["iskljuci"]}">'
+            '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>'
+            f'</div><p class="citac-status" role="status">{t["spremno"]}</p></section>')
