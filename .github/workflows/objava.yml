@@ -60,7 +60,7 @@ jobs:
           npx playwright install --with-deps chromium
 
       - name: Провера (линкови, наслови, приступачност)
-        run: python3 alati/provera.py --axe
+        run: python3 alati/provera.py --axe --tastatura
 
       - name: Објава на Cloudflare
         if: ${{ github.event_name != 'pull_request' && vars.OBJAVA_UKLJUCENA == 'da' && github.ref_name == 'main' }}

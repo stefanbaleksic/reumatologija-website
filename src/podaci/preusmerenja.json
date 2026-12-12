@@ -2,6 +2,14 @@
   "_opis": "Старе адресе WordPress сајта (reumatologija.org.rs) → нове странице. build.py од овога прави dist/_redirects. Списак старих страница: /wp-json/wp/v2/pages, 8. децембар 2026.",
   "sablon": [
     {
+      "stara": "/wp-sitemap.xml",
+      "nova": "/sitemap.xml"
+    },
+    {
+      "stara": "/sitemap_index.xml",
+      "nova": "/sitemap.xml"
+    },
+    {
       "stara": "/wp-content/uploads/*",
       "nova": "/dokumenti/arhiva/:splat"
     },
@@ -114,6 +122,8 @@
     "biological-agents": "en",
     "seminar-med-technicians": "en",
     "seminars-doctor": "en",
-    "monograph": "en"
+    "monograph": "en",
+    "2019-година-javne-nabavke-male-vrednosti-2": "arhiva-nabavke-male-vrednosti",
+    "organizational-structure": "en"
   }
 }

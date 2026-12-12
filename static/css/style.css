@@ -47,7 +47,7 @@
   --radius-base:.25rem; --radius-lg:.5rem;
 
   /* Type: GitLab Sans је изведен из Inter-а, GitLab Mono из JetBrains Mono */
-  --font-sans:"GitLab Sans","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",Ubuntu,sans-serif;
+  --font-sans:"GitLab Sans","Inter","Inter Fallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",Ubuntu,sans-serif;
   --font-mono:"GitLab Mono","JetBrains Mono","Menlo","DejaVu Sans Mono",Consolas,monospace;
   --fs-xs:.75rem; --fs-sm:.875rem; --fs-base:1rem; --fs-lg:1.125rem; --fs-xl:1.25rem; --fs-2xl:1.5rem; --fs-3xl:2rem; --fs-4xl:2.5rem;
   --content:72rem;
@@ -122,6 +122,8 @@ a:hover{color:var(--text-link-hover)}
 /* Header */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg-default)}
 .site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg-default);border-bottom:1px solid var(--border-default)}
+/* елемент на који стигне Tab не сме да заврши испод лепљивог заглавља (WCAG 2.4.11) */
+:is(a[href],button,input,select,textarea,summary,[tabindex]){scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6rem)}
 .site-header .wrap{display:flex;align-items:center;gap:var(--sp-5);min-height:4.5rem}
 .brand{display:flex;align-items:center;gap:var(--sp-3);text-decoration:none;color:var(--text-strong);margin-right:auto}
 .brand svg{width:3rem;height:auto;flex:none}
@@ -332,7 +334,9 @@ section.block + section.block{border-top:1px solid var(--border-default)}
 .checklist li::before{content:"";position:absolute;left:var(--sp-4);top:calc(var(--sp-3) + .2rem);width:1rem;height:1rem;border:2px solid var(--border-strong);border-radius:3px;background:var(--bg-default)}
 .legal{margin:0;padding-left:1.25rem;display:flex;flex-direction:column;gap:var(--sp-2);font-size:var(--fs-sm);color:var(--text-subtle);max-width:70ch}
 .signature{font-size:var(--fs-sm);color:var(--text-subtle);font-style:italic}
-.doc-side{display:flex;flex-direction:column;gap:var(--sp-4);align-self:start;position:sticky;top:calc(env(safe-area-inset-top,0px) + 6rem)}
+.doc-side{display:flex;flex-direction:column;gap:var(--sp-4);align-self:start;position:sticky;top:calc(env(safe-area-inset-top,0px) + 6rem);
+  /* виша од екрана: сопствени скрол, да се и доњи линкови (телефони, „Садржај”) виде мишем и тастатуром */
+  max-height:calc(100dvh - env(safe-area-inset-top,0px) - 7rem);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:3px;margin:-3px}
 .side-card{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-5);border:1px solid var(--border-default);border-radius:var(--radius-lg);background:var(--bg-subtle);font-size:var(--fs-sm)}
 .side-card h2{font-size:var(--fs-base)}
 .side-card p{color:var(--text-subtle)}
@@ -380,7 +384,7 @@ section.block + section.block{border-top:1px solid var(--border-default)}
 .mini-check{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}
 .mini-check li{display:flex;gap:var(--sp-2)}
 .mini-check li::before{content:"";flex:none;width:.5rem;height:.5rem;margin-top:.45rem;border-radius:50%;background:var(--brand-red)}
-@media (max-width:960px){.page-head-grid{grid-template-columns:minmax(0,1fr)}.doc-layout{grid-template-columns:minmax(0,1fr)}.doc-side{position:static}.who{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:960px){.page-head-grid{grid-template-columns:minmax(0,1fr)}.doc-layout{grid-template-columns:minmax(0,1fr)}.doc-side{position:static;max-height:none;overflow:visible}.who{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.case{padding:var(--sp-4)}.page-head .wrap{padding-block:var(--sp-5) var(--sp-6)}}
 
 
@@ -680,6 +684,8 @@ a.mono,.mono a,.nobr{white-space:nowrap}
   .donja-traka{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:var(--sp-2);position:fixed;left:0;right:0;bottom:0;z-index:30;padding:var(--sp-2) max(16px,env(safe-area-inset-right,0px)) calc(var(--sp-2) + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:var(--bg-default);border-top:1px solid var(--border-default);box-shadow:0 -2px 8px rgba(5,5,6,.08)}
   .donja-traka .btn{min-height:2.75rem}
   body{padding-bottom:calc(3.75rem + env(safe-area-inset-bottom,0px))}
+  /* фокус тастатуром (Tab) не сме да заврши испод доње траке (WCAG 2.4.11) */
+  html{scroll-padding-bottom:calc(4.75rem + env(safe-area-inset-bottom,0px))}
 }
 @media print{.donja-traka,.toc-mobilni{display:none!important}}
 

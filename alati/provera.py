@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Провера сајта пре објаве (покреће се после python3 build.py).
 
-  python3 alati/provera.py          мртви унутрашњи линкови и сидра, наслови, alt текст, llms.txt и ARD манифест
+  python3 alati/provera.py          мртви унутрашњи линкови и сидра, наслови, alt текст, llms.txt и ARD манифест,
+                                    301 за сваку страницу старог сајта
   python3 alati/provera.py --axe    + провера приступачности (axe-core) у светлој и тамној теми, на рачунару и телефону
+  python3 alati/provera.py --tastatura  + рад тастатуром: Tab стиже до свега, фокус се види и није покривен,
+                                         „Пређи на садржај”, мени, падајући подменији и панел „Приказ” (Esc)
 
-За --axe једном у фолдеру alati/: npm install axe-core@4.10.2 playwright@1.49.1 && npx playwright install chromium
+За --axe и --tastatura једном у фолдеру alati/: npm install axe-core@4.10.2 playwright@1.49.1 && npx playwright install chromium
 Враћа грешку (излазни код 1) ако нешто није у реду, па се ништа не објављује.
 """
 import html.parser
@@ -127,6 +130,160 @@ def proveri_axe(strane):
     return json.loads(r.stdout.strip().splitlines()[-1])
 
 
+TASTATURA_SKRIPTA = r"""
+const {chromium} = require('playwright');
+(async () => {
+  const [dist, strane] = [process.argv[2], JSON.parse(process.argv[3])];
+  const b = await chromium.launch();
+  const out = [];
+  const opis = h => h.replace(/\s+/g, ' ').slice(0, 70);
+  for (const s of strane) for (const [w, h] of [[1280, 900], [390, 844]]) {
+    const gde = `${s} (${w}px)`;
+    const p = await b.newPage({viewport: {width: w, height: h}, reducedMotion: 'reduce'});
+    await p.goto('file://' + dist + '/' + s);
+    await p.waitForTimeout(150);
+    /* шта би тастатура требало да достигне: видљиви линкови, дугмад и поља; изглед сваког пре фокуса */
+    const ocekivano = await p.evaluate(() => {
+      const sel = 'a[href], button:not([disabled]), input:not([disabled]):not([type=hidden]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
+      const stil = el => { const c = getComputedStyle(el); return [c.outlineStyle, c.outlineWidth, c.outlineColor, c.boxShadow, c.backgroundColor, c.borderColor, c.textDecorationLine, c.color].join('|'); };
+      let i = 0;
+      return [...document.querySelectorAll(sel)].filter(el => {
+        if (el.tabIndex < 0 || el.closest('[inert], dialog:not([open]), [hidden]')) return false;
+        const d = el.closest('details:not([open])'); if (d && el.parentElement !== d) return false;   // у затвореном <details> (подножје на телефону)
+        const r = el.getBoundingClientRect(), c = getComputedStyle(el);
+        return r.width > 0 && r.height > 0 && c.visibility !== 'hidden';
+      }).map(el => { el.dataset.kt = ++i; el.dataset.ktStil = stil(el); return {i, opis: (el.tagName + ' ' + (el.getAttribute('aria-label') || el.textContent || el.name || '')).trim()}; });
+    });
+    const posecene = new Set();
+    let prvi = null;
+    for (let k = 0; k < ocekivano.length + 15; k++) {
+      await p.keyboard.press('Tab');
+      const f = await p.evaluate(() => {
+        const el = document.activeElement;
+        if (!el || el === document.body) return {telo: true};
+        const r = el.getBoundingClientRect(), c = getComputedStyle(el);
+        const stil = [c.outlineStyle, c.outlineWidth, c.outlineColor, c.boxShadow, c.backgroundColor, c.borderColor, c.textDecorationLine, c.color].join('|');
+        const vidljiv = c.outlineStyle !== 'none' && parseFloat(c.outlineWidth) > 0 || c.boxShadow !== 'none' || (el.dataset.ktStil && el.dataset.ktStil !== stil);
+        /* да ли је средина елемента покривена нечим другим (лепљиво заглавље, банер) */
+        let pokriven = false;
+        if (r.height > 0 && r.top >= 0 && r.bottom <= innerHeight) {
+          const t = document.elementFromPoint(Math.min(Math.max(r.left + r.width / 2, 0), innerWidth - 1), r.top + r.height / 2);
+          pokriven = !!t && !el.contains(t) && !t.contains(el) && !(el.labels && [...el.labels].some(l => l.contains(t)));
+        }
+        return {kt: el.dataset.kt || null, opis: (el.tagName + ' ' + (el.getAttribute('aria-label') || el.textContent || '')).trim(),
+                skip: el.classList.contains('skip'), velicina: r.width > 0 && r.height > 0, vidljiv, pokriven,
+                vanEkrana: r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth};
+      });
+      if (k === 0 && !f.skip) out.push(`${gde}: први Tab није „Пређи на садржај” (${opis(f.opis || 'body')})`);
+      if (f.telo) { if (k > 0) break; else continue; }
+      const kljuc = f.kt || f.opis;
+      if (prvi === null) prvi = kljuc; else if (kljuc === prvi) break;   // фокус се вратио на почетак: прошли смо целу страницу
+      if (posecene.has(kljuc)) continue;
+      posecene.add(kljuc);
+      if (!f.velicina || f.vanEkrana) out.push(`${gde}: фокус је на елементу који се не види (${opis(f.opis)})`);
+      else if (!f.vidljiv) out.push(`${gde}: не види се где је фокус (${opis(f.opis)})`);
+      else if (f.pokriven) out.push(`${gde}: фокусирани елемент је покривен (${opis(f.opis)})`);
+    }
+    for (const o of ocekivano) if (!posecene.has(String(o.i))) out.push(`${gde}: Tab не стиже до ${opis(o.opis)}`);
+
+    /* „Пређи на садржај”: Enter премешта фокус у <main> */
+    await p.goto('file://' + dist + '/' + s); await p.waitForTimeout(100);
+    await p.keyboard.press('Tab'); await p.keyboard.press('Enter');
+    if (!await p.evaluate(() => { const m = document.getElementById('sadrzaj'); return !!m && m.contains(document.activeElement); }))
+      out.push(`${gde}: „Пређи на садржај” не помера фокус на садржај`);
+
+    if (w > 900) {
+      /* падајући подменији: Enter отвара, Tab улази у подмени, Esc затвара и враћа фокус на дугме */
+      const n = await p.locator('#glavna-navigacija button[aria-controls]').count();
+      for (let i = 0; i < n; i++) {
+        const d = p.locator('#glavna-navigacija button[aria-controls]').nth(i);
+        if (!await d.isVisible()) continue;
+        await d.focus(); await p.keyboard.press('Enter');
+        const id = await d.getAttribute('aria-controls');
+        if (await d.getAttribute('aria-expanded') !== 'true' || !await p.locator('#' + id).isVisible()) { out.push(`${gde}: Enter не отвара подмени ${id}`); continue; }
+        await p.keyboard.press('Tab');
+        if (!await p.evaluate(id => document.getElementById(id).contains(document.activeElement), id)) out.push(`${gde}: Tab после отварања не улази у подмени ${id}`);
+        await p.keyboard.press('Escape');
+        if (await d.getAttribute('aria-expanded') !== 'false' || await p.locator('#' + id).isVisible()) out.push(`${gde}: Esc не затвара подмени ${id}`);
+        if (!await p.evaluate(id => document.activeElement === document.querySelector(`[aria-controls="${id}"]`), id)) out.push(`${gde}: после Esc фокус није на дугмету подменија ${id}`);
+      }
+    } else {
+      /* мени на телефону: Enter отвара, Esc затвара и враћа фокус на дугме */
+      const t = p.locator('.nav-toggle');
+      if (await t.isVisible()) {
+        await t.focus(); await p.keyboard.press('Enter');
+        if (await t.getAttribute('aria-expanded') !== 'true' || !await p.locator('#glavna-navigacija').isVisible()) out.push(`${gde}: Enter не отвара мени`);
+        else {
+          await p.keyboard.press('Escape');
+          if (await t.getAttribute('aria-expanded') !== 'false') out.push(`${gde}: Esc не затвара мени`);
+          if (!await p.evaluate(() => document.activeElement === document.querySelector('.nav-toggle'))) out.push(`${gde}: после Esc фокус није на дугмету „Мени”`);
+        }
+      }
+    }
+
+    /* панел „Приказ”: отвара се тастатуром, фокус остаје у прозору, Esc га затвара и враћа фокус */
+    const dugme = p.locator('.prikaz-dugme-podnozje');
+    if (await dugme.count() && await dugme.isVisible()) {
+      await dugme.focus(); await p.keyboard.press('Enter'); await p.waitForTimeout(100);
+      if (!await p.evaluate(() => document.getElementById('prikaz-prozor').open)) out.push(`${gde}: Enter не отвара панел „Приказ”`);
+      else {
+        for (let k = 0; k < 40; k++) await p.keyboard.press('Tab');
+        if (!await p.evaluate(() => document.getElementById('prikaz-prozor').contains(document.activeElement))) out.push(`${gde}: фокус излази из отвореног панела „Приказ”`);
+        await p.keyboard.press('Escape'); await p.waitForTimeout(400);
+        if (await p.evaluate(() => document.getElementById('prikaz-prozor').open)) out.push(`${gde}: Esc не затвара панел „Приказ”`);
+        else if (!await p.evaluate(() => document.activeElement && document.activeElement.classList.contains('prikaz-dugme-podnozje'))) out.push(`${gde}: после затварања панела фокус се не враћа на дугме`);
+      }
+    }
+    await p.close();
+  }
+  await b.close();
+  console.log(JSON.stringify(out));
+})();
+"""
+
+
+def proveri_tastaturu(strane):
+    alati = os.path.dirname(os.path.abspath(__file__))
+    skripta = os.path.join(alati, ".tastatura-provera.cjs")
+    with open(skripta, "w", encoding="utf-8") as f:
+        f.write(TASTATURA_SKRIPTA)
+    try:
+        r = subprocess.run(["node", skripta, DIST, json.dumps(sorted(strane))], cwd=alati,
+                           capture_output=True, text=True, timeout=1200)
+    finally:
+        os.remove(skripta)
+    if r.returncode != 0:
+        return [f"провера тастатуре се није покренула: {r.stderr.strip()[-400:]}"]
+    return json.loads(r.stdout.strip().splitlines()[-1])
+
+
+def proveri_preusmerenja(strane):
+    """Свака страница старог WordPress сајта (alati/stari-sajt/stranice.json) има 301 на постојећу нову страницу
+    (и сидро, ако га има), а dist/_redirects је у границама Cloudflare-а (2000 сталних и 100 правила са *)."""
+    greske = []
+    with open(os.path.join(KOREN, "src", "podaci", "preusmerenja.json"), encoding="utf-8") as f:
+        mapa = json.load(f)["stranice"]
+    with open(os.path.join(KOREN, "alati", "stari-sajt", "stranice.json"), encoding="utf-8") as f:
+        stare = json.load(f)
+    for s in stare:
+        putanja = urllib.parse.unquote(urllib.parse.urlsplit(s["link"]).path).strip("/")
+        if putanja and putanja not in mapa and urllib.parse.unquote(s["slug"]) not in mapa:
+            greske.append(f"preusmerenja.json: нема нове адресе за стару страницу /{putanja}/")
+    for stara, nova in mapa.items():
+        cilj, _, sidro = nova.partition("#")
+        ime = cilj + ".html"
+        if ime not in strane:
+            greske.append(f"preusmerenja.json: {stara} води на {nova}, а те странице нема")
+        elif sidro and sidro not in strane[ime].idovi:
+            greske.append(f"preusmerenja.json: {stara} води на {nova}, а нема сидра #{sidro}")
+    with open(os.path.join(DIST, "_redirects"), encoding="utf-8") as f:
+        redovi = [r for r in f.read().splitlines() if r.strip() and not r.startswith("#")]
+    dinamicka = sum(1 for r in redovi if "*" in r.split()[0] or ":" in r.split()[0])
+    if len(redovi) - dinamicka > 2000 or dinamicka > 100:
+        greske.append(f"_redirects: {len(redovi) - dinamicka} сталних и {dinamicka} динамичких (Cloudflare прима 2000 и 100)")
+    return greske
+
+
 def proveri_agente():
     """llms.txt и ARD манифест по правилима које проверава Lighthouse (категорија Agentic Browsing)."""
     import re
@@ -171,8 +328,11 @@ def main():
         sys.exit("Прво покрените python3 build.py")
     strane, greske = proveri_linkove()
     greske += proveri_agente()
+    greske += proveri_preusmerenja(strane)
     if "--axe" in sys.argv:
         greske += proveri_axe(strane)
+    if "--tastatura" in sys.argv:
+        greske += proveri_tastaturu(strane)
     for g in greske:
         print("✗", g)
     if greske:
