@@ -339,6 +339,76 @@ components:
                 - { value: pauza, label: Пауза }
                 - { value: sesija, label: 'Председавају (наслов сесије)' }
 
+  b-dogadjaji:
+    label: Стручни скупови (праве се сами из „Календар › Стручни скупови“)
+    fields:
+      - name: prikaz
+        label: Који скупови
+        type: select
+        default: predstoji
+        options:
+          values:
+            - { value: predstoji, label: 'Предстојећи (најближи први)' }
+            - { value: odrzano, label: 'Одржани (најновији први)' }
+      - { name: broj, label: 'Највише одржаних скупова (празно = 10)', type: number }
+      - { name: prazno, label: 'Текст кад нема скупова (може <a href="…">)', type: string }
+
+  b-svetski-dani:
+    label: Светски дани (датум за наредних 12 месеци рачуна се сам)
+    fields:
+      - name: stavke
+        label: Дани
+        type: object
+        list: true
+        fields:
+          - { name: naziv, label: Назив, type: string, required: true }
+          - name: mesec
+            label: Месец
+            type: select
+            required: true
+            options:
+              values:
+                - { value: '1', label: јануар }
+                - { value: '2', label: фебруар }
+                - { value: '3', label: март }
+                - { value: '4', label: април }
+                - { value: '5', label: мај }
+                - { value: '6', label: јун }
+                - { value: '7', label: јул }
+                - { value: '8', label: август }
+                - { value: '9', label: септембар }
+                - { value: '10', label: октобар }
+                - { value: '11', label: новембар }
+                - { value: '12', label: децембар }
+          - { name: dan, label: 'Дан у месецу (за сталан датум, нпр. 10)', type: number }
+          - name: redni
+            label: 'Или: који по реду (нпр. „прва“ субота, „последњи“ дан)'
+            type: select
+            options:
+              values:
+                - { value: '', label: 'Сталан датум (користи „Дан у месецу“)' }
+                - { value: prvi, label: први / прва }
+                - { value: drugi, label: други / друга }
+                - { value: treci, label: трећи / трећа }
+                - { value: cetvrti, label: четврти / четврта }
+                - { value: poslednji, label: последњи / последња }
+          - name: dan_u_nedelji
+            label: '… дан у недељи (уз „који по реду“)'
+            type: select
+            options:
+              values:
+                - { value: '', label: '—' }
+                - { value: dan, label: 'дан у месецу (нпр. последњи дан фебруара)' }
+                - { value: ponedeljak, label: понедељак }
+                - { value: utorak, label: уторак }
+                - { value: sreda, label: среда }
+                - { value: cetvrtak, label: четвртак }
+                - { value: petak, label: петак }
+                - { value: subota, label: субота }
+                - { value: nedelja, label: недеља }
+          - { name: opis, label: Кратка напомена (опционо), type: string }
+          - { name: link, label: 'Линк (опционо, нпр. ors:bolest-lupus.html)', type: string }
+
   b-pitanja:
     label: Питања и одговори (отварају се кликом)
     fields:
@@ -485,6 +555,55 @@ content:
           - { name: link, label: 'Линк (/static/dokumenti/… или https://…)', type: string, required: true }
           - { name: opis, label: Опис, type: string }
 
+  # Стручни скупови: један фајл по скупу (src/podaci/dogadjaji/<slug>.json), приказују се на страници Календар.
+  - name: dogadjaji
+    label: 'Календар › Стручни скупови'
+    type: collection
+    path: src/podaci/dogadjaji
+    format: json
+    filename: '{fields.slug}.json'
+    subfolders: false
+    view:
+      fields: [naziv, datum_od, vrsta]
+      primary: naziv
+      sort: [datum_od, naziv]
+      search: [naziv, mesto]
+      default: { sort: datum_od, order: desc }
+    fields:
+      - { name: naziv, label: Назив скупа, type: string, required: true }
+      - { name: slug, label: 'Адреса (латиница, без размака, нпр. msus-2027 → kalendar.html#skup-msus-2027)', type: string, required: true }
+      - name: vrsta
+        label: Врста
+        type: select
+        default: sastanak
+        options:
+          values:
+            - { value: kurs, label: Курс }
+            - { value: kongres, label: Конгрес }
+            - { value: sastanak, label: Стручни састанак }
+            - { value: predavanje, label: Предавање }
+            - { value: skola, label: Школа }
+      - { name: datum_od, label: Почетак, type: date, required: true }
+      - { name: datum_do, label: 'Крај (празно = једнодневни скуп)', type: date, default: '' }
+      - { name: vreme_od, label: 'Почиње у (нпр. 09:00)', type: string }
+      - { name: vreme_do, label: 'Завршава се у (нпр. 15:00)', type: string }
+      - { name: mesto, label: 'Место (нпр. Сала за састанке Института)', type: string }
+      - { name: adresa, label: 'Адреса (нпр. Ресавска 69, Београд)', type: string }
+      - { name: za_koga, label: 'За кога (нпр. лекари и специјализанти)', type: string }
+      - { name: opis, label: Кратак опис (једна или две реченице), type: text }
+      - { name: program, label: 'Програм: линк (нпр. msus-2026-program.html или /static/dokumenti/…)', type: string }
+      - { name: prijava, label: 'Пријава: линк (дугме се скида кад скуп прође)', type: string }
+      - name: vest
+        label: Вест о скупу (опционо)
+        type: reference
+        options:
+          collection: vesti
+          value: '{fields.slug}'
+          label: '{fields.naslov}'
+          search: naslov
+      - { name: otkazano, label: Скуп је отказан, type: boolean }
+      - { name: objavljeno, label: 'Објављено (без квачице скуп се види само на пробној адреси)', type: boolean, default: true }
+
   - name: stranice
     label: Странице
     type: group
@@ -540,6 +659,8 @@ content:
               - { name: program, component: b-program }
               - { name: lekovi, component: b-lekovi }
               - { name: lekovi_za_bolest, component: b-lekovi-za-bolest }
+              - { name: dogadjaji, component: b-dogadjaji }
+              - { name: svetski_dani, component: b-svetski-dani }
           - name: bocno
             label: Бочна колона
             type: block
@@ -566,6 +687,10 @@ content:
                   - { name: email, label: Имејл, type: string }
                   - { name: dugme_tekst, label: Текст дугмета, type: string }
                   - { name: dugme_link, label: Линк дугмета, type: string }
+              - name: pretplata
+                label: 'Оквир „Календар у телефону“ (претплата на скупове и светске дане)'
+                fields:
+                  - { name: naslov, label: Наслов оквира, type: string, default: Календар у телефону }
               - { name: html, label: HTML (напредно), fields: [{ name: kod, label: HTML, type: code, options: { format: html } }] }
       - name: stranica-bioloska
         label: Биолошка терапија

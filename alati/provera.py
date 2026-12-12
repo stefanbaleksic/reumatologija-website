@@ -59,7 +59,7 @@ def proveri_linkove():
                 greske.append(f"{ime}: прескочен ниво наслова (h{pre} па h{posle})")
                 break
         for href in c.linkovi:
-            if href.startswith(("http:", "https:", "mailto:", "tel:")):
+            if href.startswith(("http:", "https:", "mailto:", "tel:", "webcal:")):
                 continue
             putanja, _, sidro = href.partition("#")
             cilj = urllib.parse.unquote(putanja).lstrip("/") or ime   # /vesti.xml: од корена сајта

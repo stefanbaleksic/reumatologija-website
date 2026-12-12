@@ -18,6 +18,7 @@ import urllib.parse
 from ilustracije import IKONE as ILUSTRACIJE, ikona as ikona_odeljenja
 import prikaz
 import agenti
+import kalendar
 import recnik
 
 KOREN = os.path.dirname(os.path.abspath(__file__))
@@ -377,7 +378,7 @@ def stampa_zaglavlje(adresa):
             f'<span>{e(adresa)}</span></div>')
 
 
-def strana(naslov, opis, sadrzaj, aktivno, putanja_fajla, slika=None, putanja=None):
+def strana(naslov, opis, sadrzaj, aktivno, putanja_fajla, slika=None, putanja=None, ld_dodatno=None):
     # речник: прво појављивање медицинског појма постаје линк са објашњењем (recnik.py)
     sadrzaj, pojmovi = recnik.oznaci(sadrzaj, RECNIK, putanja_fajla)
     pun_naslov = naslov if aktivno == "index.html" else f"{naslov} · {SAJT['naziv']}"
@@ -404,6 +405,7 @@ def strana(naslov, opis, sadrzaj, aktivno, putanja_fajla, slika=None, putanja=No
          "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [
              {"@type": "ListItem", "position": i + 1, "name": n, "item": u}
              for i, (n, u) in enumerate([("Почетна", ADRESA + "/")] + (putanja or []) + [(naslov, kanonski)])]}}]
+    ld += ld_dodatno or []
     # Markdown верзија странице и llms.txt за AI агенте (agenti.py, предлог https://llmstxt.org)
     agent_linkovi = "" if putanja_fajla in ("404.html", "pretraga.html") else (
         f'<link rel="alternate" type="text/markdown" href="/{agenti.md_ime(putanja_fajla)}">'
@@ -867,12 +869,212 @@ def stranica_lek(x, lekovi):
     return stranica_iz_blokova(f'lek-{x["slug"]}', s)
 
 
+# ------------------------------------------------------------------ календар (kalendar.py)
+DANAS = datetime.date.today()
+DOGADJAJI = kalendar.ucitaj_dogadjaje(PODACI, DANAS, NACRT)
+DOMEN = urllib.parse.urlparse(ADRESA).hostname or "reumatologija.org.rs"
+KAL_ICS = "/kalendar.ics"          # стручни скупови
+DANI_ICS = "/svetski-dani.ics"     # светски дани
+
+
+def dogadjaj_ics(x):
+    return f"/kalendar/{x['slug']}.ics"
+
+
+def dogadjaj_adresa(x):
+    return f"{cista_adresa('kalendar.html')}#skup-{x['slug']}"
+
+
+def google_kalendar(x):
+    """Линк „Додај у Google календар“: подаци одлазе Google-у тек кад посетилац кликне."""
+    if kalendar.ima_vreme(x):
+        h, m = kalendar._sat(x["vreme_od"])
+        k = kalendar._sat(x.get("vreme_do")) or ((h + 1) % 24, m)
+        d = x["pocetak"].strftime("%Y%m%d")
+        datumi = f"{d}T{h:02d}{m:02d}00/{d}T{k[0]:02d}{k[1]:02d}00"
+    else:
+        datumi = f'{x["pocetak"]:%Y%m%d}/{x["kraj"] + datetime.timedelta(days=1):%Y%m%d}'
+    q = {"action": "TEMPLATE", "text": x["naziv"], "dates": datumi, "ctz": "Europe/Belgrade",
+         "details": "\n".join(y for y in (x.get("opis"), dogadjaj_adresa(x)) if y),
+         "location": ", ".join(y for y in (x.get("mesto"), x.get("adresa")) if y)}
+    return "https://calendar.google.com/calendar/render?" + urllib.parse.urlencode(q)
+
+
+def vest_postoji(slug):
+    return bool(slug) and os.path.exists(os.path.join(PODACI, "vesti", f"{slug}.json"))
+
+
+def kal_list(pocetak, kraj=None):
+    """Плочица са датумом (као лист календара); за читаче екрана је датум у тексту поред."""
+    kraj = kraj or pocetak
+    if pocetak == kraj:
+        dan, mesec = str(pocetak.day), kalendar.MESECI_KRATKO[pocetak.month - 1]
+    elif pocetak.month == kraj.month:
+        dan, mesec = f"{pocetak.day}–{kraj.day}", kalendar.MESECI_KRATKO[pocetak.month - 1]
+    else:
+        dan = f"{pocetak.day}–{kraj.day}"
+        mesec = f"{kalendar.MESECI_KRATKO[pocetak.month - 1]}–{kalendar.MESECI_KRATKO[kraj.month - 1]}"
+    return (f'<span class="kal-list" aria-hidden="true"><span class="kal-mesec">{mesec}</span>'
+            f'<span class="kal-dan">{dan}</span><span class="kal-godina">{kraj.year}</span></span>')
+
+
+def dogadjaj_ld(x):
+    """schema.org Event за претраживаче и агенте."""
+    d = {"@type": "Event", "@id": dogadjaj_adresa(x), "name": x["naziv"], "url": dogadjaj_adresa(x),
+         "startDate": kalendar.iso_pocetak(x), "endDate": kalendar.iso_kraj(x),
+         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+         "eventStatus": "https://schema.org/EventCancelled" if x.get("otkazano") else "https://schema.org/EventScheduled",
+         "organizer": {"@type": "Organization", "@id": ADRESA + "/#institut", "name": SAJT["naziv"], "url": ADRESA + "/"},
+         "inLanguage": x.get("jezik") or "sr"}
+    if x.get("opis"):
+        d["description"] = x["opis"]
+    if x.get("mesto") or x.get("adresa"):
+        d["location"] = {"@type": "Place", "name": x.get("mesto") or x.get("adresa"),
+                         "address": x.get("adresa") or x.get("mesto")}
+    if x.get("za_koga"):
+        d["audience"] = {"@type": "Audience", "audienceType": x["za_koga"]}
+    return d
+
+
+def dogadjaj_html(x, nivo=3):
+    vrsta = kalendar.VRSTE_DOGADJAJA.get(x.get("vrsta"), "Скуп")
+    znacke = f'<span class="badge badge-info">{e(vrsta)}</span>'
+    if x.get("otkazano"):
+        znacke += '<span class="badge badge-danger">Отказано</span>'
+    elif not x["odrzano"] and x["pocetak"] <= DANAS:
+        znacke += '<span class="badge badge-success">У току</span>'
+    kada = (f'<time datetime="{x["pocetak"].isoformat()}">{e(kalendar.raspon_tekst(x, MESECI))}</time>'
+            + (f', <span class="mono">{e(kalendar.vreme_tekst(x))}</span>' if kalendar.vreme_tekst(x) else ""))
+    podaci = [("Када", kada)]
+    mesto = ", ".join(y for y in (x.get("mesto"), x.get("adresa")) if y)
+    if mesto:
+        podaci.append(("Где", e(mesto)))
+    if x.get("za_koga"):
+        podaci.append(("За кога", e(x["za_koga"])))
+    dl = "".join(f"<div><dt>{t}</dt><dd>{v}</dd></div>" for t, v in podaci)
+    linkovi = []
+    if x.get("prijava") and not x["odrzano"] and not x.get("otkazano"):
+        linkovi.append(f'<a class="btn btn-confirm" {link_attr(x["prijava"])}>Пријава<span class="sr-only">: {e(x["naziv"])}</span></a>')
+    if x.get("program"):
+        linkovi.append(f'<a class="btn btn-default" {link_attr(x["program"])}>{ikona("doc")}Програм<span class="sr-only">: {e(x["naziv"])}</span></a>')
+    if vest_postoji(x.get("vest")):
+        linkovi.append(f'<a class="btn btn-default" href="vest-{e(x["vest"])}.html">{ikona("info")}'
+                       f'{"Вест о скупу" if x["odrzano"] else "Опширније"}<span class="sr-only">: {e(x["naziv"])}</span></a>')
+    if not x["odrzano"] and not x.get("otkazano"):
+        linkovi.append(f'<a class="btn btn-default" href="{dogadjaj_ics(x)}" download>{ikona("calendar")}'
+                       f'Додај у календар<span class="sr-only">: {e(x["naziv"])} (.ics)</span></a>')
+        linkovi.append(f'<a class="btn btn-default" {link_attr(google_kalendar(x))}>Google календар'
+                       f'<span class="sr-only">: {e(x["naziv"])}</span></a>')
+    opis = f'<p class="dogadjaj-opis">{e(x["opis"])}</p>' if x.get("opis") else ""
+    dugmad = f'<div class="dogadjaj-dugmad">{"".join(linkovi)}</div>' if linkovi else ""
+    return (f'<li class="dogadjaj{" dogadjaj-odrzano" if x["odrzano"] else ""}" id="skup-{e(x["slug"])}">'
+            f'{kal_list(x["pocetak"], x["kraj"])}<div class="dogadjaj-telo">'
+            f'<div class="dogadjaj-znacke">{znacke}</div><h{nivo} class="dogadjaj-naslov">{e(x["naziv"])}</h{nivo}>'
+            f'<dl class="dogadjaj-podaci">{dl}</dl>{opis}{dugmad}</div></li>')
+
+
+def blok_dogadjaji(b, s):
+    """Стручни скупови из „Календар › Скупови“: predstoji (најближи први) или odrzano (најновији први)."""
+    odrzano = b.get("prikaz") == "odrzano"
+    lista = [x for x in DOGADJAJI if x["odrzano"] == odrzano]
+    if odrzano:
+        lista = sorted(lista, key=lambda x: x["pocetak"], reverse=True)[: int(b.get("broj") or 10)]
+    if s is not None:
+        s.setdefault("_ld", []).extend(dogadjaj_ld(x) for x in lista)
+    if not lista:
+        prazno = b.get("prazno") or ("Још нема одржаних скупова." if odrzano else "Тренутно нема најављених скупова.")
+        return f'<p class="kal-prazno">{bogat(prazno)}</p>'
+    return f'<ul class="dogadjaji">{"".join(dogadjaj_html(x) for x in lista)}</ul>'
+
+
+def blok_svetski_dani(b, _):
+    """Светски дани: датум се рачуна за наредних 12 месеци, најближи први."""
+    stavke = []
+    for d in b.get("stavke", []):
+        try:
+            dan = kalendar.sledeci_datum(d, DANAS)
+        except (KeyError, ValueError, TypeError):
+            continue   # непотпун унос у CMS-у не сме да обори сајт
+        stavke.append((dan, d))
+    stavke.sort(key=lambda t: t[0])
+    li = []
+    for dan, d in stavke:
+        razlika = (dan - DANAS).days
+        kad = "данас" if razlika == 0 else ("сутра" if razlika == 1 else "")
+        znacka = f'<span class="badge badge-success">{kad}</span>' if kad else ""
+        naziv = (f'<a {link_attr(d["link"])}>{e(d["naziv"])}</a>' if d.get("link") else e(d["naziv"]))
+        opis = f'<span class="svetski-dan-opis">{e(d["opis"])}</span>' if d.get("opis") else ""
+        li.append(f'<li class="svetski-dan">{kal_list(dan)}<div><p class="svetski-dan-naziv">{naziv}{znacka}</p>'
+                  f'<p class="svetski-dan-datum"><time datetime="{dan.isoformat()}">'
+                  f'{kalendar.DANI_TEKST[dan.weekday()]}, {datum_tekst(dan.isoformat())}</time>'
+                  f'<span class="svetski-dan-pravilo"> · сваке године: {e(kalendar.pravilo_tekst(d))}</span></p>{opis}</div></li>')
+    return f'<ul class="svetski-dani">{"".join(li)}</ul>'
+
+
+def pretplata_html(naslov="Календар у телефону"):
+    """Бочни оквир: претплата на календар скупова и светских дана (.ics, webcal, Google)."""
+    def red(put, tekst):
+        webcal = "webcal://" + DOMEN + put
+        google = "https://calendar.google.com/calendar/r?" + urllib.parse.urlencode({"cid": webcal})
+        return (f'<li><strong>{tekst}</strong><span class="pretplata-linkovi">'
+                f'<a href="{webcal}">Apple, Outlook<span class="sr-only">: {tekst}</span></a>'
+                f'<a href="{e(google)}" rel="noopener">Google<span class="sr-only">: {tekst}</span></a>'
+                f'<a href="{put}" download>.ics<span class="sr-only">: {tekst}</span></a></span></li>')
+    return (f'<section class="side-card pretplata"><h2>{e(naslov)}</h2>'
+            '<p>Претплатите се и нови скупови ће се сами појављивати у вашем календару.</p>'
+            f'<ul class="pretplata-lista">{red(KAL_ICS, "Стручни скупови")}{red(DANI_ICS, "Светски дани")}</ul></section>')
+
+
+def sledeci_dogadjaj():
+    return next((x for x in DOGADJAJI if not x["odrzano"] and not x.get("otkazano")), None)
+
+
+def sledeci_html():
+    """Почетна: најближи стручни скуп, кратко, са линком на Календар."""
+    x = sledeci_dogadjaj()
+    if not x:
+        return ""
+    return (f'<a class="sledeci-skup" href="kalendar.html#skup-{e(x["slug"])}">{kal_list(x["pocetak"], x["kraj"])}'
+            f'<span><span class="sledeci-skup-oznaka">Следећи стручни скуп</span><strong>{e(x["naziv"])}</strong>'
+            f'<span>{e(kalendar.raspon_tekst(x, MESECI))}{", " + e(x["mesto"]) if x.get("mesto") else ""}</span></span>'
+            f'{ikona("chevron-right", "icon chev")}</a>')
+
+
+def ics_fajlovi():
+    """kalendar.ics, svetski-dani.ics и по један .ics за сваки скуп који није прошао."""
+    stamp = kalendar.stamp_sada()
+    strana_kal = cista_adresa("kalendar.html")
+    # скупови: и прошли (до годину дана уназад), да претплаћени календар не изгуби историју одједном
+    granica = DANAS - datetime.timedelta(days=365)
+    skupovi = [x for x in DOGADJAJI if x["kraj"] >= granica]
+    zapisi("kalendar.ics", kalendar.ics(f"{SAJT['naziv']}: стручни скупови",
+                                         "Курсеви, конгреси и стручни састанци Института за реуматологију.",
+                                         [kalendar.vevent_dogadjaj(x, DOMEN, dogadjaj_adresa(x), stamp) for x in skupovi]))
+    for x in DOGADJAJI:
+        if not x["odrzano"]:
+            zapisi(f"kalendar/{x['slug']}.ics", kalendar.ics(x["naziv"], SAJT["naziv"],
+                                                             [kalendar.vevent_dogadjaj(x, DOMEN, dogadjaj_adresa(x), stamp)]))
+    s = ucitaj("stranice", "kalendar.json")
+    dani = [d for b in s["blokovi"] if b["_block"] == "svetski_dani" for d in b.get("stavke", [])]
+    redovi = []
+    for god in (DANAS.year, DANAS.year + 1):
+        for d in dani:
+            try:
+                redovi.append(kalendar.vevent_dan(d, god, DOMEN, strana_kal + "#svetski-dani", stamp))
+            except (KeyError, ValueError, TypeError):
+                pass
+    zapisi("svetski-dani.ics", kalendar.ics("Светски дани реуматских болести",
+                                            "Светски дани посвећени реуматским болестима (Институт за реуматологију).",
+                                            redovi, timezone=False))
+
+
 BLOKOVI = {
     "naslov": blok_naslov, "tekst": blok_tekst, "ukratko": blok_ukratko, "napomena": blok_napomena,
     "upozorenje": blok_upozorenje, "provera": blok_provera, "lista": blok_lista, "koraci": blok_koraci,
     "kartice": blok_kartice, "telefoni": blok_telefoni, "sluzbe": blok_sluzbe, "brojke": blok_brojke,
     "fajlovi": blok_fajlovi, "slucaj": blok_slucaj, "pitanja": blok_pitanja, "html": blok_html, "baner": blok_baner,
     "program": blok_program, "lekovi": blok_lekovi, "lekovi_za_bolest": blok_lekovi_za_bolest,
+    "dogadjaji": blok_dogadjaji, "svetski_dani": blok_svetski_dani,
 }
 
 
@@ -901,6 +1103,8 @@ def okvir_bocno(b, sadrzaj_stavke):
                 f'<ul>{li}</ul></nav>')
     if b["_block"] == "html":
         return bogat(b.get("kod"))
+    if b["_block"] == "pretplata":
+        return pretplata_html(b.get("naslov") or "Календар у телефону")
     delovi = [f'<h2>{e(b["naslov"])}</h2>']
     if b.get("tekst"):
         delovi.append(f'<p>{bogat(b["tekst"])}</p>')
@@ -971,7 +1175,8 @@ def stranica_iz_blokova(ime, s):
     put = ([(s["putanja"], cista_adresa(s["putanja_link"]) if s.get("putanja_link", "").endswith(".html") else None)]
            if s.get("putanja") and s["putanja"] != s["naslov"] else [])
     put = [(n, u) for n, u in put if u]
-    return strana(s["naslov"], s.get("opis") or s.get("uvod", ""), main, ime + ".html", ime + ".html", og, put)
+    return strana(s["naslov"], s.get("opis") or s.get("uvod", ""), main, ime + ".html", ime + ".html", og, put,
+                  ld_dodatno=s.get("_ld"))
 
 
 # ------------------------------------------------------------------ вести и обавештења
@@ -1072,6 +1277,12 @@ def stranica_vest(v):
     link = f'<p><a class="btn btn-default" {link_attr(v["link"])}>{e(v.get("link_tekst") or "Опширније")}{ikona("chevron-right")}</a></p>' if v.get("link") else ""
     dok = blok_fajlovi({"stavke": v["dokumenti"]}, None) if v.get("dokumenti") else ""
     dok = f'<h2 class="blok-naslov nivo-2">Документи</h2>{dok}' if dok else ""
+    skupovi = [x for x in DOGADJAJI if x.get("vest") == v["slug"]]
+    kal = ""
+    if skupovi:
+        kal = ('<h2 class="blok-naslov nivo-2">У календару</h2><ul class="dogadjaji">'
+               + "".join(dogadjaj_html(x) for x in skupovi) + '</ul>'
+               '<p class="note">Сви скупови и светски дани: <a href="kalendar.html">Календар</a>.</p>')
     main = f'''<main id="sadrzaj" tabindex="-1" class="subpage">
 <div class="page-head"><div class="wrap"><div class="page-head-text">
   <nav aria-label="Путања" class="crumbs"><ol><li><a href="index.html">Почетна</a></li><li><a href="vesti.html">Вести и обавештења</a></li><li><span aria-current="page">{e(v["naslov"])}</span></li></ol></nav>
@@ -1080,7 +1291,7 @@ def stranica_vest(v):
 </div></div></div>
 <div class="wrap section-pad"><article class="clanak">
   <div class="body prose">{bogat(v.get("html"))}</div>
-  {link}{dok}
+  {link}{dok}{kal}
 </article></div>
 </main>'''
     return strana(v["naslov"], v.get("izvod", ""), main, "vesti.html", f"vest-{v['slug']}.html",
@@ -1212,6 +1423,7 @@ def pocetna(vesti):
   <div>
     <div class="section-head"><h2 id="vesti-naslov" class="s-ikonom">{ikona_odeljenja("novine", "odeljenje-ikona naslov-ikona")}Вести и огласи</h2><a href="vesti.html">Све вести{ikona("chevron-right")}</a></div>
     <ul class="vesti vesti-kratko">{"".join(vest_kartica(v) for v in ostale)}</ul>
+    {sledeci_html()}
   </div>
 </div></section>
 
@@ -1505,6 +1717,7 @@ def preusmerenja():
 
 # ------------------------------------------------------------------ сајт
 def zapisi(ime, sadrzaj):
+    os.makedirs(os.path.dirname(os.path.join(DIST, ime)), exist_ok=True)
     with open(os.path.join(DIST, ime), "w", encoding="utf-8") as f:
         f.write(sadrzaj)
 
@@ -1536,6 +1749,10 @@ ZAGLAVLJA = """/*
 /.well-known/*
   Access-Control-Allow-Origin: *
 /pretraga.json
+  Access-Control-Allow-Origin: *
+/*.ics
+  Content-Type: text/calendar; charset=utf-8
+  Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
 """
 
@@ -1578,6 +1795,7 @@ def main():
                    izmena=datum_izmene("src/podaci"))
 
     zapisi("vesti.xml", rss(vesti))
+    ics_fajlovi()
     zapisi("manifest.webmanifest", manifest())
     zapisi("_redirects", preusmerenja())
 
