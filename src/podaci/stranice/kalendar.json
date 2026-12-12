@@ -2,11 +2,30 @@
   "naslov": "Календар",
   "nadnaslov": "Институт",
   "putanja": "Институт",
-  "uvod": "Светски дани посвећени реуматским болестима и стручни скупови у организацији Института.",
-  "opis": "Светски дани реуматских болести и стручни скупови Института за реуматологију.",
+  "uvod": "Стручни скупови Института и светски дани посвећени реуматским болестима, са датумима за наредних годину дана.",
+  "opis": "Календар Института за реуматологију: курсеви и стручни скупови, светски дани реуматских болести, претплата на календар.",
   "slika": "",
   "oznake": [],
   "blokovi": [
+    {
+      "_block": "naslov",
+      "tekst": "Предстојећи скупови",
+      "nivo": "2",
+      "id": "skupovi",
+      "u_sadrzaju": "Предстојећи скупови",
+      "ikona": "nauka"
+    },
+    {
+      "_block": "dogadjaji",
+      "prikaz": "predstoji",
+      "prazno": "Тренутно нема најављених скупова. Нови курсеви и стручни састанци објављују се овде и у <a href=\"vesti.html\">вестима</a>."
+    },
+    {
+      "_block": "upozorenje",
+      "vrsta": "info",
+      "naslov": "План за 2027. годину",
+      "tekst": "Институт треба да достави план скупова за 2027. годину. <span class=\"badge badge-warning\">треба потврдити</span>"
+    },
     {
       "_block": "naslov",
       "tekst": "Светски дани",
@@ -16,39 +35,115 @@
       "ikona": "kalendar"
     },
     {
-      "_block": "telefoni",
+      "_block": "svetski_dani",
       "stavke": [
         {
           "naziv": "Светски дан ретких болести",
-          "broj": "последњи дан фебруара"
+          "mesec": "2",
+          "dan": null,
+          "redni": "poslednji",
+          "dan_u_nedelji": "dan",
+          "opis": "Многе системске болести везивног ткива спадају у ретке болести.",
+          "link": ""
+        },
+        {
+          "naziv": "Светски дан реуматских болести код деце и младих (WORD Day)",
+          "mesec": "3",
+          "dan": 18,
+          "redni": "",
+          "dan_u_nedelji": "",
+          "opis": "",
+          "link": ""
         },
         {
           "naziv": "Светски дан анкилозирајућег спондилитиса",
-          "broj": "прва субота у мају"
+          "mesec": "5",
+          "dan": null,
+          "redni": "prvi",
+          "dan_u_nedelji": "subota",
+          "opis": "",
+          "link": ""
         },
         {
           "naziv": "Светски дан борбе против лупуса",
-          "broj": "10. мај"
+          "mesec": "5",
+          "dan": 10,
+          "redni": "",
+          "dan_u_nedelji": "",
+          "opis": "",
+          "link": ""
         },
         {
           "naziv": "Међународни дан фибромијалгије",
-          "broj": "12. мај"
+          "mesec": "5",
+          "dan": 12,
+          "redni": "",
+          "dan_u_nedelji": "",
+          "opis": "",
+          "link": ""
+        },
+        {
+          "naziv": "Светски дан васкулитиса",
+          "mesec": "5",
+          "dan": 15,
+          "redni": "",
+          "dan_u_nedelji": "",
+          "opis": "",
+          "link": ""
+        },
+        {
+          "naziv": "Светски дан Бехчетове болести",
+          "mesec": "5",
+          "dan": 20,
+          "redni": "",
+          "dan_u_nedelji": "",
+          "opis": "",
+          "link": ""
+        },
+        {
+          "naziv": "Светски дан гихта",
+          "mesec": "5",
+          "dan": 22,
+          "redni": "",
+          "dan_u_nedelji": "",
+          "opis": "",
+          "link": ""
         },
         {
           "naziv": "Светски дан склеродермије",
-          "broj": "29. јун"
+          "mesec": "6",
+          "dan": 29,
+          "redni": "",
+          "dan_u_nedelji": "",
+          "opis": "",
+          "link": ""
         },
         {
           "naziv": "Светски дан Сјогреновог синдрома",
-          "broj": "23. јул"
+          "mesec": "7",
+          "dan": 23,
+          "redni": "",
+          "dan_u_nedelji": "",
+          "opis": "",
+          "link": ""
         },
         {
           "naziv": "Светски дан борбе против артритиса",
-          "broj": "12. октобар"
+          "mesec": "10",
+          "dan": 12,
+          "redni": "",
+          "dan_u_nedelji": "",
+          "opis": "",
+          "link": ""
         },
         {
           "naziv": "Светски дан борбе против остеопорозе",
-          "broj": "20. октобар"
+          "mesec": "10",
+          "dan": 20,
+          "redni": "",
+          "dan_u_nedelji": "",
+          "opis": "",
+          "link": ""
         }
       ]
     },
@@ -58,27 +153,17 @@
     },
     {
       "_block": "naslov",
-      "tekst": "Стручни скупови Института",
+      "tekst": "Одржани скупови",
       "nivo": "2",
-      "id": "skupovi",
-      "u_sadrzaju": "Стручни скупови",
-      "ikona": "nauka"
+      "id": "odrzano",
+      "u_sadrzaju": "Одржани скупови",
+      "ikona": "nalazi"
     },
     {
-      "_block": "fajlovi",
-      "stavke": [
-        {
-          "naziv": "Курс мускулоскелетног ултразвука (MSUS) 2026",
-          "link": "edukacija.html",
-          "opis": "22–24. октобар 2026. Програм: msus-2026-program.html"
-        }
-      ]
-    },
-    {
-      "_block": "upozorenje",
-      "vrsta": "info",
-      "naslov": "Нови скупови",
-      "tekst": "Курсеви и стручни састанци објављују се у вестима и на страници <a href=\"edukacija.html\">Образовање</a>. Институт треба да достави план скупова за 2027. годину. <span class=\"badge badge-warning\">треба потврдити</span>"
+      "_block": "dogadjaji",
+      "prikaz": "odrzano",
+      "broj": 10,
+      "prazno": ""
     },
     {
       "_block": "naslov",
@@ -97,6 +182,10 @@
     {
       "_block": "sadrzaj",
       "naslov": "На овој страници"
+    },
+    {
+      "_block": "pretplata",
+      "naslov": "Календар у телефону"
     },
     {
       "_block": "okvir",
