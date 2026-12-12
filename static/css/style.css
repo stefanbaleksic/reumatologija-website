@@ -535,6 +535,7 @@ html:not(.js) .nav-toggle{display:none!important}
 .lekari-lista li[hidden]{display:none}
 .lekar-ime{font-weight:600;color:var(--text-strong)}
 .lekar-funkcija{font-size:var(--fs-sm);color:var(--text-subtle)}
+.lekar-profil{font-size:var(--fs-sm);color:var(--text-default)}
 @media (max-width:640px){.lekari-filter,.lekari-lista{grid-template-columns:minmax(0,1fr)}}
 
 /* Претрага */

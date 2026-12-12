@@ -837,6 +837,54 @@ content:
         path: src/podaci/stranice/interna-akta.json
         format: json
         fields: *polja-stranice
+      - name: stranica-put-pacijenta
+        label: Пут пацијента
+        type: file
+        path: src/podaci/stranice/put-pacijenta.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-kada-hitno
+        label: Када је хитно
+        type: file
+        path: src/podaci/stranice/kada-hitno.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-deca-i-roditelji
+        label: Деца са реуматским болестима
+        type: file
+        path: src/podaci/stranice/deca-i-roditelji.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-medicinska-dokumentacija
+        label: Медицинска документација
+        type: file
+        path: src/podaci/stranice/medicinska-dokumentacija.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-lako-za-citanje
+        label: Лако за читање
+        type: file
+        path: src/podaci/stranice/lako-za-citanje.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-klinicke-studije
+        label: Клиничке студије
+        type: file
+        path: src/podaci/stranice/klinicke-studije.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-kalendar
+        label: Календар
+        type: file
+        path: src/podaci/stranice/kalendar.json
+        format: json
+        fields: *polja-stranice
+      - name: stranica-kvalitet
+        label: Квалитет и безбедност
+        type: file
+        path: src/podaci/stranice/kvalitet.json
+        format: json
+        fields: *polja-stranice
 
   - name: lekovi
     label: Лекови (биолошки и циљани)
@@ -896,6 +944,22 @@ content:
       - { name: infekcije, label: Инфекције и вакцине, component: bogat-tekst }
       - { name: napomene, label: Трудноћа и друге напомене, component: bogat-tekst }
       - { name: alims, label: 'Линк на АЛИМС (сажетак карактеристика лека)', type: string }
+
+  - name: lekari-profili
+    label: Профили лекара
+    type: file
+    path: src/podaci/lekari-profili.json
+    format: json
+    fields:
+      - name: lekari
+        label: Лекари
+        type: object
+        list: true
+        fields:
+          - { name: ime, label: 'Име и презиме, без титуле (као на страници одељења, нпр. Слађана Живојиновић)', type: string, required: true }
+          - { name: zvanje, label: 'Звање (нпр. клинички асистент, специјалиста интерне медицине – реуматолог)', type: string }
+          - { name: oblast, label: 'Ужа област рада (нпр. лупус, ултразвук зглобова)', type: string }
+          - { name: ambulante, label: 'Амбуланте и термини (нпр. амбуланта 5, уторком поподне)', type: string }
 
   - name: recnik
     label: Речник појмова

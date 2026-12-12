@@ -85,6 +85,50 @@
     },
     {
       "_block": "naslov",
+      "tekst": "Emergencies",
+      "nivo": "2",
+      "id": "emergencies",
+      "u_sadrzaju": "Emergencies"
+    },
+    {
+      "_block": "tekst",
+      "sadrzaj": "<p>The Institute's emergency service is open 24 hours a day, every day. It sees patients with an urgent referral (valid for 24 hours) and decides on hospital admission. In a life-threatening emergency call <strong>194</strong>.</p><p>If you take medicines that lower immunity (methotrexate, biologics, JAK inhibitors, steroids), contact a doctor the same day if you have a fever of 38&nbsp;°C or more or signs of infection.</p>"
+    },
+    {
+      "_block": "naslov",
+      "tekst": "Patients from abroad",
+      "nivo": "2",
+      "id": "abroad",
+      "u_sadrzaju": "Patients from abroad"
+    },
+    {
+      "_block": "tekst",
+      "sadrzaj": "<p>Patients who are not insured in Serbia pay for examinations and treatment according to the Institute's price list. Please bring your passport, any previous medical reports (ideally translated) and a list of your medicines. Ask at the main desk for an appointment.</p>"
+    },
+    {
+      "_block": "naslov",
+      "tekst": "Medical records",
+      "nivo": "2",
+      "id": "records",
+      "u_sadrzaju": "Medical records"
+    },
+    {
+      "_block": "tekst",
+      "sadrzaj": "<p>You have the right to see your medical records and to receive a copy at your own cost. Submit a written request; a copy is handed over to you or to a person you authorise in writing.</p>"
+    },
+    {
+      "_block": "naslov",
+      "tekst": "Clinical trials",
+      "nivo": "2",
+      "id": "trials",
+      "u_sadrzaju": "Clinical trials"
+    },
+    {
+      "_block": "tekst",
+      "sadrzaj": "<p>The Institute takes part in international clinical trials in lupus, rheumatoid arthritis, systemic sclerosis and osteoporosis. See the <a href=\"https://clinicaltrials.gov/search?locStr=Belgrade,%20Serbia&amp;term=Institute%20of%20Rheumatology\" rel=\"noopener\">ClinicalTrials.gov registry</a>.</p>"
+    },
+    {
+      "_block": "naslov",
       "tekst": "Departments",
       "nivo": "2",
       "id": "departments",

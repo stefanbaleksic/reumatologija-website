@@ -744,6 +744,11 @@ def ucitaj_lekove():
     return sorted(lekovi, key=lambda x: (red.index(x["grupa"]) if x.get("grupa") in red else 99, x["naziv"]))
 
 
+# лекови који имају своју страницу на сајту удружења ORS (lek-<slug>.html), за линк „Детаљно на сајту ORS“
+ORS_LEKOVI = {"adalimumab", "etanercept", "infliksimab", "golimumab", "tocilizumab", "rituksimab", "sekukinumab",
+              "iksekizumab", "tofacitinib", "baricitinib", "upadacitinib"}
+
+
 def lek_link(lek_):
     return f'lek-{lek_["slug"]}.html'
 
@@ -846,6 +851,10 @@ def stranica_lek(x, lekovi):
         bocno.append({"_block": "okvir", "naslov": "Други лекови из исте групе",
                       "lista": [{"tekst": f'<a href="{lek_link(y)}">{y["naziv"]}</a>'} for y in isti],
                       "dugme_tekst": "Сви лекови", "dugme_link": "biolosko-lecenje.html#lekovi"})
+    if x["slug"] in ORS_LEKOVI:
+        bocno.append({"_block": "okvir", "naslov": "Детаљно на сајту ORS",
+                      "tekst": "Удружење пацијената ORS објашњава лек једноставнијим језиком: савети за свакодневни живот, путовања, трудноћу.",
+                      "dugme_tekst": "Лек на сајту ORS", "dugme_link": f'ors:lek-{x["slug"]}.html'})
     bocno += [{"_block": "okvir", "naslov": "Служба за биолошку терапију", "tekst": "Амбуланта 13, разговори са пацијентима од 12:00 до 14:00 часова.",
                "telefon": "011/3600-913"},
               {"_block": "okvir", "naslov": "Преузимање лека", "tekst": "Ко може да преузме терапију и шта треба донети.",
@@ -1255,8 +1264,22 @@ def prezime(ime):
     return cisto_ime(ime).split(" ")[-1]
 
 
+def ucitaj_profile():
+    """Профили лекара (src/podaci/lekari-profili.json): звање, ужа област, амбуланте; кључ је име без титуле."""
+    put = os.path.join(PODACI, "lekari-profili.json")
+    if not os.path.exists(put):
+        return {}
+    return {cisto_ime(x["ime"]): x for x in ucitaj("lekari-profili.json").get("lekari", []) if x.get("ime")}
+
+
+def profil_html(p):
+    delovi = [f'<span class="lekar-profil">{e(p[k])}</span>' for k in ("zvanje", "oblast", "ambulante") if p.get(k)]
+    return "".join(delovi)
+
+
 def stranica_lekari():
     lekari = skupi_lekare()
+    profili = ucitaj_profile()
     po_odeljenju = {}
     for ime, odeljenje, slug, funkcija in lekari.values():
         po_odeljenju.setdefault((odeljenje, slug), []).append((ime, funkcija))
@@ -1266,7 +1289,8 @@ def stranica_lekari():
         lista.sort(key=lambda x: (not x[1], prezime(x[0])))
         stavke = "".join(
             f'<li data-ime="{e(ime.lower())}">{ikona_odeljenja("lekar", "lekar-slika")}<span class="lekar-tekst"><span class="lekar-ime">{e(ime)}</span>'
-            + (f'<span class="lekar-funkcija">{e(f.lstrip(", "))}</span>' if f else "") + "</span></li>"
+            + (f'<span class="lekar-funkcija">{e(f.lstrip(", "))}</span>' if f else "")
+            + profil_html(profili.get(cisto_ime(ime), {})) + "</span></li>"
             for ime, f in lista)
         grupe.append(f'<section class="lekari-grupa" data-odeljenje="{e(slug)}" aria-labelledby="lg-{i}">'
                      f'<h2 id="lg-{i}"><a href="{e(slug)}.html">{e(odeljenje)}</a></h2><ul class="lekari-lista">{stavke}</ul></section>')

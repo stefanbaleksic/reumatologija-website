@@ -17,12 +17,20 @@
       "naziv": "За пацијенте",
       "stavke": [
         {
+          "naziv": "Пут пацијента",
+          "link": "put-pacijenta.html"
+        },
+        {
           "naziv": "Пријем и заказивање",
           "link": "prijem-i-zakazivanje.html"
         },
         {
           "naziv": "Припрема за преглед",
           "link": "priprema-za-pregled.html"
+        },
+        {
+          "naziv": "Када је хитно",
+          "link": "kada-hitno.html"
         },
         {
           "naziv": "Честа питања",
@@ -57,12 +65,24 @@
           "link": "boravak-u-bolnici.html"
         },
         {
+          "naziv": "Деца са реуматским болестима",
+          "link": "deca-i-roditelji.html"
+        },
+        {
           "naziv": "Посете",
           "link": "prijem-i-zakazivanje.html#posete"
         },
         {
           "naziv": "Права пацијената и приговори",
           "link": "prava-pacijenata.html"
+        },
+        {
+          "naziv": "Медицинска документација",
+          "link": "medicinska-dokumentacija.html"
+        },
+        {
+          "naziv": "Лако за читање",
+          "link": "lako-za-citanje.html"
         }
       ]
     },
@@ -87,7 +107,7 @@
         },
         {
           "naziv": "Дечја реуматологија",
-          "link": "odeljenje-vi.html#deca"
+          "link": "deca-i-roditelji.html"
         },
         {
           "naziv": "Рехабилитација",
@@ -115,12 +135,20 @@
           "link": "vesti.html"
         },
         {
+          "naziv": "Календар",
+          "link": "kalendar.html"
+        },
+        {
           "naziv": "Образовање",
           "link": "edukacija.html"
         },
         {
           "naziv": "Наука и публикације",
           "link": "nauka.html"
+        },
+        {
+          "naziv": "Клиничке студије",
+          "link": "klinicke-studije.html"
         },
         {
           "naziv": "Посао на Институту",
@@ -138,6 +166,10 @@
         {
           "naziv": "Информатор о раду",
           "link": "informator-o-radu.html"
+        },
+        {
+          "naziv": "Квалитет и безбедност",
+          "link": "kvalitet.html"
         },
         {
           "naziv": "Финансијски извештаји",
