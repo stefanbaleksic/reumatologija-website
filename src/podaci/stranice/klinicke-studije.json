@@ -1,0 +1,148 @@
+{
+  "naslov": "Клиничке студије",
+  "nadnaslov": "Наука",
+  "putanja": "Наука и публикације",
+  "putanja_link": "nauka.html",
+  "uvod": "Институт учествује у међународним клиничким студијама нових лекова. Шта то значи за пацијенте и у којим студијама Институт учествује.",
+  "opis": "Клиничке студије нових лекова за реуматске болести на Институту за реуматологију у Београду.",
+  "slika": "",
+  "oznake": [
+    {
+      "tekst": "Нацрт",
+      "istaknuto": true
+    },
+    {
+      "tekst": "Извор: ClinicalTrials.gov"
+    }
+  ],
+  "blokovi": [
+    {
+      "_block": "upozorenje",
+      "vrsta": "upozorenje",
+      "naslov": "",
+      "tekst": "<strong>Нацрт: треба потврдити.</strong> Списак је преузет из јавног регистра ClinicalTrials.gov (децембар 2026), где је Институт наведен као место испитивања. Институт треба да потврди списак и контакт за пацијенте."
+    },
+    {
+      "_block": "naslov",
+      "tekst": "Шта је клиничка студија",
+      "nivo": "2",
+      "id": "sta-je",
+      "u_sadrzaju": "Шта је студија",
+      "ikona": "nauka"
+    },
+    {
+      "_block": "tekst",
+      "sadrzaj": "<p>Клиничка студија испитује да ли је нов лек безбедан и делотворан. Пре почетка студију одобравају Агенција за лекове и медицинска средства Србије и етички одбор.</p>"
+    },
+    {
+      "_block": "lista",
+      "stavke": [
+        {
+          "tekst": "учешће је добровољно и можете одустати у сваком тренутку, без последица по даље лечење;"
+        },
+        {
+          "tekst": "пре укључења добијате писано обавештење и потписујете пристанак;"
+        },
+        {
+          "tekst": "нису сви пацијенти погодни за студију: о томе одлучују строги критеријуми;"
+        },
+        {
+          "tekst": "ако вас занима учешће, питајте свог реуматолога на Институту."
+        }
+      ]
+    },
+    {
+      "_block": "naslov",
+      "tekst": "Студије у току",
+      "nivo": "2",
+      "id": "u-toku",
+      "u_sadrzaju": "У току",
+      "ikona": "pracenje"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "Ценеримод код системског еритемског лупуса (фаза 3)",
+          "link": "https://clinicaltrials.gov/study/NCT05672576",
+          "opis": "Viatris · траје, нови пацијенти се не укључују · NCT05672576"
+        },
+        {
+          "naziv": "Ценеримод, продужетак студије код лупуса (фаза 3)",
+          "link": "https://clinicaltrials.gov/study/NCT06475742",
+          "opis": "Viatris · само за учеснике претходне студије · NCT06475742"
+        }
+      ]
+    },
+    {
+      "_block": "naslov",
+      "tekst": "Завршене студије (од 2020.)",
+      "nivo": "2",
+      "id": "zavrsene",
+      "u_sadrzaju": "Завршене",
+      "ikona": "dokumenta"
+    },
+    {
+      "_block": "fajlovi",
+      "stavke": [
+        {
+          "naziv": "RO7303509 код системске склерозе (фаза 1б)",
+          "link": "https://clinicaltrials.gov/study/NCT05462522",
+          "opis": "Genentech · завршена 2025. · NCT05462522"
+        },
+        {
+          "naziv": "Биослични деносумаб (MB09) код постменопаузне остеопорозе (фаза 3)",
+          "link": "https://clinicaltrials.gov/study/NCT05338086",
+          "opis": "mAbxience · завршена 2023. · NCT05338086"
+        },
+        {
+          "naziv": "MBS2320 код реуматоидног артритиса (фаза 2б)",
+          "link": "https://clinicaltrials.gov/study/NCT05460832",
+          "opis": "Modern Biosciences · завршена 2023. · NCT05460832"
+        },
+        {
+          "naziv": "VIB7734 код системског еритемског лупуса (фаза 2)",
+          "link": "https://clinicaltrials.gov/study/NCT04925934",
+          "opis": "Amgen · завршена 2023. · NCT04925934"
+        },
+        {
+          "naziv": "Ибердомид (CC-220) код системског еритемског лупуса (фаза 2)",
+          "link": "https://clinicaltrials.gov/study/NCT03161483",
+          "opis": "Celgene · завршена 2021. · NCT03161483"
+        },
+        {
+          "naziv": "BI 655064 код лупусног нефритиса (фаза 2)",
+          "link": "https://clinicaltrials.gov/study/NCT02770170",
+          "opis": "Boehringer Ingelheim · завршена 2020. · NCT02770170"
+        },
+        {
+          "naziv": "Даксдилимаб код лупусног нефритиса (фаза 2)",
+          "link": "https://clinicaltrials.gov/study/NCT05540665",
+          "opis": "Amgen · прекинута 2024. · NCT05540665"
+        },
+        {
+          "naziv": "Устекинумаб код системског еритемског лупуса (фаза 3)",
+          "link": "https://clinicaltrials.gov/study/NCT03517722",
+          "opis": "Janssen · прекинута 2020. · NCT03517722"
+        }
+      ]
+    },
+    {
+      "_block": "tekst",
+      "sadrzaj": "<p>У регистру је укупно 20 студија у којима је Институт место испитивања, од 2005. године. <a href=\"https://clinicaltrials.gov/search?locStr=Belgrade,%20Serbia&amp;term=Institute%20of%20Rheumatology\" rel=\"noopener\">Све студије у регистру</a>.</p>"
+    }
+  ],
+  "bocno": [
+    {
+      "_block": "sadrzaj",
+      "naslov": "На овој страници"
+    },
+    {
+      "_block": "okvir",
+      "naslov": "Наука и публикације",
+      "tekst": "Acta Rheumatologica Belgradensia, монографије, пројекти.",
+      "dugme_tekst": "Наука",
+      "dugme_link": "nauka.html"
+    }
+  ]
+}

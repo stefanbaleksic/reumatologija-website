@@ -26,6 +26,7 @@ NACRT=1 python3 build.py             # пробна верзија: noindex, в�
 | `src/podaci/stranice/*.json` | странице од блокова (Пријем, Биолошка терапија, Одељења, О Институту, Контакт) |
 | `src/podaci/lekovi/*.json` | биолошки и циљани лекови, сваки са својом страницом (`lek-<slug>.html`); списак на „Биолошко лечење“ (блок `lekovi`) и линкови код болести (блок `lekovi_za_bolest`) праве се сами |
 | `src/podaci/vesti/*.json` | вести и обавештења, свака у свом фајлу (`vest-<slug>.html`) |
+| `src/podaci/lekari-profili.json` | звање, ужа област и амбуланте лекара на страници „Наши лекари“ (кључ је име без титуле) |
 | `src/podaci/slike.json` | фотографије са Unsplash-а (ID, аутор, опис) |
 | `src/podaci/preusmerenja.json` | старе адресе WordPress сајта → нове странице (build.py прави `dist/_redirects`) |
 | `src/ikone.txt` | иконице (SVG, по једна у реду) |
