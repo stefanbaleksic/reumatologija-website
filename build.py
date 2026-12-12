@@ -35,6 +35,11 @@ NACRT = os.environ.get("NACRT") == "1"   # пробна адреса: без и�
 # добијају noindex, да се не би у претрази појавиле поред правог сајта.
 PRAVI_DOMEN = "reumatologija.org.rs"
 INDEKSIRAJ = not NACRT and (urllib.parse.urlparse(ADRESA).hostname or "").removeprefix("www.") == PRAVI_DOMEN
+# Мерење посета: Cloudflare Web Analytics, без колачића (токен сајта из Cloudflare-а, променљива CF_ANALITIKA_TOKEN
+# у GitHub-у). Без токена, на нацрту и у прегледу PR-а нема бројања и CSP остаје 'self'. Упутство: NADZOR.md.
+ANALITIKA = "" if NACRT else os.environ.get("CF_ANALITIKA_TOKEN", "").strip()
+if ANALITIKA and not re.fullmatch(r"[0-9a-f]{32}", ANALITIKA):
+    sys.exit("CF_ANALITIKA_TOKEN није исправан токен (32 хексадецимална знака из Cloudflare Web Analytics)")
 # Истакнуто обавештење без поља „Важи до” скида се са почетне после оволико дана (остаје на страници Вести)
 ISTAKNUTO_DANA = 180
 
@@ -338,6 +343,37 @@ def dok_podaci(link):
     return ext, vel
 
 
+_PDF_IZVESTAJ = None
+MIME = {"pdf": "application/pdf", "doc": "application/msword", "xls": "application/vnd.ms-excel",
+        "docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}
+
+
+def dok_dodatno(link):
+    """Шта још треба рећи о документу пре отварања (WCAG 2.4.4, 3.1.2), из alati/pdf-izvestaj.json
+    (alati/pdf-pristupacnost.py): напомене за текст линка и атрибути type/hreflang."""
+    global _PDF_IZVESTAJ
+    if _PDF_IZVESTAJ is None:
+        try:
+            with open(os.path.join(KOREN, "alati", "pdf-izvestaj.json"), encoding="utf-8") as f:
+                _PDF_IZVESTAJ = json.load(f).get("dokumenti", {})
+        except (OSError, json.JSONDecodeError):
+            _PDF_IZVESTAJ = {}
+    put = urllib.parse.unquote(link.split("#")[0].split("?")[0]).lstrip("/").removeprefix("static/")
+    ext = put.rsplit(".", 1)[-1].lower()
+    attr = f' type="{MIME[ext]}"' if ext in MIME and put.startswith("dokumenti/") else ""
+    napomene = []
+    d = _PDF_IZVESTAJ.get(put) or {}
+    jezik = d.get("jezik") or d.get("jezik_teksta")
+    if jezik:
+        attr += f' hreflang="{e(jezik)}"'
+        if jezik.startswith("en"):
+            napomene.append("на енглеском")
+    if d.get("skeniran"):
+        napomene.append("скениран, без текста")
+    return napomene, attr
+
+
 DOK_LINK = re.compile(r'<a\b([^>]*?)\shref="((?:/?static/)?dokumenti/[^"]+)"([^>]*)>(.*?)</a>', re.S)
 
 
@@ -351,8 +387,9 @@ def dokumenti_info(h):
         ext, vel = dok_podaci(link)
         if not ext:
             return m.group(0)
-        info = ", ".join(x for x in (ext, vel) if x)
-        return f'<a{pre} href="{link}"{posle}>{tekst}<span class="dok-info"> ({info})</span></a>'
+        napomene, attr = dok_dodatno(link)
+        info = ", ".join(x for x in (ext, vel, *napomene) if x)
+        return f'<a{pre} href="{link}"{attr}{posle}>{tekst}<span class="dok-info"> ({info})</span></a>'
     return DOK_LINK.sub(zameni, h)
 
 
@@ -440,6 +477,7 @@ def strana(naslov, opis, sadrzaj, aktivno, putanja_fajla, slika=None, putanja=No
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/sajt.css?v={VERZIJA["css/sajt.css"]}">
+{f'<meta name="analitika" content="{ANALITIKA}">' if ANALITIKA else ""}
 <script>{prikaz.GLAVA_SKRIPTA}</script>
 </head>
 <body>
@@ -627,9 +665,10 @@ def blok_fajlovi(b, _):
     for x in b.get("stavke", []):
         ext, vel = dok_podaci(x["link"])
         ext = ext or "ДОКУМЕНТ"
-        info = ", ".join(y for y in (ext, vel) if y)
+        napomene, attr = dok_dodatno(x["link"])
+        info = ", ".join(y for y in (ext, vel, *napomene) if y)
         dat = f'<small>{e(x["opis"])}</small>' if x.get("opis") else ""
-        stavke.append(f'<li class="doc">{ikona("doc")}<div><a {link_attr(x["link"])} data-dok>{e(x["naziv"])}'
+        stavke.append(f'<li class="doc">{ikona("doc")}<div><a {link_attr(x["link"])}{attr} data-dok>{e(x["naziv"])}'
                       f'<span class="sr-only"> ({info})</span></a>{dat}</div>'
                       f'<span class="doc-info" aria-hidden="true"><span class="badge badge-neutral">{e(ext)}</span>'
                       + (f'<span class="doc-vel">{e(vel)}</span>' if vel else "") + '</span></li>')
@@ -1810,6 +1849,9 @@ def main():
     skripta = prikaz.GLAVA_SKRIPTA
     hes = base64.b64encode(hashlib.sha256(skripta.encode()).digest()).decode()
     zaglavlja = ZAGLAVLJA.replace("{hes}", hes)
+    if ANALITIKA:   # site.js учитава скрипту Cloudflare Web Analytics, која шаље мерење на cloudflareinsights.com
+        zaglavlja = zaglavlja.replace("'sha256-" + hes + "';", "'sha256-" + hes + "' https://static.cloudflareinsights.com; "
+                                      "connect-src 'self' https://cloudflareinsights.com;", 1)
     if not INDEKSIRAJ:   # и за PDF и друге фајлове, где нема <meta name="robots">
         zaglavlja = zaglavlja.replace("/*\n", "/*\n  X-Robots-Tag: noindex\n", 1)
     if INDEKSIRAJ:   # Markdown копије страница су за агенте; у претрази треба да буду HTML странице
