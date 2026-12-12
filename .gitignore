@@ -4,3 +4,4 @@ __pycache__/
 alati/node_modules
 alati/package-lock.json
 alati/.axe-provera.cjs
+.wrangler/
