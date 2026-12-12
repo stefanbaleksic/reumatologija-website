@@ -81,7 +81,7 @@
 .dogadjaj-opis{margin:0;color:var(--text-subtle);font-size:var(--fs-sm)}
 .dogadjaj-dugmad{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-2)}
 .dogadjaj-odrzano{background:var(--bg-subtle)}
-.dogadjaj-odrzano .kal-mesec{background:var(--text-subtle)}
+.dogadjaj-odrzano .kal-mesec{background:var(--gl-gray-600)}
 .kal-prazno{color:var(--text-subtle)}
 .svetski-dani{gap:0;border:1px solid var(--border-default);border-radius:var(--radius-lg);overflow:hidden}
 .svetski-dan{display:flex;align-items:center;gap:var(--sp-4);padding:var(--sp-3) var(--sp-4);background:var(--bg-default)}
@@ -111,3 +111,24 @@
   .dogadjaj-dugmad .btn{flex:1 1 auto}
 }
 @media print{.dogadjaj-dugmad,.pretplata{display:none!important}}
+
+/* ---- Преглед нацрта (pregled-nacrta.html) ---- */
+.pregled-alat{display:grid;gap:.5rem;margin:1.5rem 0;padding:1rem;border:1px solid var(--border-default);border-radius:.5rem;background:var(--bg-subtle)}
+.pregled-alat input[type=text]{max-width:24rem;padding:.5rem;border:1px solid var(--border-strong);border-radius:.25rem;font:inherit;background:var(--bg-default);color:var(--text-default)}
+.pregled-stanje{margin:0;font-weight:600}
+.pregled-dugmad{display:flex;flex-wrap:wrap;gap:.5rem}
+.pregled-strana{margin:2rem 0;padding-top:1rem;border-top:1px solid var(--border-default)}
+.pregled-cms{margin:.25rem 0 .75rem;color:var(--text-subtle);font-size:.875rem}
+.pregled-mesta{padding-left:1.25rem}
+.pregled-stavka{margin:0 0 1.25rem;padding-left:.75rem;border-left:4px solid var(--border-strong)}
+.pregled-stavka[data-stanje=tacno]{border-left-color:#108548}
+.pregled-stavka[data-stanje=ispraviti]{border-left-color:#C91C00}
+.pregled-stavka blockquote{margin:0 0 .25rem;font-style:normal}
+.pregled-link{margin:0 0 .5rem;font-size:.875rem}
+.pregled-odluka{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;align-items:center;margin:0;padding:0;border:0}
+.pregled-odluka label{display:inline-flex;gap:.375rem;align-items:center;min-height:44px}
+.pregled-napomena{flex:1 1 100%;flex-direction:column;align-items:stretch!important}
+.pregled-napomena span{font-size:.875rem;color:var(--text-subtle)}
+.pregled-napomena textarea{width:100%;padding:.5rem;border:1px solid var(--border-strong);border-radius:.25rem;font:inherit;background:var(--bg-default);color:var(--text-default)}
+.pregled-sakrij-tacno .pregled-stavka[data-stanje=tacno]{display:none}
+@media print{.pregled-alat .pregled-dugmad{display:none}.pregled-stavka{break-inside:avoid}}

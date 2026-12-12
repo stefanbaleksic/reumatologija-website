@@ -698,3 +698,73 @@
     b.addEventListener('click', function(){ window.print(); });
   });
 })();
+
+/* --- Преглед нацрта (pregled-nacrta.html, pregled.py): одговори лекара у овом прегледачу и извештај --- */
+(function(){
+  var alat = document.querySelector('[data-pregled]');
+  if(!alat) return;
+  alat.hidden = false;
+  var KLJUC = 'pregled-nacrta', podaci = {};
+  try { podaci = JSON.parse(localStorage.getItem(KLJUC) || '{}'); } catch(e){ podaci = {}; }
+  podaci.o = podaci.o || {};
+  var ime = document.getElementById('pregled-ime');
+  var stanje = alat.querySelector('[data-pregled-stanje]');
+  var polja = Array.prototype.slice.call(document.querySelectorAll('[data-pregled-stavka]'));
+  function sacuvaj(){ try { localStorage.setItem(KLJUC, JSON.stringify(podaci)); } catch(e){} }
+  function osvezi(){
+    var gotovo = 0, ispraviti = 0;
+    polja.forEach(function(p){
+      var o = podaci.o[p.getAttribute('data-pregled-stavka')] || {};
+      if(o.v) gotovo++;
+      if(o.v === 'ispraviti') ispraviti++;
+      p.closest('.pregled-stavka').setAttribute('data-stanje', o.v || '');
+    });
+    stanje.textContent = 'Прегледано ' + gotovo + ' од ' + polja.length + (ispraviti ? ', за исправку ' + ispraviti : '') + '.';
+  }
+  ime.value = podaci.ime || '';
+  ime.addEventListener('input', function(){ podaci.ime = ime.value; sacuvaj(); });
+  polja.forEach(function(p){
+    var id = p.getAttribute('data-pregled-stavka'), o = podaci.o[id] || {};
+    var tekst = p.querySelector('textarea');
+    p.querySelectorAll('input[type=radio]').forEach(function(r){
+      r.checked = r.value === o.v;
+      r.addEventListener('change', function(){ (podaci.o[id] = podaci.o[id] || {}).v = r.value; sacuvaj(); osvezi(); });
+    });
+    tekst.value = o.n || '';
+    tekst.addEventListener('input', function(){ (podaci.o[id] = podaci.o[id] || {}).n = tekst.value; sacuvaj(); });
+  });
+  alat.querySelector('[data-pregled-stampaj]').addEventListener('click', function(){ window.print(); });
+  var skr = alat.querySelector('[data-pregled-skriveno]');
+  skr.addEventListener('click', function(){
+    var da = skr.getAttribute('aria-pressed') !== 'true';
+    skr.setAttribute('aria-pressed', da ? 'true' : 'false');
+    document.body.classList.toggle('pregled-sakrij-tacno', da);
+  });
+  alat.querySelector('[data-pregled-obrisi]').addEventListener('click', function(){
+    if(!window.confirm('Обрисати све ваше одговоре на овом рачунару?')) return;
+    podaci = {o: {}}; sacuvaj(); location.reload();
+  });
+  alat.querySelector('[data-pregled-preuzmi]').addEventListener('click', function(){
+    var red = ['ПРЕГЛЕД НАЦРТА, сајт Института за реуматологију',
+               'Прегледао/ла: ' + (ime.value || '(није уписано)'),
+               'Датум: ' + new Date().toLocaleDateString('sr-RS'), stanje.textContent, ''];
+    var grupe = {ispraviti: 'ТРЕБА ИСПРАВИТИ', tacno: 'ТАЧНО', '': 'НИЈЕ ПРЕГЛЕДАНО'};
+    ['ispraviti', 'tacno', ''].forEach(function(v){
+      var st = polja.filter(function(p){ return ((podaci.o[p.getAttribute('data-pregled-stavka')] || {}).v || '') === v; });
+      if(!st.length) return;
+      red.push('== ' + grupe[v] + ' (' + st.length + ') ==');
+      st.forEach(function(p){
+        var li = p.closest('.pregled-stavka'), o = podaci.o[p.getAttribute('data-pregled-stavka')] || {};
+        red.push('- ' + li.getAttribute('data-tekst'));
+        red.push('  ' + new URL(li.getAttribute('data-link'), location.href).href);
+        if(o.n) red.push('  Напомена: ' + o.n.replace(/\s+/g, ' '));
+      });
+      red.push('');
+    });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([red.join('\r\n')], {type: 'text/plain;charset=utf-8'}));
+    a.download = 'pregled-nacrta-' + new Date().toISOString().slice(0, 10) + '.txt';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  osvezi();
+})();

@@ -20,6 +20,7 @@ import prikaz
 import agenti
 import kalendar
 import recnik
+import pregled
 
 KOREN = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(KOREN, "src")
@@ -407,7 +408,7 @@ def strana(naslov, opis, sadrzaj, aktivno, putanja_fajla, slika=None, putanja=No
              for i, (n, u) in enumerate([("Почетна", ADRESA + "/")] + (putanja or []) + [(naslov, kanonski)])]}}]
     ld += ld_dodatno or []
     # Markdown верзија странице и llms.txt за AI агенте (agenti.py, предлог https://llmstxt.org)
-    agent_linkovi = "" if putanja_fajla in ("404.html", "pretraga.html") else (
+    agent_linkovi = "" if putanja_fajla in ("404.html", "pretraga.html", "pregled-nacrta.html") else (
         f'<link rel="alternate" type="text/markdown" href="/{agenti.md_ime(putanja_fajla)}">'
         '<link rel="describedby" type="text/plain" href="/llms.txt">\n')
     ld_tekst = "" if putanja_fajla == "404.html" else ld_json({"@context": "https://schema.org", "@graph": ld})
@@ -1788,8 +1789,13 @@ def main():
 
     zapisi("pretraga.html", stranica_pretraga())
     strane.append("pretraga.html")
+    if not INDEKSIRAJ:
+        # радни списак за Институт (pregled.py): само на пробним адресама, ван претраге, мапе сајта и латинице
+        zapisi("pregled-nacrta.html", stranica_iz_blokova("pregled-nacrta", pregled.html_stranice(*pregled.skupi(PODACI, KOREN), e)))
     indeks_pretrage(strane)
     napravi_latinicu(strane)
+    if not INDEKSIRAJ:
+        napravi_latinicu(["pregled-nacrta.html"])
     # фајлови за AI агенте: Markdown странице, llms.txt, llms-full.txt, ARD манифест (agenti.py)
     agenti.napravi(DIST, SAJT, ADRESA, strane, probna=not INDEKSIRAJ,
                    izmena=datum_izmene("src/podaci"))
