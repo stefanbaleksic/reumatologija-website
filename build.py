@@ -20,6 +20,7 @@ import prikaz
 import agenti
 import kalendar
 import recnik
+import pregled
 
 KOREN = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(KOREN, "src")
@@ -444,7 +445,7 @@ def strana(naslov, opis, sadrzaj, aktivno, putanja_fajla, slika=None, putanja=No
              for i, (n, u) in enumerate([("Почетна", ADRESA + "/")] + (putanja or []) + [(naslov, kanonski)])]}}]
     ld += ld_dodatno or []
     # Markdown верзија странице и llms.txt за AI агенте (agenti.py, предлог https://llmstxt.org)
-    agent_linkovi = "" if putanja_fajla in ("404.html", "pretraga.html") else (
+    agent_linkovi = "" if putanja_fajla in ("404.html", "pretraga.html", "pregled-nacrta.html") else (
         f'<link rel="alternate" type="text/markdown" href="/{agenti.md_ime(putanja_fajla)}">'
         '<link rel="describedby" type="text/plain" href="/llms.txt">\n')
     ld_tekst = "" if putanja_fajla == "404.html" else ld_json({"@context": "https://schema.org", "@graph": ld})
@@ -854,12 +855,13 @@ def stranica_lek(x, lekovi):
               ("Група", f'<a href="biolosko-lecenje.html#grupa-{e(x.get("grupa"))}">{e(grupa[0])}</a>'),
               ("Начин примене", e(primena[0])),
               ("На Институту", bogat((x.get("institut") or "").replace("треба потврдити.", "").rstrip(": ")
-                                     + ' <span class="badge badge-warning">треба потврдити</span>'))]
+                                     + (' <span class="badge badge-warning">треба потврдити</span>' if "треба потврдити" in (x.get("institut") or "") else "")))]
     dl = '<dl class="lek-podaci">' + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in podaci if v) + "</dl>"
-    blokovi = [
+    # „Нацрт“ док лекар Института не означи „Прегледао лекар Института“ у CMS-у (поље provereno)
+    blokovi = ([] if x.get("provereno") else [
         {"_block": "upozorenje", "vrsta": "upozorenje", "naslov": "",
          "tekst": "<strong>Нацрт: текст треба да прегледа лекар Института.</strong> Ово је општа информација за пацијенте, састављена из јавних извора. "
-                  "Не замењује савет вашег реуматолога ни упутство које добијате уз лек."},
+                  "Не замењује савет вашег реуматолога ни упутство које добијате уз лек."}]) + [
         {"_block": "html", "kod": dl},
         {"_block": "naslov", "tekst": "Када се примењује", "nivo": "2", "id": "indikacije", "u_sadrzaju": "Када се примењује", "ikona": "nalazi"},
         {"_block": "lista", "uvod": "Према Листи лекова Републичког фонда за здравствено осигурање (Листа Ц), за реуматолошке болести:", "stavke": bolesti},
@@ -903,7 +905,7 @@ def stranica_lek(x, lekovi):
     s = {"naslov": x["naziv"], "nadnaslov": "Циљани синтетски лек" if x.get("grupa") == "jak" else "Биолошки лек", "putanja": "Биолошко лечење", "putanja_link": "biolosko-lecenje.html",
          "uvod": f'{x["naziv"]} ({x.get("zasticena")}): како делује, како се прима, контроле и шта треба да знате док га примате.',
          "opis": f'{x["naziv"]} ({x.get("zasticena")}) у лечењу реуматских болести: примена, контроле, нежељена дејства, вакцине.',
-         "oznake": [{"tekst": "Нацрт", "istaknuto": True}, {"tekst": primena[0]}],
+         "oznake": ([] if x.get("provereno") else [{"tekst": "Нацрт", "istaknuto": True}]) + [{"tekst": primena[0]}],
          "blokovi": blokovi, "bocno": bocno, "_izvor": f"src/podaci/lekovi/{x['slug']}.json"}
     return stranica_iz_blokova(f'lek-{x["slug"]}', s)
 
@@ -1827,8 +1829,13 @@ def main():
 
     zapisi("pretraga.html", stranica_pretraga())
     strane.append("pretraga.html")
+    if not INDEKSIRAJ:
+        # радни списак за Институт (pregled.py): само на пробним адресама, ван претраге, мапе сајта и латинице
+        zapisi("pregled-nacrta.html", stranica_iz_blokova("pregled-nacrta", pregled.html_stranice(*pregled.skupi(PODACI, KOREN), e)))
     indeks_pretrage(strane)
     napravi_latinicu(strane)
+    if not INDEKSIRAJ:
+        napravi_latinicu(["pregled-nacrta.html"])
     # фајлови за AI агенте: Markdown странице, llms.txt, llms-full.txt, ARD манифест (agenti.py)
     agenti.napravi(DIST, SAJT, ADRESA, strane, probna=not INDEKSIRAJ,
                    izmena=datum_izmene("src/podaci"))

@@ -1069,6 +1069,7 @@ content:
       - { name: infekcije, label: Инфекције и вакцине, component: bogat-tekst }
       - { name: napomene, label: Трудноћа и друге напомене, component: bogat-tekst }
       - { name: alims, label: 'Линк на АЛИМС (сажетак карактеристика лека)', type: string }
+      - { name: provereno, label: 'Прегледао лекар Института (без овога страница лека носи ознаку и банер „Нацрт”)', type: boolean }
 
   - name: lekari-profili
     label: Профили лекара
